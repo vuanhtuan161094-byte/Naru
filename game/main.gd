@@ -260,6 +260,7 @@ func e4_capture_screens()->void:
 	var screens:Array=[
 		["01-journey",journey_screen],["02-village",home_screen],
 		["03-ninja",growth_screen],["04-growth",func():growth_detail(id)],
+		["04-power-attributes",func():detail_ninja_id=id;ninja_detail_tab=2;growth_detail(id)],
 		["05-skills",func():skill_screen(id)],["06-equipment",func():ninja_gear_screen(id)],
 		["07-recruit",recruit_screen],["08-formation",roster],
 		["09-inventory",inventory_screen],["10-adventure",adventure_hub],

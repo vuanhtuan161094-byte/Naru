@@ -136,8 +136,8 @@ jobs:
           "$G" --headless --path . --editor --import --quit >e4-evidence/import.log 2>&1
           ! grep -E 'Parse Error|SCRIPT ERROR' e4-evidence/import.log
           timeout 240 xvfb-run -a -s "-screen 0 1280x720x24" "$G" --path . --resolution 1280x720 --position 0,0 -- --e4-capture >e4-evidence/runtime.log 2>&1
-          grep 'E4_CAPTURE_COMPLETE 135' e4-evidence/runtime.log
-          test "$(find e4-evidence -name '*.png' | wc -l)" -eq 135
+          grep 'E4_CAPTURE_COMPLETE 136' e4-evidence/runtime.log
+          test "$(find e4-evidence -name '*.png' | wc -l)" -eq 136
           ! grep -E 'Parse Error|SCRIPT ERROR|E4_CAPTURE_FAIL' e4-evidence/runtime.log
       - uses: actions/upload-artifact@v4
         if: always()
