@@ -1,0 +1,13 @@
+{
+  "task": null,
+  "model": "Luna",
+  "effort": "Max",
+  "baseline_sha": null,
+  "environment": null,
+  "elapsed_seconds": null,
+  "usage_delta": null,
+  "usage_unit": null,
+  "rework_rounds": null,
+  "acceptance": null,
+  "notes": "Two isolated identical base/task/model/effort/env runs; same player-visible rubric and required tests. Record actual dashboard usage only. No measured gain yet."
+}

@@ -1,0 +1,69 @@
+{
+  "baseline": "74433dd274e68fe6e17a53f6d673c8df68c32775",
+  "branch": "product/total-game-completion",
+  "design_head": "0309dfc1cb1c24bb904a47eb9bba46c16deb62ef",
+  "integration_head": "cb6a2b3cff64a8ca694f825f51ccef8b4d8da96e",
+  "static_audit": {
+    "counts": {
+      "ninjas": 144,
+      "skills": 1152,
+      "forms": 54,
+      "combos": 12,
+      "stats": 78,
+      "resources": 150,
+      "buildings": 30,
+      "recipes": 63,
+      "stages": 120,
+      "contracts": 1152
+    },
+    "duplicateCount": 0,
+    "missingCount": 0,
+    "wrongOwnerCount": 0,
+    "nonEightCount": 0,
+    "examples": {
+      "duplicate": [],
+      "missing": [],
+      "wrongOwner": [],
+      "nonEight": []
+    },
+    "canonStatus": {
+      "GAME_ORIGINAL": 144,
+      "SOURCE_POINTER_PARTIAL": 27,
+      "INSPIRED_OR_GAME_ORIGINAL_UNVERIFIED": 576,
+      "UNVERIFIED": 404,
+      "GAME_ORIGINAL_TIMELINE_SAFE": 1
+    },
+    "note": "Selected static ID/ownership checks only; not runtime, numerical, source/era, skill semantic or visual acceptance."
+  },
+  "helper_selftest": "PASS pure synthetic helper checks",
+  "qa_scope": "Pure JS helpers executed in connector isolate on synthetic and actual selected tables; Node CLI not executed on full checkout; no new runtime test.",
+  "ci": [
+    {
+      "run": 46242655059,
+      "status": "success",
+      "scope": "E1-E4 product smoke and native capture",
+      "artifacts": {
+        "web_dev": 15302503116,
+        "native_ui": 15302736685,
+        "combat_video": 15302387147
+      }
+    },
+    {
+      "run": 46242655215,
+      "status": "success",
+      "scope": "integrated DEV, power, world, earned-only 90d strict reload",
+      "artifacts": {
+        "qa": 15303734383,
+        "web_dev": 15303052790,
+        "combat_video": 15302817392
+      }
+    },
+    {
+      "run": 46242655099,
+      "status": "success",
+      "scope": "isolated asset intake review",
+      "artifact": 15303040491
+    }
+  ],
+  "visual_status": "NOT_INSPECTED_ZIP_VIDEO; ART_HOLD/VFX_HOLD unchanged"
+}

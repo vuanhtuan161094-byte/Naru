@@ -1,0 +1,13 @@
+id,player_action,authority,evidence,negative_case,status
+J01,new game and recruitment,SaveStore draw_batch,real 1/10 result and pity history,insufficient funds no debit,VERIFY_LIVE
+J02,formation six and initial slots,formation_service and Store,3x3 real team then battle,duplicate or invalid slot rejected,VERIFY_LIVE
+J03,manual ultimate and auto skills,Combat 20Hz,real 6v6 event clip and CP ledger,cancel or KO no invalid cast,VERIFY_LIVE
+J04,form combo passive progression,registry and Combat,per ID actual activation and receipts,held gate remains off,VERIFY_LIVE
+J05,campaign reward and growth,Store finish_stage,earned resources and level/skill quotes,duplicate receipt rejected,VERIFY_LIVE
+J06,upgrade village and assign jobs,Village and Store,real timer and cost,locked quote no spending,VERIFY_LIVE
+J07,production gear and stock targets,Village and Store,inputs outputs settlement,shortage pause without duplication,VERIFY_LIVE
+J08,world trade mission territory defense,WorldService and Store,real NPC and resource outcome,invalid squad/action denied,VERIFY_LIVE
+J09,summon beast expedition tower,World services and Combat,earned capture/bind and rewards,host or era lock preserved,VERIFY_LIVE
+J10,save reload and 24h offline,SaveGuard and Store,strict same save receipt and RNG,corrupt save safely rejected,VERIFY_LIVE
+J11,all product screens native and touch,Main real routes,same-state screenshots and click path,clipping or fake controls pending,VERIFY_LIVE
+J12,one Web DEV and native clip,existing CI,exact SHA export and browser,private asset release blocked,VERIFY_LIVE
