@@ -1,4 +1,18 @@
-# GAMEPLAY_STATUS — 25/11/2026 — Offensive ABC / Web DEV V2
+# GAMEPLAY_STATUS — 29/11/2026 — Product finalization checkpoint
+Latest tested code: `e98b705a2cfb7ad9ec837a940673c213c438ec13`. Exact-SHA [Godot 4.4.1 CI 46263944267](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46263944267) succeeded through browser runtime, native Xvfb video and earned-only 90-day strict reload. Documentation may be newer than this code SHA.
+This checkpoint supersedes pending statuses in the dated historical batch notes below.
+
+## Current runtime evidence
+- Structural audit: 144 ninjas, 1,152 skills/contracts, 54 forms, 12 combos, 78 stats, 150 resources, 30 buildings, 63 recipes and 120 stages; zero duplicate IDs, missing references, wrong owners or non-eight-skill ninjas. This does not prove every authored behavior or canon claim.
+- Earned-only 90-day: 120/120 clears, 150/150 resources, 63/63 recipes, 142 ninja, 11 contracts, 55 gear, one boss replay, five beast attempts and five captured/bound beasts; 7/7 defended territory wins, 3 frontier captures, zero stalls/watchdogs. Strict primary JSON reload passed across 22 state fields; no missing recipe/resource.
+- V13 scoped combat ledger: 467/677 eligible passive IDs had receipts and 203 had none; 4/12 combos emitted actual receipts; 47/54 forms activated and 30 empowered. Candidate STG-080/STG-120 rotations include losses; organic campaign nevertheless cleared every stage. No blanket semantics or balance claim.
+- Web DEV browser probe passed real interactions and touch at 960×540 across 20 screen IDs. [Web DEV + offline Wiki](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46263944267/artifacts/15311900940), [UI screenshots](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46263944267/artifacts/15312245257), [native 6v6 video + runtime logs](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46263944267/artifacts/15312290221), [QA logs](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46263944267/artifacts/15312757428). The 24-second video is actual Godot under Xvfb, H.264 1280×720 at 20 fps.
+- R16 selected cohort: 49 tracked, 45 historical pack passes, 38 runtime receipts, 0 owner-accepted kits; four lack atlases. Public P3 approval is separate and covers 224 textures/12 character identities, with Sasuke V3 embedded. This is not complete 144-ninja production art.
+
+## Open acceptance gates
+Natural roster acquisition remains 142/144 at 90 days; four of nine beasts were not observed captured/bound. Passive source, era, reflection and Daemon holds remain intact; 203 eligible passive IDs lack a receipt, and most combos/forms are not yet behavior-certified. Complete character art, all-beast progression, all combat semantics, mobile/desktop physical QA and numerical balance are still open. The current deliverable is a verified DEV build, not a completed release. No merge, force-push, cross-branch writes, Codex Cloud or public deployment.
+
+## Historical batch log — 25/11/2026
 Latest tested implementation: `a77ad31bbc8bb6d8a78a2a3592a4354fbef2c338`. Godot 4.4.1, headless 150 scoped assertions PASS, 90-day starter economy PASS, actual Chromium WASM expanded gameplay probe PASS, export and uploaded artifacts PASS at [CI 45559078672](https://github.com/vuanhtuan161094-byte/Naru/actions/runs/45559078672). Documentation HEAD may differ.
 ## Batch history
 | Batch | SHA | Evidence |
