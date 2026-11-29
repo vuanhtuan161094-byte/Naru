@@ -1,0 +1,410 @@
+{
+  "art_sha": "05f92cec25c119cbd7fa62ed4f3ceec0e916d537",
+  "product_parent": "1beacbdb7bc0523de86f2eb2fcf4da961f60effc",
+  "helper_test": "PASS synthetic CSV/aggregation checks",
+  "counts": {
+    "tracked": 49,
+    "pack_pass": 45,
+    "runtime_recorded_pass": 38,
+    "owner_accepted": 0,
+    "pack_pending": 4,
+    "runtime_pending": 11,
+    "owner_pending": 49
+  },
+  "duplicates": [],
+  "rows": [
+    {
+      "id": "NIN-003",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "NIN-003/ledger.json"
+    },
+    {
+      "id": "NIN-005",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-006",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-007",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-008",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-009",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-010",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-011",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-012",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-013",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-014",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-015",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-016",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-017",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-018",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-019",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-020",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-021",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-022",
+      "pack": "PASS",
+      "runtime": "NOT_TESTED",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-023",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-024",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168136344",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-025",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168869436",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-026",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-027",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-028",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6",
+      "owner": "PENDING",
+      "receipt": "46168311455",
+      "source": "BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv"
+    },
+    {
+      "id": "NIN-029",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-036",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-037",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-038",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-039",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-040",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46220984324",
+      "source": "BATCH_R16_CANON_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-041",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-041/ledger.json"
+    },
+    {
+      "id": "NIN-042",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-042/ledger.json"
+    },
+    {
+      "id": "NIN-043",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-043/ledger.json"
+    },
+    {
+      "id": "NIN-044",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-044/ledger.json"
+    },
+    {
+      "id": "NIN-045",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-045/ledger.json"
+    },
+    {
+      "id": "NIN-046",
+      "pack": "PACK_PASS",
+      "runtime": "RUNTIME_PASS",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "NIN-046/ledger.json"
+    },
+    {
+      "id": "NIN-047",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-048",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-049",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-050",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-051",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-052",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-053",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-054",
+      "pack": "NOT_PACKED",
+      "runtime": "BLOCKED_MISSING_ATLASES",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-055",
+      "pack": "PASS",
+      "runtime": "PASS_XVFB_6V6_CAPTURE",
+      "owner": "PENDING",
+      "receipt": "46226945884",
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-056",
+      "pack": "NOT_PACKED",
+      "runtime": "BLOCKED_MISSING_ATLASES",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-057",
+      "pack": "NOT_PACKED",
+      "runtime": "BLOCKED_MISSING_ATLASES",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    },
+    {
+      "id": "NIN-062",
+      "pack": "NOT_PACKED",
+      "runtime": "BLOCKED_MISSING_ATLASES",
+      "owner": "PENDING",
+      "receipt": null,
+      "source": "BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv"
+    }
+  ],
+  "note": "Only selected ledger records, not full roster audit; recorded PASS is not freshly executed test, native video inspection, rights clearance or product-branch integration."
+}
