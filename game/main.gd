@@ -28,6 +28,9 @@ var screen_id="home"
 var shell: VBoxContainer
 var header: HBoxContainer
 var navigation: HBoxContainer
+var scene_title: Label
+var scene_back: Button
+var scene_actions: HBoxContainer
 var resource_bar: Label
 var e4_resource_values: Array[Label]=[]
 var e4_section_caption: Label
@@ -154,6 +157,14 @@ func _ready() -> void:
 		nav_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		nav_button.custom_minimum_size=Vector2(66,36)
 		nav_button.add_theme_font_size_override("font_size",15)
+	scene_actions=HBoxContainer.new()
+	scene_actions.add_theme_constant_override("separation",12)
+	shell.add_child(scene_actions)
+	scene_back=button(scene_actions,"‹ Làng Lá",menu)
+	scene_back.custom_minimum_size=Vector2(112,36)
+	scene_title=label(scene_actions,"",24)
+	scene_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scene_title.modulate=Color("#f7d7a2")
 	root=VBoxContainer.new()
 	root.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation",8)
@@ -518,10 +529,31 @@ func growth_detail(id: String,message: String="") -> void:
 	open_screen("ninja_detail")
 	var p=store.state.owned[id]
 	store.ensure_growth(p)
-	var info=product_art_header(root,"portraits/"+id+".png",str(reg.ninjas[id].name_vi),"Cấp %d/%d • Cảnh %d • Phẩm %d • Sao %d/15 • Mảnh %d • Điểm %d • XP %d" % [int(p.level),(int(p.realm)+1)*20,int(p.realm),int(p.quality),int(p.stars),int(p.shards),int(p.points),int(p.xp)],116)
-	if message!="":label(info,message,16)
-	var tabs=HBoxContainer.new()
-	root.add_child(tabs)
+	var body=HBoxContainer.new()
+	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation",16)
+	root.add_child(body)
+	var hero=VBoxContainer.new()
+	hero.custom_minimum_size.x=310
+	body.add_child(hero)
+	var hero_name=label(hero,str(reg.ninjas[id].name_vi),30)
+	hero_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	hero_name.modulate=quality_color(int(p.quality))
+	var portrait=TextureRect.new()
+	portrait.texture=art.texture("portraits/"+id+".png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	hero.add_child(portrait)
+	var hero_stats=label(hero,"Cấp %d/%d   •   %d/15 sao\nPhẩm %d   •   Cảnh %d" % [int(p.level),(int(p.realm)+1)*20,int(p.stars),int(p.quality),int(p.realm)],18)
+	hero_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	button(hero,"Trở về",growth_screen)
+	var detail=VBoxContainer.new()
+	detail.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	body.add_child(detail)
+	if message!="":label(detail,message,16)
+	var tabs=HFlowContainer.new()
+	detail.add_child(tabs)
 	for i in range(3):
 		var tab=button(tabs,["Tăng trưởng","Phân bổ điểm","Thuộc tính"][i],func():ninja_detail_tab=i;growth_detail(id))
 		tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -529,10 +561,9 @@ func growth_detail(id: String,message: String="") -> void:
 	button(tabs,"Nhẫn thuật",func():skill_screen(id))
 	button(tabs,"Thức tỉnh",func():awakening_screen(id))
 	button(tabs,"Trang bị ninja",func():ninja_gear_screen(id))
-	button(tabs,"Trở về",growth_screen)
-	var rows=scroll_rows(root)
+	var rows=scroll_rows(detail)
 	if ninja_detail_tab==0:
-		var nav=HBoxContainer.new()
+		var nav=HFlowContainer.new()
 		rows.add_child(nav)
 		button(nav,"Tu luyện EXP",func():training_screen(id))
 		var realm_quote=store.breakthrough_quote(id)
@@ -545,7 +576,7 @@ func growth_detail(id: String,message: String="") -> void:
 		star_button.disabled=not star_quote.ready
 		star_button.tooltip_text=str(star_quote.reason)
 		var actual=store.player_preview(reg,id)
-		e4_metric_grid(rows,[["Sinh lực","%.0f"%float(actual.hp)],["Công thể","%.0f"%float(actual.patk)],["Nhẫn công","%.0f"%float(actual.natk)],["Giáp","%.0f"%float(actual.armor)],["Kháng nhẫn","%.0f"%float(actual.nres)]],5)
+		e4_metric_grid(rows,[["Sinh lực","%.0f"%float(actual.hp)],["Công thể","%.0f"%float(actual.patk)],["Nhẫn công","%.0f"%float(actual.natk)],["Giáp","%.0f"%float(actual.armor)],["Kháng nhẫn","%.0f"%float(actual.nres)]],3)
 		var reserve=store.shard_reserve(reg,id)
 		label(rows,"Mảnh: %d • cần %d cho sao, %d cho phẩm • dư %d"%[int(reserve.stock),int(reserve.stars),int(reserve.quality),int(reserve.surplus)],16)
 		var units=mini(100,floori(float(reserve.surplus)/5.0))
@@ -2086,7 +2117,7 @@ func activity_tile(parent:Node,title_text:String,description:String,action:Calla
 	var panel=PanelContainer.new()
 	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",combat_panel(Color("#202b32"),Color("#526f70"),8))
+	panel.add_theme_stylebox_override("panel",combat_panel(Color(0.06,0.10,0.14,0.65),Color("#8e7954"),6))
 	parent.add_child(panel)
 	var content=VBoxContainer.new()
 	content.add_theme_constant_override("separation",4)
@@ -2098,13 +2129,15 @@ func activity_tile(parent:Node,title_text:String,description:String,action:Calla
 		enter.size_flags_vertical=Control.SIZE_EXPAND_FILL
 		enter.custom_minimum_size.y=84
 		enter.add_theme_font_size_override("font_size",22)
-		enter.add_theme_stylebox_override("normal",combat_panel(Color("#233b33"),Color("#7a8469"),10))
-		enter.add_theme_stylebox_override("hover",combat_panel(Color("#3b5040"),Color("#d9b77a"),10))
+		enter.add_theme_stylebox_override("normal",combat_panel(Color(0.08,0.12,0.17,0.30),Color("#7b6a50"),6))
+		enter.add_theme_stylebox_override("hover",combat_panel(Color(0.20,0.24,0.28,0.65),Color("#e6c17f"),6))
+		enter.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		enter.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
 		var tex=art.texture(art_path)
 		if tex!=null:
 			enter.icon=tex
 			enter.expand_icon=true
-			enter.add_theme_constant_override("icon_max_width",132)
+			enter.add_theme_constant_override("icon_max_width",200)
 	var description_label=label(content,description,14)
 	description_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	description_label.size_flags_vertical=Control.SIZE_SHRINK_CENTER if not art_path.is_empty() else Control.SIZE_EXPAND_FILL
@@ -2651,6 +2684,13 @@ func open_screen(id: String) -> void:
 		private_backdrop.texture=art.texture("environment/village_plate.png") if id=="home" else null
 	header.visible=id!="battle"
 	navigation.visible=id!="battle"
+	scene_actions.visible=id!="battle" and id!="home"
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png"}
+	if private_backdrop!=null:
+		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
+		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
+	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","skill_tree":"Nhẫn thuật","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
+	scene_title.text=str(titles.get(id,""))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
 	section.merge({"skill":"Ninja","passive":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu"},false)
 	if is_instance_valid(e4_section_caption):e4_section_caption.text=str(section.get(id,"Nhẫn giới")).to_upper()
