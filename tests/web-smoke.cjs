@@ -16,6 +16,10 @@ const crypto=require('crypto');
  try{
   await page.goto('http://127.0.0.1:8765/index.html?qa=1');
   await page.waitForFunction(()=>window.naruReady===true,{},{timeout:120000});
+  await page.waitForFunction(()=>window.naruPublicArtCount===224,{},{timeout:120000});
+  const publicArtCount=await page.evaluate(()=>window.naruPublicArtCount||0);
+  if(publicArtCount!==224)throw Error('owner-approved public art pack missing: '+publicArtCount);
+  console.log('NARU_WEB_PUBLIC_ART_READY',publicArtCount);
   await page.waitForFunction(()=>window.naruProbe===true,{},{timeout:120000});
   await waitScreen('home');
   await click('Quản lý làng','village_hub');

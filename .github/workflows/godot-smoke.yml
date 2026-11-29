@@ -13,6 +13,12 @@ jobs:
           curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
           unzip -q /tmp/godot.zip -d /tmp/godot
           chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+      - name: Reassemble owner-approved P3 art for the DEV build
+        run: |
+          set -euo pipefail
+          python3 tools/assemble_public_art.py
+          echo "51859f9b5db8951bdbb57489c447f23e837eaac11423727c4458a28944c84c2f  assets/production/r13/NIN-002.json" | sha256sum -c -
+          sed -i '0,/custom_features=""/s//custom_features="public_art"/' export_presets.cfg
       - name: Import and load registry
         run: |
           set -o pipefail
@@ -21,6 +27,8 @@ jobs:
           ! grep -E 'Parse Error|SCRIPT ERROR' /tmp/import.log
           timeout 60 "$G" --headless --path . -- --smoke 2>&1 | tee /tmp/smoke.log
           grep NARU_REGISTRY_OK /tmp/smoke.log
+          grep 'NARU_PUBLIC_ART_READY 224' /tmp/smoke.log
+          grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/smoke.log
           ! grep -E 'Parse Error|SCRIPT ERROR' /tmp/smoke.log
       - name: Character power formulas and combat effects
         run: |
@@ -154,12 +162,12 @@ jobs:
           ! grep -E 'Parse Error|SCRIPT ERROR|Export failed' /tmp/web-export.log
           printf '%s\n' "$GITHUB_SHA" > dist/BUILD_SHA.txt
           cat > dist/README.txt <<'EOF'
-          NARU RPG - ONE GAME V2 Combat V13 + World P7R candidate, private art optional. Extract the entire folder.
+          NARU RPG - ONE GAME V2 Combat V13 + World P7R candidate. Extract the entire folder.
           In this folder run: python -m http.server 8000
           Open http://localhost:8000/index.html in Chromium/Chrome.
           Do not open index.html directly with file://.
           Save data is browser-local; use the in-game JSON export to back up.
-          Private review art is NOT bundled. For local play, put the private JSON review pack beside index.html as naru-art.json; loopback auto-loads it. Manual import also works. Do not publish the private pack.
+          The owner-approved P3 pack (224 textures) and Sasuke V3 are embedded. Roster coverage and animation are incomplete; this is a DEV build. Private review art is excluded and must not be published.
           EOF
           (cd dist && sha256sum index.* > SHA256SUMS.txt)
       - name: Generate offline power Wiki into Web artifact
@@ -205,7 +213,15 @@ jobs:
           G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
           "$G" --path . --fullscreen --resolution 1280x720 -- --combat-video >/tmp/naru-video.log 2>&1 &
           GAME=$!
-          sleep 4
+          for attempt in $(seq 1 120); do
+            if grep -q 'NARU_VIDEO_BATTLE' /tmp/naru-video.log; then break; fi
+            if ! kill -0 "$GAME" 2>/dev/null; then cat /tmp/naru-video.log; exit 1; fi
+            sleep 1
+          done
+          grep 'NARU_PUBLIC_ART_READY 224' /tmp/naru-video.log
+          grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/naru-video.log
+          grep NARU_VIDEO_BATTLE /tmp/naru-video.log
+          sleep 1
           ffmpeg -hide_banner -loglevel error -y -f x11grab -video_size 1280x720 -framerate 20 -i :98.0 -t 24 -c:v libx264 -preset veryfast -pix_fmt yuv420p combat-video/Naru-One-Game-V2-6v6.mp4
           kill "$GAME" 2>/dev/null || true
           test -s combat-video/Naru-One-Game-V2-6v6.mp4

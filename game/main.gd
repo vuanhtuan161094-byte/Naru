@@ -54,6 +54,7 @@ var battle_grid_button: Button
 var battle_speed_buttons: Dictionary={}
 var battle_team_status: Label
 var battle_frame:Dictionary={"zoom":1.0,"shift":Vector2.ZERO}
+var fallback_label_offsets:Array[Vector2]=[]
 var battle_action_groups: Dictionary={}
 const BattleCamera=preload("res://game/battle_camera.gd")
 var battle_inspector: Label
@@ -1136,14 +1137,15 @@ func iso(p: Vector2) -> Vector2:
 
 func draw_fallback_actor_labels(entries:Array[Dictionary],obstacles:Array[Dictionary])->void:
 	if entries.is_empty():return
-	var offsets:Array[Vector2]=[Vector2.ZERO]
-	for radius in range(1,12):
-		for step in range(-radius,radius+1):
-			offsets.append(Vector2(step*8,-radius*8))
-			offsets.append(Vector2(step*8,radius*8))
-		for step in range(-radius+1,radius):
-			offsets.append(Vector2(-radius*8,step*8))
-			offsets.append(Vector2(radius*8,step*8))
+	if fallback_label_offsets.is_empty():
+		fallback_label_offsets.append(Vector2.ZERO)
+		for radius in range(1,12):
+			for step in range(-radius,radius+1):
+				fallback_label_offsets.append(Vector2(step*8,-radius*8))
+				fallback_label_offsets.append(Vector2(step*8,radius*8))
+			for step in range(-radius+1,radius):
+				fallback_label_offsets.append(Vector2(-radius*8,step*8))
+				fallback_label_offsets.append(Vector2(radius*8,step*8))
 	var occupied:Array[Rect2]=[]
 	for entry in entries:
 		var title=str(entry.name)
@@ -1153,7 +1155,7 @@ func draw_fallback_actor_labels(entries:Array[Dictionary],obstacles:Array[Dictio
 		var preferred=Vector2(anchor.x-size.x*0.5,anchor.y+16)
 		var placed=Rect2()
 		var found=false
-		for offset in offsets:
+		for offset in fallback_label_offsets:
 			var candidate=Rect2(preferred+offset,size)
 			if candidate.position.x<2 or candidate.position.y<2 or candidate.end.x>field.size.x-2 or candidate.end.y>field.size.y-2:continue
 			var padded=candidate.grow(3)
