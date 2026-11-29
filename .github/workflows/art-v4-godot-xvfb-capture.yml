@@ -138,7 +138,7 @@ jobs:
               wait "$GAME_PID"
               grep -q "ART_V4_CAPTURE_FINISHED" "$DISPLAY_CAPTURE_DIR/godot.log"
               ! grep -E "Parse Error|SCRIPT ERROR|ART_V4_CAPTURE rejected|ART_V4_CAPTURE missing" "$DISPLAY_CAPTURE_DIR/godot.log"
-              ffmpeg -hide_banner -loglevel error -y -ss 2 -i "$DISPLAY_CAPTURE_DIR/6v6.mp4" -frames:v 1 "$DISPLAY_CAPTURE_DIR/6v6.png"
+              ffmpeg -hide_banner -loglevel error -y -ss 0.1 -i "$DISPLAY_CAPTURE_DIR/6v6.mp4" -frames:v 1 "$DISPLAY_CAPTURE_DIR/6v6.png"
               test -s "$DISPLAY_CAPTURE_DIR/6v6.mp4"
               test -s "$DISPLAY_CAPTURE_DIR/6v6.png"
               printf "%s\n" "$GITHUB_SHA" > "$DISPLAY_CAPTURE_DIR/BUILD_SHA.txt"
