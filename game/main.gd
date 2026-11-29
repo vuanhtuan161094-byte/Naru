@@ -532,7 +532,9 @@ func growth_detail(id: String,message: String="") -> void:
 	var hero=VBoxContainer.new()
 	hero.custom_minimum_size.x=310
 	body.add_child(hero)
-	var hero_name=label(hero,str(reg.ninjas[id].name_vi),30)
+	var hero_name=label(hero,str(reg.ninjas[id].name_vi),26)
+	hero_name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hero_name.custom_minimum_size.y=56
 	hero_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hero_name.modulate=quality_color(int(p.quality))
 	var portrait=TextureRect.new()
@@ -614,12 +616,17 @@ func growth_detail(id: String,message: String="") -> void:
 	label(rows,"XP còn thiếu tới trần cảnh: "+str(store.xp_to_cap(id)),16)
 	button(rows,"Nguồn ấn đột phá",func():resource_detail("RES-128"))
 	var stat_grid=GridContainer.new()
-	stat_grid.columns=4
+	stat_grid.columns=3
 	rows.add_child(stat_grid)
 	for key in all_stats:
 		var name_value=stat_title(key)
 		var val=float(all_stats[key])
-		var l=label(stat_grid,"%s: %s" % [name_value,Stats.display_value(reg,key,val)],16)
+		var l=Label.new()
+		l.text="%s: %s" % [name_value,Stats.display_value(reg,key,val)]
+		l.add_theme_font_size_override("font_size",15)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size=Vector2(0,38)
+		l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		var tooltip_sources=Stats.breakdown(reg,breakdown_n,p,stat_snapshot.gear,key)
 		if natural and int(p.get("stars",1))>1:tooltip_sources.modifiers.append("Sao tự nhiên đã áp dụng cho nền/tăng trưởng: ×%.2f" % stat_snapshot.natural_star_multiplier)
