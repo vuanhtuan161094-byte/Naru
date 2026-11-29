@@ -98,7 +98,10 @@ func _initialize() -> void:
 		if not effect.has("fixed_dot_total_coefficient"):continue
 		var applied=effect.duplicate(true)
 		applied.chance=1.0
-		dot_sim.apply_status(dot_owner,dot_target,applied)
+		# The exact-budget fixture verifies damage accounting, not random burn
+		# resistance. Ignore only that application roll so it is deterministic.
+		applied.ignore_resist_stats=["burn_resist"]
+		check(dot_sim.apply_status(dot_owner,dot_target,applied),"fixed DOT status applied")
 		var budget=roundi(float(applied.fixed_dot_total_coefficient)*float(dot_owner.natk)*dot_sim.form_multiplier(dot_owner,"natk")*Formula.dot_multiplier(reg,dot_owner,dot_target))
 		var expected=float(budget)*(1.0-Formula.damage_reduction(reg,dot_owner,dot_target))
 		for i in range(ceili(float(applied.duration_s)*20)+2):dot_sim.update_status(dot_target,0.05)
