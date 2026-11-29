@@ -612,7 +612,7 @@
     "source": "SOURCE_PASS",
     "pack": "PACK_PASS",
     "visual": "VISUAL_PASS_AT_96X112",
-    "runtime": "NOT_TESTED",
+    "runtime": "PASS_XVFB_6V6_CAPTURE",
     "owner": "PENDING"
   },
   "qa": {
@@ -621,7 +621,14 @@
       "reviewed_utc": "2026-11-29T03:26:57+00:00",
       "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
       "note": "Six-arm silhouette reads in idle/attack/cast; run remains readable at target size.",
-      "runtime": "NOT_TESTED"
+      "runtime": "Documented separately in runtime_capture receipt."
+    },
+    "runtime_smoke": {
+      "status": "PASS_XVFB_6V6_CAPTURE",
+      "exact_sha": "6395b42bba595523ec5f046072c083454ba7ed3c",
+      "workflow_run_id": "46220984324",
+      "artifact": "ART-V4-Godot-Xvfb-6v6-6395b42bba595523ec5f046072c083454ba7ed3c",
+      "draws_per_character": 184
     }
   },
   "blockers": [],
@@ -632,5 +639,40 @@
   "contact_sheet": {
     "path": "previews/contact_sheet_96x112.png",
     "sha256": "898da2674d3a7fad45ced354b68dd8bb05553cbf821e007be00c98018147d602"
+  },
+  "runtime_capture": {
+    "status": "PASS_XVFB_6V6_CAPTURE",
+    "workflow_run_id": "46220984324",
+    "workflow_run_url": "https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46220984324",
+    "artifact_name": "ART-V4-Godot-Xvfb-6v6-6395b42bba595523ec5f046072c083454ba7ed3c",
+    "artifact_id": "15293418920",
+    "exact_capture_sha": "6395b42bba595523ec5f046072c083454ba7ed3c",
+    "capture_ids": [
+      "NIN-029",
+      "NIN-036",
+      "NIN-037",
+      "NIN-038",
+      "NIN-039",
+      "NIN-040"
+    ],
+    "engine": "Godot 4.7.2 stable",
+    "renderer": "X11 + OpenGL Compatibility under Xvfb/llvmpipe; headless was used only for editor import/cache preparation",
+    "viewport_px": [
+      1280,
+      720
+    ],
+    "video_duration_seconds": 15.0,
+    "screenshot_frame_time_seconds": 0.1,
+    "screenshot_ui_state": "6 VS 6",
+    "evidence_files": [
+      "batch-01/6v6.png",
+      "batch-01/6v6.mp4",
+      "batch-01/godot.log"
+    ],
+    "authored_draw_count_per_character": 184,
+    "screenshot_sha256": "f391bfa42b616b29b7ab56b55157243414554f36d7ba53f6d5c33181450f4dae",
+    "video_sha256": "23aa553d9d0e9ed10b7fb1a7060291ebaf0c6da028e002c6b11071edb56296cd",
+    "godot_log_sha256": "2f78da4c00a18c8e4c3c3bb5bc0df1d5ee402a524262bd95dc6de955841287b6",
+    "scope": "Runtime smoke for overlay import and 6v6 character rendering. This does not claim comprehensive gameplay or progression QA."
   }
 }
