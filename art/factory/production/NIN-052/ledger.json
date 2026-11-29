@@ -612,7 +612,7 @@
     "source": "SOURCE_PASS",
     "pack": "PACK_PASS",
     "visual": "VISUAL_PASS_AT_96X112",
-    "runtime": "PENDING_XVFB_CAPTURE",
+    "runtime": "PASS_XVFB_6V6_CAPTURE",
     "owner": "PENDING"
   },
   "qa": {
@@ -622,6 +622,17 @@
       "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
       "note": "Long dark hair, pale eyes, and Hyuga outfit read; both direction sets remain clear.",
       "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    },
+    "runtime_smoke": {
+      "status": "PASS_XVFB_6V6_CAPTURE",
+      "exact_sha": "ff3ba1758d0355bae00d81de3ed6fc2e96c90be4",
+      "workflow_run_id": "46226945884",
+      "artifact": "ART-V4-Godot-Xvfb-6v6-ff3ba1758d0355bae00d81de3ed6fc2e96c90be4",
+      "artifact_id": "15296034641",
+      "draws_per_character": 184,
+      "screenshot_sha256": "b38e4c7075f99f9dc54c349506bc85d9205b0fc5de18afafb6ceb8f3e66d2b09",
+      "video_sha256": "395b59b6c3fcac95ce397d3e44281d813d41c14eb2718530771e6976e33de504",
+      "scope": "Runtime smoke only: Godot import and 6v6 character rendering. No comprehensive combat or progression QA claimed."
     }
   },
   "blockers": [],
@@ -632,5 +643,43 @@
   "contact_sheet": {
     "path": "previews/contact_sheet_96x112.png",
     "sha256": "486ea90c09fa7335397253f092054d97d048c24662278cf5e45b51c61dc32d48"
+  },
+  "runtime_capture": {
+    "status": "PASS_XVFB_6V6_CAPTURE",
+    "workflow_conclusion": "success",
+    "workflow_run_id": "46226945884",
+    "workflow_run_url": "https://github.com/vuanhtuan161094-byte/Naru/actions/runs/46226945884",
+    "artifact_name": "ART-V4-Godot-Xvfb-6v6-ff3ba1758d0355bae00d81de3ed6fc2e96c90be4",
+    "artifact_id": "15296034641",
+    "exact_capture_sha": "ff3ba1758d0355bae00d81de3ed6fc2e96c90be4",
+    "capture_ids": [
+      "NIN-047",
+      "NIN-048",
+      "NIN-049",
+      "NIN-050",
+      "NIN-051",
+      "NIN-052"
+    ],
+    "engine": "Godot 4.7.2 stable",
+    "renderer": "X11 + OpenGL Compatibility under Xvfb/llvmpipe; headless used only for editor import/cache preparation",
+    "viewport_px": [
+      1280,
+      720
+    ],
+    "video_duration_seconds": 15,
+    "screenshot_frame_time_seconds": 0.1,
+    "screenshot_ui_state": "6 VS 6",
+    "evidence_files": [
+      "batch-01/6v6.png",
+      "batch-01/6v6.mp4",
+      "batch-01/godot.log",
+      "import.log"
+    ],
+    "authored_draw_count_per_character": 184,
+    "screenshot_sha256": "b38e4c7075f99f9dc54c349506bc85d9205b0fc5de18afafb6ceb8f3e66d2b09",
+    "video_sha256": "395b59b6c3fcac95ce397d3e44281d813d41c14eb2718530771e6976e33de504",
+    "godot_log_sha256": "17e0d37bd29e964273ba40669db83ee509ef63f082c25c8478c76e5bbf5fea7b",
+    "import_log_sha256": "8bef8a4a9a11777402679bc7082446db2e2eac9ebf52aa5a09f2fda3c0976f02",
+    "scope": "Runtime smoke for overlay import and 6v6 character rendering. Not comprehensive gameplay or progression QA."
   }
 }
