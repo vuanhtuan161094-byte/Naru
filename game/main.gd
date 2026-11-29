@@ -534,7 +534,9 @@ func growth_detail(id: String,message: String="") -> void:
 	body.add_child(hero)
 	var hero_name=label(hero,str(reg.ninjas[id].name_vi),26)
 	hero_name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	hero_name.custom_minimum_size.y=56
+	hero_name.custom_minimum_size=Vector2(0,72)
+	hero_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	hero_name.text_overrun_behavior=TextServer.OVERRUN_NO_TRIMMING
 	hero_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hero_name.modulate=quality_color(int(p.quality))
 	var portrait=TextureRect.new()
@@ -632,6 +634,7 @@ func growth_detail(id: String,message: String="") -> void:
 		if natural and int(p.get("stars",1))>1:tooltip_sources.modifiers.append("Sao tự nhiên đã áp dụng cho nền/tăng trưởng: ×%.2f" % stat_snapshot.natural_star_multiplier)
 		if not natural and key in ["hp","patk","natk"]:tooltip_sources.modifiers.append("Sao trong trận: ×%.2f" % stat_snapshot.natural_star_multiplier)
 		l.tooltip_text=Stats.tooltip(reg,key,val,tooltip_sources)
+		stat_grid.add_child(l)
 
 const Journey=preload("res://game/player_journey.gd")
 var journey_tab=0
