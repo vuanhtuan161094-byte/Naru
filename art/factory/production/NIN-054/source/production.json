@@ -1,0 +1,140 @@
+{
+  "character_id": "NIN-054",
+  "identity": {
+    "name": "Tenten (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-054",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 6,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+        "sha256": "e5c29d9cbd19eb5d2ef421769f89420b2b76794042b1295cd038559bafae1a78",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+        "sha256": "87ca7445e13249932e9585c0a5d0ef9bc00e974e6667bd849d918c0ae6f6ba6c",
+        "dimensions_px": [
+          515,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-054",
+    "name": "Tenten (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/3710/Tenten",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/16/110946.jpg",
+    "sha256": "f9cc645f1baca0f739718c12f4c0d0b124a809b36e2667d544dc1fbd90abb9db",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-054.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [
+    {
+      "action": "hit",
+      "reason": "image generation returned HTTP 429 usage_limit_reached; no image was saved; atlas remains pending"
+    }
+  ],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-054.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-054_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "incomplete": {
+    "reason": "OpenAI imagegen returned HTTP 429 usage_limit_reached during action atlas generation.",
+    "missing_atlases": [
+      "hit_atlas.png"
+    ],
+    "available_atlases": [
+      "attack_atlas.png",
+      "cast_atlas.png",
+      "fall_atlas.png",
+      "idle_atlas.png",
+      "move_atlas.png"
+    ],
+    "runtime_ready": false,
+    "no_fabricated_or_reused_frames": true
+  }
+}

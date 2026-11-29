@@ -1,0 +1,274 @@
+{
+  "character_id": "NIN-055",
+  "identity": {
+    "name": "Gaara (Kazekage)",
+    "era": "Shippuden",
+    "form": "Kazekage-era base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-055",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "sha256": "9e7299934e6810fe2e2331f5253e2cb83ac452add5a41f93eb3a06e3d48fcb18",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "sha256": "67a50674e9907ff0cc5ea3ab3e463ee24c48037bccee1f8d7a3e8413e0bc7cef",
+        "dimensions_px": [
+          521,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-055",
+    "name": "Gaara (Kazekage)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/1662/Gaara",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/10/293375.jpg",
+    "sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-055.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-055.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-055.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "eae7d7674d27eea8cd838b33e69844fb5c8501a2eb0fd3647a40b955425aa7a4",
+      "size_bytes": 1580543,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2010,
+        782
+      ],
+      "sha256": "516ee98b9aeaa9dfd95e01720ff3f340ba6083366ddff782387c873fb0869119",
+      "size_bytes": 1457898,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "15795e7fd41c385acac04e1de735d837184577464f7ab0b1ee7a666bfa956838",
+      "size_bytes": 1712231,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "3f87aff348566f71816f27a8a5923a7df0224e5f602cdf8eb8d557c52d6dc715",
+      "size_bytes": 1382232,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "9caf959603a16a374cca9167fbca53c27723ec4ff593f0ed767c4ad2fa26036b",
+      "size_bytes": 1491743,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "30b70156b8088d341f477f6dbfeb31f4e22464248ea26d82d69492e6f82ffe5e",
+      "size_bytes": 1374816,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+      "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "227d5f2798d5c4f07ca0412ef0b40d91054469076d546e566e3b2656ae8ea228",
+      "size_bytes": 1227785,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+    }
+  }
+}

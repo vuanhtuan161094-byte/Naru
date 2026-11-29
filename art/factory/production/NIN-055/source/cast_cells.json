@@ -1,0 +1,243 @@
+{
+  "source_sha256": "9caf959603a16a374cca9167fbca53c27723ec4ff593f0ed767c4ad2fa26036b",
+  "atlas_size": [
+    1774,
+    887
+  ],
+  "grid": [
+    2,
+    6
+  ],
+  "alpha_threshold": 32,
+  "extraction": "equal_grid_cells",
+  "cells": [
+    {
+      "direction": "se",
+      "frame": 0,
+      "cell_rect": [
+        0,
+        0,
+        296,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        54,
+        24,
+        239,
+        411
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "se",
+      "frame": 1,
+      "cell_rect": [
+        296,
+        0,
+        591,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        54,
+        24,
+        240,
+        411
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "se",
+      "frame": 2,
+      "cell_rect": [
+        591,
+        0,
+        887,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        55,
+        24,
+        240,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "se",
+      "frame": 3,
+      "cell_rect": [
+        887,
+        0,
+        1183,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        54,
+        24,
+        239,
+        411
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "se",
+      "frame": 4,
+      "cell_rect": [
+        1183,
+        0,
+        1478,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        54,
+        24,
+        238,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "se",
+      "frame": 5,
+      "cell_rect": [
+        1478,
+        0,
+        1774,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        55,
+        24,
+        239,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 0,
+      "cell_rect": [
+        0,
+        444,
+        296,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        58,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 1,
+      "cell_rect": [
+        296,
+        444,
+        591,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        57,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 2,
+      "cell_rect": [
+        591,
+        444,
+        887,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        59,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 3,
+      "cell_rect": [
+        887,
+        444,
+        1183,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        58,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 4,
+      "cell_rect": [
+        1183,
+        444,
+        1478,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        58,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    },
+    {
+      "direction": "sw",
+      "frame": 5,
+      "cell_rect": [
+        1478,
+        444,
+        1774,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        59,
+        24,
+        246,
+        410
+      ],
+      "source_margin_px": 24,
+      "edge_contact": false,
+      "extraction": "equal_grid_cells"
+    }
+  ]
+}

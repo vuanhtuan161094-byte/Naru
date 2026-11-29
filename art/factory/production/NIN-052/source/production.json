@@ -1,0 +1,274 @@
+{
+  "character_id": "NIN-052",
+  "identity": {
+    "name": "Neji Hyuga (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-052",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "sha256": "28fbca529b6ada91ced91404a159871dd7857841a8a77cea894a20736ffe17a5",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "sha256": "0536d1ce0655ed2dc0d4f36e9d6f1bcdd2a90961ff44b871d1284d5d8ed6211b",
+        "dimensions_px": [
+          565,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-052",
+    "name": "Neji Hyuga (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/2/105538.jpg",
+    "sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-052.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-052.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-052.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "c343a3a3b317b87dd3880d07d5eae8e8936f4696a5131369d1326b1b37b9bf41",
+      "size_bytes": 1484728,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "7012c02ccc88323284aadbf448c7c1f3cb28a4b831b878f4a179400c0cb273c3",
+      "size_bytes": 1225620,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "2a3719a7e92caf60b0bc366d1c7afd3bde26da3c9a4c3a9ebe42a489b8e3e51a",
+      "size_bytes": 1381738,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "1d6343fc536d6215df93d6cb9b25462e989f80c9db3dc7c0a7d4c7a384b29918",
+      "size_bytes": 1280910,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "52538cea91961017e9a125925f1528fe8c0adef024fbee08e3d409bd21fa6805",
+      "size_bytes": 1252761,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "86bdb3ac8cde973aebf3ed9fc0f114bb6d15020b8d066e69463fe9fb71006060",
+      "size_bytes": 1164985,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/1694/Neji_Hyuuga",
+      "canon_reference_sha256": "f4efbf4e05f9190a5eb541cae80f1caee797d7481b99041e7b3e89364263e7df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-052_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "a5a84c5c7f5d19395ec369af45761ef652884974787a3efbdb1f3d58ff53370e",
+      "size_bytes": 1123817,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.790379+00:00"
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "character_id": "NIN-050",
+  "identity": {
+    "name": "Kiba Inuzuka (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-050",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "sha256": "58c285f4416593e8470bc64ed94f77f4da5a3fd94167df3b16c9d922b01919e3",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "sha256": "52ab8835d64ed94f3f7d109b7cb761f0340b9f6e2f7aa5ac628bc6b8e48b4044",
+        "dimensions_px": [
+          552,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-050",
+    "name": "Kiba Inuzuka (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/11/131217.jpg",
+    "sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-050.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-050.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-050.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "032eb961fbf8014a3ead4c3429a739b39eb1c4438e1d6bc40ea5d50274eadbf3",
+      "size_bytes": 1576203,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "456c6a316fc388d817e75ee4c5fa6b6f84d4ba2156f36d03e2ef096d9cb9fd41",
+      "size_bytes": 1234759,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "d45c89f44a4cf562b3f3dcf922fe121331d84aa973256e985f1d1613a162ac0b",
+      "size_bytes": 1367686,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "749684d84dd567b21042d32527353d1e649136322f4d7ddd4db6974fb4f26cbe",
+      "size_bytes": 1371100,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "f4f0f17cd58b04f8a3d4d9238360b1407870e86d797ef3c667855dc76ac7d5bb",
+      "size_bytes": 1196729,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "c36be1b282f3662c2e231e1c54898ecf7efc1826bc5871b444ce980575317c1d",
+      "size_bytes": 1273444,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "45de2987c097486975c7d1fc1036c04a47608c359d7b6e59a396834c674e9d79",
+      "size_bytes": 1193181,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+    }
+  }
+}

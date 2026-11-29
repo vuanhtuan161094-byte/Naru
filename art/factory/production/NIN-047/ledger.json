@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-047",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Choji Akimichi (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-047.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "0660ca58f0b943cbb6615e15550acbe2ab9fcfe6e087699bdbdc2e8e3a44d728",
+        "size_bytes": 1857117,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "621c2034909eba6865ffc317eb4c7620f053817c714330b358716cf28b5ae65d",
+        "size_bytes": 1466484,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "58c61b2ad5de461f98d8fcd8540ef4051e71b630c621ce945f7e9aea0f0b89f5",
+        "size_bytes": 2621543,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "2dc7bde579e8f45a951432dfd9496d4e302b835d9565a6884da6d4f2bbb017d4",
+        "size_bytes": 2688502,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "fce3edd299f58f0232c92c739872bf05fc4d6d81a32337bb9cffece04b0a9c85",
+        "size_bytes": 1599726,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "82fb61db1e1981714c814b135cc09ff32ce0e4985d97cd376479c677e9989cbf",
+        "size_bytes": 1606543,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+        "canon_reference_sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-047_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "eec99dd34dcac1e97389b9aca58316d879112ad92c69a35f1430b00d2a95a46e",
+        "size_bytes": 1490692,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:01.836567+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "0660ca58f0b943cbb6615e15550acbe2ab9fcfe6e087699bdbdc2e8e3a44d728",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "035184cd45dedacab80d9dad56cce1e72524e8b3fc3f3bdd25bef517deeb4d16",
+        "bounds": [
+          99,
+          56,
+          662,
+          1006
+        ],
+        "height": 950
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "4fa6b9894d7541c3fa3b7ef245c84fe0e446523132c460ba8bff8fcfd7c581f2",
+        "bounds": [
+          115,
+          60,
+          671,
+          1009
+        ],
+        "height": 949
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "eb4af61fcaa0bd8e04467935762a473838e772b84472dc8684f045a71c7a36ef"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/2008/Chouji_Akimichi",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/9/105421.jpg",
+      "sha256": "ea394c19fe2856af0671cc32fee5ebb693eb8b69431a1cb42ff19fdc021b88b3",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Shippuden",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "2dc7bde579e8f45a951432dfd9496d4e302b835d9565a6884da6d4f2bbb017d4",
+      "size_bytes": 2688502
+    },
+    "cast_atlas.png": {
+      "sha256": "fce3edd299f58f0232c92c739872bf05fc4d6d81a32337bb9cffece04b0a9c85",
+      "size_bytes": 1599726
+    },
+    "fall_atlas.png": {
+      "sha256": "eec99dd34dcac1e97389b9aca58316d879112ad92c69a35f1430b00d2a95a46e",
+      "size_bytes": 1490692
+    },
+    "hit_atlas.png": {
+      "sha256": "82fb61db1e1981714c814b135cc09ff32ce0e4985d97cd376479c677e9989cbf",
+      "size_bytes": 1606543
+    },
+    "idle_atlas.png": {
+      "sha256": "621c2034909eba6865ffc317eb4c7620f053817c714330b358716cf28b5ae65d",
+      "size_bytes": 1466484
+    },
+    "move_atlas.png": {
+      "sha256": "58c61b2ad5de461f98d8fcd8540ef4051e71b630c621ce945f7e9aea0f0b89f5",
+      "size_bytes": 2621543
+    },
+    "model.png": {
+      "sha256": "0660ca58f0b943cbb6615e15550acbe2ab9fcfe6e087699bdbdc2e8e3a44d728",
+      "size_bytes": 1857117
+    },
+    "identity_reference.png": {
+      "sha256": "eb4af61fcaa0bd8e04467935762a473838e772b84472dc8684f045a71c7a36ef",
+      "size_bytes": 17372
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-047.png": "f6a190c699852b553c6d7496843690fe665d4f33be621835ac0f8af1b78e0120",
+    "animation/NIN-047/idle_se.png": "8198866644beaa5b685fc50b95e51ccb741ec49292af20b90f7a6752c2f8fb77",
+    "animation/NIN-047/idle_sw.png": "65816bf3f4a9b07cb771b92cac12c280dc0efb9b5bf4ca1261e4f0d3a00aea85",
+    "animation/NIN-047/move_se.png": "8af20f60c80c4ffb25dc324634efa9839717d3f45a79228e4de5e16bbdeb980d",
+    "animation/NIN-047/move_sw.png": "7583e702df9c3994a9f6ed030a44f138603dc500dc940cea730c0619862c37bb",
+    "animation/NIN-047/attack_se.png": "5e2256a549704e9be23bb05ab38fa76738053407e88745ef6ed734407ba00c74",
+    "animation/NIN-047/attack_sw.png": "707290a4b97b4f9a53f9a1bfbc6fefd51d36dcd68daefb753dcfee02e0e6a72a",
+    "animation/NIN-047/cast_se.png": "4572b48b75710151204473ffd8d773d41ed1c799ba221c546d51896c6198c383",
+    "animation/NIN-047/cast_sw.png": "0fc8ba137f588414926ccbc99e078a08805b6d8c089059565cc719f5f6daeecc",
+    "animation/NIN-047/hit_se.png": "0c4fbbd2fcae32488ddedec5d0e7dbbfad0330024522832e85fdb9567e418855",
+    "animation/NIN-047/hit_sw.png": "5a8b412d8fd9ac9a110925cd3c5e7dfb97ddf0baaac0cc507ad2dc7b5e1900cd",
+    "animation/NIN-047/fall_se.png": "c509512cf6d23bdd2bf286beec55837503811970cbc9464e18bf77273bc97d1f",
+    "animation/NIN-047/fall_sw.png": "10ce9615f4f0bbd733093c8dc4f4e3c8539570165b233efdf8ac3ed6bcd2980f"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.265487,
+      "source_heights": [
+        339,
+        339,
+        343,
+        346,
+        339,
+        339
+      ],
+      "source_widths": [
+        203,
+        199,
+        200,
+        199,
+        198,
+        201
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        340,
+        344,
+        348,
+        337,
+        337
+      ],
+      "source_widths": [
+        205,
+        205,
+        205,
+        205,
+        207,
+        205
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.286624,
+      "source_heights": [
+        314,
+        291,
+        310,
+        275,
+        303,
+        289,
+        316,
+        278
+      ],
+      "source_widths": [
+        227,
+        191,
+        201,
+        210,
+        225,
+        192,
+        202,
+        218
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.28754,
+      "source_heights": [
+        313,
+        286,
+        310,
+        277,
+        300,
+        282,
+        308,
+        263
+      ],
+      "source_widths": [
+        216,
+        183,
+        192,
+        207,
+        232,
+        187,
+        200,
+        217
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.272727,
+      "source_heights": [
+        330,
+        314,
+        301,
+        296,
+        294,
+        312
+      ],
+      "source_widths": [
+        201,
+        197,
+        207,
+        273,
+        266,
+        210
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.283019,
+      "source_heights": [
+        318,
+        302,
+        292,
+        290,
+        284,
+        315
+      ],
+      "source_widths": [
+        215,
+        220,
+        245,
+        302,
+        293,
+        212
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.263158,
+      "source_heights": [
+        342,
+        342,
+        342,
+        342,
+        338,
+        340
+      ],
+      "source_widths": [
+        218,
+        220,
+        217,
+        218,
+        218,
+        219
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        337,
+        337,
+        337,
+        336,
+        336
+      ],
+      "source_widths": [
+        224,
+        223,
+        219,
+        219,
+        220,
+        223
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.217918,
+      "source_heights": [
+        413,
+        410,
+        389,
+        413
+      ],
+      "source_widths": [
+        264,
+        327,
+        304,
+        254
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.218447,
+      "source_heights": [
+        412,
+        409,
+        389,
+        415
+      ],
+      "source_widths": [
+        267,
+        331,
+        307,
+        264
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.202299,
+      "source_heights": [
+        393,
+        365,
+        323,
+        214
+      ],
+      "source_widths": [
+        331,
+        296,
+        399,
+        435
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.203704,
+      "source_heights": [
+        396,
+        368,
+        325,
+        213
+      ],
+      "source_widths": [
+        334,
+        298,
+        406,
+        432
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "PENDING_XVFB_CAPTURE",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T04:53:03Z",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Choji’s stocky build, cheek marks, and red armored outfit read at game scale; the action rows remain clear.",
+      "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-047.json",
+    "sha256": "08d32229e9d81c62251eda97b7a4499a65e99094a4da077955f621f902892fa7"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "d9cb949444dede2334fbafaf6d9b993abcabaf7d6eec18b4c3087322a63d3229"
+  }
+}

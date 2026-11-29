@@ -1,0 +1,274 @@
+{
+  "character_id": "NIN-051",
+  "identity": {
+    "name": "Shino Aburame (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-051",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "sha256": "8221fe3385ea5701e3de9c560ed04061d23b4700ec4c5b5b5c689438826b3c19",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "sha256": "fb3485b00b7dd420b2b2b4b4ffad4a540ba5b30605a8396e1fff705d71224074",
+        "dimensions_px": [
+          494,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-051",
+    "name": "Shino Aburame (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/3428/Shino_Aburame",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/16/292449.jpg",
+    "sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-051.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-051.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-051.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "97c925677b4d4a8c787a3857a90e85bb60a1256c6e3126c84ce358f0acfef619",
+      "size_bytes": 1442134,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "d271978c9b506469eb6b5dd4da838d8f044be9b2454a213a577ce9515a89e181",
+      "size_bytes": 1154070,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "9a660d6a94f2ea012ddf6016914128062bb0d7f767bcc8a2f76fc6cc39fa87a1",
+      "size_bytes": 1303071,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "cc484d9336e65aa38e83a58b4b22e99bfcfc9a7d0a43030f440d8b8c9e6dca1d",
+      "size_bytes": 1235503,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "40257f3dc027ba9743e8d34c311bd91667b7130d4e2bae399e76235ba0b9128c",
+      "size_bytes": 1059434,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "10c927483cb27ad50614125f84d0bdcccc1f3e3d9212c08b2e56b2df4b575a85",
+      "size_bytes": 1081335,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "2da55dfe574b416c9913b39eab79711f5a4cb40766fa28d73adad589e25d0b03",
+      "size_bytes": 1045732,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+    }
+  }
+}

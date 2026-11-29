@@ -1,0 +1,152 @@
+{
+  "character_id": "NIN-056",
+  "identity": {
+    "name": "Temari (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-056",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 3,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+        "sha256": "474c7f796029427814acb7f989a3eaff15feeb836ae319ee962ee144b7ed420c",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+        "sha256": "8c505b72e8ae26c3049ca5b618b6cf4d1784e0f3cd4b6249028762bdd30e3b61",
+        "dimensions_px": [
+          536,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-056",
+    "name": "Temari (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/2174/Temari",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/13/292452.jpg",
+    "sha256": "e3985cceff6c433743ea9d79c2cc1d2de41c5fcda49cc54d518bbc2b754ccb21",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-056.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [
+    {
+      "action": "move",
+      "reason": "image generation returned HTTP 429 usage_limit_reached; no image was saved; atlas remains pending"
+    },
+    {
+      "action": "attack",
+      "reason": "image generation returned HTTP 429 usage_limit_reached; no image was saved; atlas remains pending"
+    },
+    {
+      "action": "cast",
+      "reason": "image generation returned HTTP 429 usage_limit_reached; no image was saved; atlas remains pending"
+    },
+    {
+      "action": "hit",
+      "reason": "image generation returned HTTP 429 usage_limit_reached; no image was saved; atlas remains pending"
+    }
+  ],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-056.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-056_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "incomplete": {
+    "reason": "OpenAI imagegen returned HTTP 429 usage_limit_reached during action atlas generation.",
+    "missing_atlases": [
+      "move_atlas.png",
+      "attack_atlas.png",
+      "cast_atlas.png",
+      "hit_atlas.png"
+    ],
+    "available_atlases": [
+      "fall_atlas.png",
+      "idle_atlas.png"
+    ],
+    "runtime_ready": false,
+    "no_fabricated_or_reused_frames": true
+  }
+}

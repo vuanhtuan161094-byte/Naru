@@ -1,0 +1,274 @@
+{
+  "character_id": "NIN-048",
+  "identity": {
+    "name": "Ino Yamanaka (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-048",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "sha256": "35322625b080c833ac43e6d44db9019c5e2a53ead955a66323a3fcec8e58b623",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "sha256": "193aea45fd8e182a221b13fb89c231913364707a5660561ab5a173c492966236",
+        "dimensions_px": [
+          533,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_attempt_count": 7,
+  "identity_sample_review": {
+    "status": "PASS_AT_96X112",
+    "method": "Two locked SE/SW views reviewed once at game scale before atlas production.",
+    "owner_acceptance": "PENDING"
+  },
+  "canon_reference_source": {
+    "character_id": "NIN-048",
+    "name": "Ino Yamanaka (Shippuden)",
+    "era": "Shippuden",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/9/60062.jpg",
+    "sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-048.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "source_render_rejections": [],
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-048.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-048.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "976469b90001f8b3aad549b9930131872331fd9c795868279befccfaad951cb9",
+      "size_bytes": 1628120,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "cfdac4622d85aedba404bd1f4b485934913c78293323edbe7f6ee74ef6b2f13f",
+      "size_bytes": 2704841,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "7af0a6cba4ca07a03002692f191fddb03247df279769397921a4bf10aa17c783",
+      "size_bytes": 1688290,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "467367042c52328fe4dc140654b572dd0ea0d629e1121753cbc38f4901614f22",
+      "size_bytes": 1473123,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "f2e55e3e8746aa0c8ebf11c9980a2dfb189a4149dc04852c52e213efc630f75a",
+      "size_bytes": 1318633,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "22d1e324c1d3416715cb6b0c01824106f39cb4a8f2f1921ec068852d4a1b1887",
+      "size_bytes": 1437240,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "4112083f699ec7b42f6a48c1872454537d6f9c6ea78f84310746e5a8d35b76f1",
+      "size_bytes": 1339173,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+    }
+  }
+}

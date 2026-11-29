@@ -1,0 +1,167 @@
+{
+  "source_sha256": "2da55dfe574b416c9913b39eab79711f5a4cb40766fa28d73adad589e25d0b03",
+  "atlas_size": [
+    1774,
+    887
+  ],
+  "grid": [
+    2,
+    4
+  ],
+  "alpha_threshold": 32,
+  "extraction": "row_alpha_runs_variable_width",
+  "cells": [
+    {
+      "direction": "se",
+      "frame": 0,
+      "cell_rect": [
+        84,
+        0,
+        332,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        10,
+        246,
+        424
+      ],
+      "source_margin_px": 2,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "se",
+      "frame": 1,
+      "cell_rect": [
+        525,
+        0,
+        755,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        36,
+        228,
+        423
+      ],
+      "source_margin_px": 2,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "se",
+      "frame": 2,
+      "cell_rect": [
+        924,
+        0,
+        1213,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        112,
+        286,
+        423
+      ],
+      "source_margin_px": 3,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "se",
+      "frame": 3,
+      "cell_rect": [
+        1324,
+        0,
+        1751,
+        444
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        243,
+        424,
+        421
+      ],
+      "source_margin_px": 3,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "sw",
+      "frame": 0,
+      "cell_rect": [
+        108,
+        444,
+        357,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        2,
+        10,
+        246,
+        425
+      ],
+      "source_margin_px": 2,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "sw",
+      "frame": 1,
+      "cell_rect": [
+        535,
+        444,
+        768,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        46,
+        230,
+        425
+      ],
+      "source_margin_px": 3,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "sw",
+      "frame": 2,
+      "cell_rect": [
+        953,
+        444,
+        1239,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        121,
+        283,
+        424
+      ],
+      "source_margin_px": 3,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    },
+    {
+      "direction": "sw",
+      "frame": 3,
+      "cell_rect": [
+        1327,
+        444,
+        1750,
+        887
+      ],
+      "alpha_bounds_in_cell": [
+        3,
+        248,
+        420,
+        422
+      ],
+      "source_margin_px": 3,
+      "edge_contact": false,
+      "extraction": "row_alpha_runs_variable_width"
+    }
+  ]
+}

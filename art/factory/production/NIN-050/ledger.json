@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-050",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Kiba Inuzuka (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-050.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "032eb961fbf8014a3ead4c3429a739b39eb1c4438e1d6bc40ea5d50274eadbf3",
+        "size_bytes": 1576203,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "456c6a316fc388d817e75ee4c5fa6b6f84d4ba2156f36d03e2ef096d9cb9fd41",
+        "size_bytes": 1234759,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "d45c89f44a4cf562b3f3dcf922fe121331d84aa973256e985f1d1613a162ac0b",
+        "size_bytes": 1367686,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "749684d84dd567b21042d32527353d1e649136322f4d7ddd4db6974fb4f26cbe",
+        "size_bytes": 1371100,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "f4f0f17cd58b04f8a3d4d9238360b1407870e86d797ef3c667855dc76ac7d5bb",
+        "size_bytes": 1196729,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "c36be1b282f3662c2e231e1c54898ecf7efc1826bc5871b444ce980575317c1d",
+        "size_bytes": 1273444,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+        "canon_reference_sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-050_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "45de2987c097486975c7d1fc1036c04a47608c359d7b6e59a396834c674e9d79",
+        "size_bytes": 1193181,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.923755+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "032eb961fbf8014a3ead4c3429a739b39eb1c4438e1d6bc40ea5d50274eadbf3",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "44f8f4fc780dd34d99804024bd94f2dc678796a25bf6d6f0c4d90a825841aeb5",
+        "bounds": [
+          158,
+          24,
+          624,
+          1013
+        ],
+        "height": 989
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "0bfc21025054c485c0021ff82b490ddd84021e57a04cab5b151e582b38b3f94c",
+        "bounds": [
+          132,
+          24,
+          610,
+          1018
+        ],
+        "height": 994
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "80a511612985f43a9c0dd7e1a52c9059dde9a798cd1f18d46fff579406c8268f"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/3495/Kiba_Inuzuka",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/11/131217.jpg",
+      "sha256": "7d8f5a9b618d2b144384cd5da162a9da5c41a4f7b9d78ef27e9e70e1e1e7cfc1",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Shippuden",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "749684d84dd567b21042d32527353d1e649136322f4d7ddd4db6974fb4f26cbe",
+      "size_bytes": 1371100
+    },
+    "cast_atlas.png": {
+      "sha256": "f4f0f17cd58b04f8a3d4d9238360b1407870e86d797ef3c667855dc76ac7d5bb",
+      "size_bytes": 1196729
+    },
+    "fall_atlas.png": {
+      "sha256": "45de2987c097486975c7d1fc1036c04a47608c359d7b6e59a396834c674e9d79",
+      "size_bytes": 1193181
+    },
+    "hit_atlas.png": {
+      "sha256": "c36be1b282f3662c2e231e1c54898ecf7efc1826bc5871b444ce980575317c1d",
+      "size_bytes": 1273444
+    },
+    "idle_atlas.png": {
+      "sha256": "456c6a316fc388d817e75ee4c5fa6b6f84d4ba2156f36d03e2ef096d9cb9fd41",
+      "size_bytes": 1234759
+    },
+    "move_atlas.png": {
+      "sha256": "d45c89f44a4cf562b3f3dcf922fe121331d84aa973256e985f1d1613a162ac0b",
+      "size_bytes": 1367686
+    },
+    "model.png": {
+      "sha256": "032eb961fbf8014a3ead4c3429a739b39eb1c4438e1d6bc40ea5d50274eadbf3",
+      "size_bytes": 1576203
+    },
+    "identity_reference.png": {
+      "sha256": "80a511612985f43a9c0dd7e1a52c9059dde9a798cd1f18d46fff579406c8268f",
+      "size_bytes": 21460
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-050.png": "59e1393c7747cab19e45d89e3a18b4ad16ea80832df247f41102cdffa967bf59",
+    "animation/NIN-050/idle_se.png": "0465245767dbfa4d6779d4744e7ec9da18ad02efc8d2ba6dccc1178d8d4cd6b1",
+    "animation/NIN-050/idle_sw.png": "6182619b5e532b2c647884e4c1f7215d1883980172b7d143761d2a067e1a334b",
+    "animation/NIN-050/move_se.png": "f6ce4772a71c3461517bc9f378a30cba4352575132837acbcd941f4dfbede772",
+    "animation/NIN-050/move_sw.png": "6d5f2432f78528e69a0fdf549edc606ba48883db3ed3674ddf2d632f796eb8e5",
+    "animation/NIN-050/attack_se.png": "8eba98a51281e4ad53ae5466318ba5244287c9fcfc318c263d80b74854a3b609",
+    "animation/NIN-050/attack_sw.png": "e6c9837da15e3601d5b1d11fe78e03735ec11013831ff6a5a0fd60232dd257e4",
+    "animation/NIN-050/cast_se.png": "4803534d72c0ee050d55e3513aa2e6d7adfb5465ac76775271d51698c448ff62",
+    "animation/NIN-050/cast_sw.png": "34b592bd6993d99d5d83d35b845229bcd92cfc84f5b93ae0692b035a8b071c67",
+    "animation/NIN-050/hit_se.png": "2efc4a8bf3be0fc7ce9a17b9999cff7ca339bd05453ca369b0c89319c875dca1",
+    "animation/NIN-050/hit_sw.png": "baf7d589a688dfb26eb222f40f2d830d00e31e0499c0642b4a6991d8d04cb034",
+    "animation/NIN-050/fall_se.png": "83bc4d2202e78afb3599017f3956e10cf29f993c5db58001607d5f956b7599a3",
+    "animation/NIN-050/fall_sw.png": "97f999445d2ed1831cd5cfb8258e09f92721c328102e8a7786fee248a57f8fe4"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        338,
+        338,
+        342,
+        336,
+        334
+      ],
+      "source_widths": [
+        181,
+        178,
+        179,
+        179,
+        180,
+        184
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.268657,
+      "source_heights": [
+        335,
+        338,
+        341,
+        341,
+        334,
+        333
+      ],
+      "source_widths": [
+        189,
+        188,
+        185,
+        185,
+        190,
+        190
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.29316,
+      "source_heights": [
+        307,
+        291,
+        297,
+        295,
+        296,
+        286,
+        303,
+        276
+      ],
+      "source_widths": [
+        228,
+        182,
+        201,
+        214,
+        233,
+        186,
+        210,
+        204
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.290323,
+      "source_heights": [
+        310,
+        292,
+        300,
+        286,
+        303,
+        292,
+        299,
+        276
+      ],
+      "source_widths": [
+        228,
+        213,
+        202,
+        208,
+        235,
+        228,
+        204,
+        212
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 2,
+        "removed_pixels": 10
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.27027,
+      "source_heights": [
+        333,
+        330,
+        325,
+        305,
+        298,
+        330
+      ],
+      "source_widths": [
+        192,
+        203,
+        214,
+        296,
+        254,
+        203
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.275229,
+      "source_heights": [
+        327,
+        322,
+        323,
+        305,
+        291,
+        324
+      ],
+      "source_widths": [
+        208,
+        209,
+        233,
+        315,
+        283,
+        207
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.265487,
+      "source_heights": [
+        339,
+        339,
+        338,
+        338,
+        338,
+        339
+      ],
+      "source_widths": [
+        185,
+        204,
+        185,
+        185,
+        184,
+        185
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        338,
+        337,
+        338,
+        337,
+        337
+      ],
+      "source_widths": [
+        189,
+        207,
+        189,
+        188,
+        188,
+        189
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.213777,
+      "source_heights": [
+        421,
+        412,
+        377,
+        419
+      ],
+      "source_widths": [
+        219,
+        289,
+        248,
+        226
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.216867,
+      "source_heights": [
+        415,
+        413,
+        371,
+        415
+      ],
+      "source_widths": [
+        227,
+        281,
+        257,
+        230
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215686,
+      "source_heights": [
+        408,
+        366,
+        298,
+        198
+      ],
+      "source_widths": [
+        265,
+        272,
+        318,
+        408
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.214797,
+      "source_heights": [
+        419,
+        367,
+        301,
+        208
+      ],
+      "source_widths": [
+        266,
+        274,
+        326,
+        397
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "PENDING_XVFB_CAPTURE",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T04:53:03Z",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Shaggy hair, red cheek marks, and fur collar read; the movement and attack poses remain clear.",
+      "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-050.json",
+    "sha256": "509088d214cec558f679bb5577be5ee937fe3c6aad392bdf4819395d8e1f255a"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "e371394fafa04f10d9f13970dacd94a3de1c1e447d85ab43cb4d466f1f1af3f9"
+  }
+}

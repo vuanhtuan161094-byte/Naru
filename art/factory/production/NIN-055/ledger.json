@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-055",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Gaara (Kazekage)",
+    "era": "Shippuden",
+    "form": "Kazekage-era base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-055.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "eae7d7674d27eea8cd838b33e69844fb5c8501a2eb0fd3647a40b955425aa7a4",
+        "size_bytes": 1580543,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2010,
+          782
+        ],
+        "sha256": "516ee98b9aeaa9dfd95e01720ff3f340ba6083366ddff782387c873fb0869119",
+        "size_bytes": 1457898,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "15795e7fd41c385acac04e1de735d837184577464f7ab0b1ee7a666bfa956838",
+        "size_bytes": 1712231,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "3f87aff348566f71816f27a8a5923a7df0224e5f602cdf8eb8d557c52d6dc715",
+        "size_bytes": 1382232,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "9caf959603a16a374cca9167fbca53c27723ec4ff593f0ed767c4ad2fa26036b",
+        "size_bytes": 1491743,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "30b70156b8088d341f477f6dbfeb31f4e22464248ea26d82d69492e6f82ffe5e",
+        "size_bytes": 1374816,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/1662/Gaara",
+        "canon_reference_sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-055_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "227d5f2798d5c4f07ca0412ef0b40d91054469076d546e566e3b2656ae8ea228",
+        "size_bytes": 1227785,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:02.920921+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "eae7d7674d27eea8cd838b33e69844fb5c8501a2eb0fd3647a40b955425aa7a4",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "50888843396d3aec81a57f69026ee341eab692fa49ff783e62e50d7ab25e23d9",
+        "bounds": [
+          185,
+          83,
+          586,
+          979
+        ],
+        "height": 896
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "4369baa13c92f5e73ab03e8e5d40e05610ba54dc1cdfae57370090bafb60b053",
+        "bounds": [
+          160,
+          86,
+          565,
+          979
+        ],
+        "height": 893
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "5ff9512a8ee40250e79fb9eb7371ab4f1dbe74831a94f3bdd153c4f9e1e1dad2"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/1662/Gaara",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/10/293375.jpg",
+      "sha256": "d4addbdb4744f0ea928eec46275708a35f566cd7ac68c7a524ce1bbd9a6a97d9",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Shippuden",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "3f87aff348566f71816f27a8a5923a7df0224e5f602cdf8eb8d557c52d6dc715",
+      "size_bytes": 1382232
+    },
+    "cast_atlas.png": {
+      "sha256": "9caf959603a16a374cca9167fbca53c27723ec4ff593f0ed767c4ad2fa26036b",
+      "size_bytes": 1491743
+    },
+    "fall_atlas.png": {
+      "sha256": "227d5f2798d5c4f07ca0412ef0b40d91054469076d546e566e3b2656ae8ea228",
+      "size_bytes": 1227785
+    },
+    "hit_atlas.png": {
+      "sha256": "30b70156b8088d341f477f6dbfeb31f4e22464248ea26d82d69492e6f82ffe5e",
+      "size_bytes": 1374816
+    },
+    "idle_atlas.png": {
+      "sha256": "516ee98b9aeaa9dfd95e01720ff3f340ba6083366ddff782387c873fb0869119",
+      "size_bytes": 1457898
+    },
+    "move_atlas.png": {
+      "sha256": "15795e7fd41c385acac04e1de735d837184577464f7ab0b1ee7a666bfa956838",
+      "size_bytes": 1712231
+    },
+    "model.png": {
+      "sha256": "eae7d7674d27eea8cd838b33e69844fb5c8501a2eb0fd3647a40b955425aa7a4",
+      "size_bytes": 1580543
+    },
+    "identity_reference.png": {
+      "sha256": "5ff9512a8ee40250e79fb9eb7371ab4f1dbe74831a94f3bdd153c4f9e1e1dad2",
+      "size_bytes": 22742
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-055.png": "0f2e76dfa88e36d6e53fca37e6ae76c2d641825bf8987da3eab1861f92fe3f39",
+    "animation/NIN-055/idle_se.png": "78a5f6b7c4f9426585cd2925728a003cf2ffa366e97afebaa6465b35ceab780e",
+    "animation/NIN-055/idle_sw.png": "0d959295a7d72016715ed52819c0b405dbf8d4c7851adbe427af05a1ae9236fe",
+    "animation/NIN-055/move_se.png": "17ea6e6b030fe7b3042f02579bbbcfa7193790dccc4804c4af5ef1596f2fe543",
+    "animation/NIN-055/move_sw.png": "9695b91eb9dbe3b6aeab0fd9b2659804c7cb89d6bdf2e89ff012c3677e060180",
+    "animation/NIN-055/attack_se.png": "53bec45f9654499084309a171f495e3f8656fbe4df7393376a7d9522fd74a1f3",
+    "animation/NIN-055/attack_sw.png": "26eccab36bd96dd6707dcbdf4affcb13295e7f048094c83b36797516afb05f20",
+    "animation/NIN-055/cast_se.png": "f45662162e478737e217c8a7162a6fcaf382884994f2b1c63155af050408a621",
+    "animation/NIN-055/cast_sw.png": "5208a4e7d3f0525a499ee8ff47e3b988c4d3af0091480f3e9f52c3732ffcfb5d",
+    "animation/NIN-055/hit_se.png": "0dbcd1d1b41d989e662444aed0eb0e4693afddebd13f87c49baa2f1920312a44",
+    "animation/NIN-055/hit_sw.png": "056f979e5ba1f70b350d155ac76352f4580b10193a316dbc257b837bb38057cf",
+    "animation/NIN-055/fall_se.png": "196a6694cbed573c44b88677c4184dbc55331fc27592a0a8e720a69a06e724dc",
+    "animation/NIN-055/fall_sw.png": "91ed92549187d9a473225e1f59109808b2bd00eee3c682574acd648044ff979c"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.26087,
+      "source_heights": [
+        345,
+        345,
+        352,
+        357,
+        346,
+        345
+      ],
+      "source_widths": [
+        182,
+        177,
+        173,
+        177,
+        181,
+        181
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.25641,
+      "source_heights": [
+        351,
+        354,
+        362,
+        366,
+        347,
+        347
+      ],
+      "source_widths": [
+        181,
+        177,
+        173,
+        178,
+        182,
+        179
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.289389,
+      "source_heights": [
+        311,
+        295,
+        320,
+        290,
+        307,
+        285,
+        311,
+        286
+      ],
+      "source_widths": [
+        234,
+        231,
+        211,
+        222,
+        228,
+        221,
+        210,
+        226
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.289389,
+      "source_heights": [
+        311,
+        289,
+        315,
+        289,
+        310,
+        286,
+        309,
+        285
+      ],
+      "source_widths": [
+        235,
+        227,
+        219,
+        224,
+        230,
+        223,
+        216,
+        225
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267857,
+      "source_heights": [
+        336,
+        318,
+        319,
+        316,
+        318,
+        325
+      ],
+      "source_widths": [
+        162,
+        170,
+        201,
+        226,
+        226,
+        164
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.273556,
+      "source_heights": [
+        329,
+        313,
+        321,
+        321,
+        322,
+        326
+      ],
+      "source_widths": [
+        163,
+        172,
+        205,
+        232,
+        228,
+        163
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.232558,
+      "source_heights": [
+        387,
+        387,
+        386,
+        387,
+        386,
+        386
+      ],
+      "source_widths": [
+        185,
+        186,
+        185,
+        185,
+        184,
+        184
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.233161,
+      "source_heights": [
+        386,
+        386,
+        386,
+        386,
+        386,
+        386
+      ],
+      "source_widths": [
+        188,
+        189,
+        187,
+        188,
+        188,
+        187
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215311,
+      "source_heights": [
+        418,
+        412,
+        401,
+        417
+      ],
+      "source_widths": [
+        250,
+        274,
+        257,
+        219
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.216346,
+      "source_heights": [
+        416,
+        415,
+        401,
+        419
+      ],
+      "source_widths": [
+        238,
+        282,
+        257,
+        221
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.213777,
+      "source_heights": [
+        421,
+        381,
+        306,
+        203
+      ],
+      "source_widths": [
+        272,
+        259,
+        302,
+        399
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.212048,
+      "source_heights": [
+        416,
+        376,
+        296,
+        196
+      ],
+      "source_widths": [
+        275,
+        265,
+        326,
+        415
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "PENDING_XVFB_CAPTURE",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T04:53:03Z",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Red hair, gourd, and red Kazekage outfit read; action poses remain clear at game scale.",
+      "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-055.json",
+    "sha256": "e63aaa5a696bb6dec4c0518029f2ee872279b778dd8cbce5b9024a4a8d3dc150"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "082b26c813b3821889972dd5475d709f0426b8b1fda6c6c946f62640535668ab"
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-048",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Ino Yamanaka (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-048.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "976469b90001f8b3aad549b9930131872331fd9c795868279befccfaad951cb9",
+        "size_bytes": 1628120,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "cfdac4622d85aedba404bd1f4b485934913c78293323edbe7f6ee74ef6b2f13f",
+        "size_bytes": 2704841,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "7af0a6cba4ca07a03002692f191fddb03247df279769397921a4bf10aa17c783",
+        "size_bytes": 1688290,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "467367042c52328fe4dc140654b572dd0ea0d629e1121753cbc38f4901614f22",
+        "size_bytes": 1473123,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "f2e55e3e8746aa0c8ebf11c9980a2dfb189a4149dc04852c52e213efc630f75a",
+        "size_bytes": 1318633,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "22d1e324c1d3416715cb6b0c01824106f39cb4a8f2f1921ec068852d4a1b1887",
+        "size_bytes": 1437240,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+        "canon_reference_sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-048_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "4112083f699ec7b42f6a48c1872454537d6f9c6ea78f84310746e5a8d35b76f1",
+        "size_bytes": 1339173,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:03.614666+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "976469b90001f8b3aad549b9930131872331fd9c795868279befccfaad951cb9",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "a4bb22207406e9e8fc22e36afc800dc6fa2bb2f8e7c82b95445189935df946d5",
+        "bounds": [
+          207,
+          108,
+          605,
+          988
+        ],
+        "height": 880
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "b53d9ee3c14a6560b3f5f1808271764caadb4ad7bc7086cba499bcb2c209c186",
+        "bounds": [
+          155,
+          108,
+          569,
+          986
+        ],
+        "height": 878
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "3fb180d60eca91dad1f0cd9f907ce55e1919bd93bc5d854723955cb163f8b6af"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/2009/Ino_Yamanaka",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/9/60062.jpg",
+      "sha256": "afa953806149733f188857b81b30181792a7c3a9bd1ae9798a788890e9338750",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Shippuden",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "467367042c52328fe4dc140654b572dd0ea0d629e1121753cbc38f4901614f22",
+      "size_bytes": 1473123
+    },
+    "cast_atlas.png": {
+      "sha256": "f2e55e3e8746aa0c8ebf11c9980a2dfb189a4149dc04852c52e213efc630f75a",
+      "size_bytes": 1318633
+    },
+    "fall_atlas.png": {
+      "sha256": "4112083f699ec7b42f6a48c1872454537d6f9c6ea78f84310746e5a8d35b76f1",
+      "size_bytes": 1339173
+    },
+    "hit_atlas.png": {
+      "sha256": "22d1e324c1d3416715cb6b0c01824106f39cb4a8f2f1921ec068852d4a1b1887",
+      "size_bytes": 1437240
+    },
+    "idle_atlas.png": {
+      "sha256": "cfdac4622d85aedba404bd1f4b485934913c78293323edbe7f6ee74ef6b2f13f",
+      "size_bytes": 2704841
+    },
+    "move_atlas.png": {
+      "sha256": "7af0a6cba4ca07a03002692f191fddb03247df279769397921a4bf10aa17c783",
+      "size_bytes": 1688290
+    },
+    "model.png": {
+      "sha256": "976469b90001f8b3aad549b9930131872331fd9c795868279befccfaad951cb9",
+      "size_bytes": 1628120
+    },
+    "identity_reference.png": {
+      "sha256": "3fb180d60eca91dad1f0cd9f907ce55e1919bd93bc5d854723955cb163f8b6af",
+      "size_bytes": 21077
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-048.png": "6089d564ea5f58e6d5d7e26e8d56fa07efe0ee5abc54dd8b394ff60fb7ade888",
+    "animation/NIN-048/idle_se.png": "1cbcd0656f4ac8adbae564ecba20f447eb85d7edded031d2fe3bc1230a394242",
+    "animation/NIN-048/idle_sw.png": "3ee86d6c901977ae336b04b1c356cc7967be444f14b8197f0f30b897c1ca9dbe",
+    "animation/NIN-048/move_se.png": "702afdca53ac1d2b77fc66d800539bdef27d1c9d6081cee79463a3b124401a45",
+    "animation/NIN-048/move_sw.png": "81a01ef25b88796d47803de260b966ee7402ed5f66b7c4f8facf527a6bade78b",
+    "animation/NIN-048/attack_se.png": "18e29cd651942363f6b42784aaa9a6abdcad7ad8242d5873770bc3be763fa9a8",
+    "animation/NIN-048/attack_sw.png": "1c724dcf23d44b9aa4ae217b20cc6a0d297d21016da0dc3eb98ad3a5f4b11b2e",
+    "animation/NIN-048/cast_se.png": "2465972e313c750a6c0f3e10e669a13200619dd230b29479067b2dff2fd1d5ca",
+    "animation/NIN-048/cast_sw.png": "23b7eee003cb876b395268e06d1a91f0a028130651a1904e6af61156bdc79ff7",
+    "animation/NIN-048/hit_se.png": "2d61ec33b067632c039254b91a4e36e516031f5927cbc34e837becd0182f058d",
+    "animation/NIN-048/hit_sw.png": "71bd86b54eee5f428d0ce3f65ba7fae2599e3cc2e608b1042a42cdc35216b10e",
+    "animation/NIN-048/fall_se.png": "27cf166204935b452a7deeeda32a706b6490f2d41f72bcda40519188cc5b2f11",
+    "animation/NIN-048/fall_sw.png": "8babdbb9fc48612eaab5161a66c5c0a48e7fa9f3e6c5f46eba2f050d644a5357"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267857,
+      "source_heights": [
+        336,
+        335,
+        341,
+        344,
+        335,
+        331
+      ],
+      "source_widths": [
+        176,
+        193,
+        198,
+        197,
+        195,
+        191
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.264264,
+      "source_heights": [
+        330,
+        332,
+        341,
+        344,
+        333,
+        330
+      ],
+      "source_widths": [
+        177,
+        194,
+        200,
+        197,
+        195,
+        333
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.29703,
+      "source_heights": [
+        303,
+        283,
+        296,
+        269,
+        292,
+        270,
+        297,
+        253
+      ],
+      "source_widths": [
+        193,
+        185,
+        192,
+        199,
+        210,
+        199,
+        196,
+        216
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.294118,
+      "source_heights": [
+        306,
+        285,
+        305,
+        273,
+        293,
+        275,
+        298,
+        265
+      ],
+      "source_widths": [
+        190,
+        193,
+        196,
+        199,
+        210,
+        200,
+        209,
+        218
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        327,
+        325,
+        317,
+        317,
+        338
+      ],
+      "source_widths": [
+        168,
+        177,
+        201,
+        272,
+        246,
+        179
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        331,
+        323,
+        319,
+        319,
+        337
+      ],
+      "source_widths": [
+        193,
+        191,
+        225,
+        292,
+        267,
+        194
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        337,
+        337,
+        337,
+        337,
+        337
+      ],
+      "source_widths": [
+        185,
+        185,
+        183,
+        183,
+        184,
+        183
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        337,
+        338,
+        337,
+        337,
+        337
+      ],
+      "source_widths": [
+        200,
+        200,
+        199,
+        199,
+        200,
+        199
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.214286,
+      "source_heights": [
+        420,
+        403,
+        389,
+        414
+      ],
+      "source_widths": [
+        294,
+        314,
+        262,
+        232
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.216346,
+      "source_heights": [
+        416,
+        403,
+        386,
+        412
+      ],
+      "source_widths": [
+        325,
+        308,
+        270,
+        246
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 1,
+        "removed_pixels": 1
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.213777,
+      "source_heights": [
+        421,
+        381,
+        321,
+        226
+      ],
+      "source_widths": [
+        250,
+        307,
+        312,
+        383
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215311,
+      "source_heights": [
+        418,
+        377,
+        314,
+        218
+      ],
+      "source_widths": [
+        266,
+        285,
+        299,
+        386
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "PENDING_XVFB_CAPTURE",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T04:53:03Z",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Blonde ponytail and purple outfit read; action poses remain clear at game scale.",
+      "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-048.json",
+    "sha256": "30187ad32cf74719e70221f2858cf4a0bc9f0dd1b90d55ff61e4130651c91a2f"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "40b4537449c5f0eaccd2de5a3697f332c7d16c35381f32050249c9ee580ffd78"
+  }
+}

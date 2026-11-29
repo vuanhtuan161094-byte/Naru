@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-051",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Shino Aburame (Shippuden)",
+    "era": "Shippuden",
+    "form": "Shippuden base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-051.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "97c925677b4d4a8c787a3857a90e85bb60a1256c6e3126c84ce358f0acfef619",
+        "size_bytes": 1442134,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "d271978c9b506469eb6b5dd4da838d8f044be9b2454a213a577ce9515a89e181",
+        "size_bytes": 1154070,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "9a660d6a94f2ea012ddf6016914128062bb0d7f767bcc8a2f76fc6cc39fa87a1",
+        "size_bytes": 1303071,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "cc484d9336e65aa38e83a58b4b22e99bfcfc9a7d0a43030f440d8b8c9e6dca1d",
+        "size_bytes": 1235503,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "40257f3dc027ba9743e8d34c311bd91667b7130d4e2bae399e76235ba0b9128c",
+        "size_bytes": 1059434,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "10c927483cb27ad50614125f84d0bdcccc1f3e3d9212c08b2e56b2df4b575a85",
+        "size_bytes": 1081335,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3428/Shino_Aburame",
+        "canon_reference_sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-051_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "2da55dfe574b416c9913b39eab79711f5a4cb40766fa28d73adad589e25d0b03",
+        "size_bytes": 1045732,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T04:50:00.493321+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "97c925677b4d4a8c787a3857a90e85bb60a1256c6e3126c84ce358f0acfef619",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "647bc3dcfd48313f6db6ba4b30d8364301c9a3b970fffb2f2eda8398819f4f0c",
+        "bounds": [
+          245,
+          97,
+          628,
+          998
+        ],
+        "height": 901
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "0faf6f5b1bf17a444ab49774ad7f73ec029a7c22cca93af32af36f80dd48c114",
+        "bounds": [
+          134,
+          97,
+          514,
+          999
+        ],
+        "height": 902
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "6cfcb99c577b0b761ed9ebb9cded3ec9c4c30d0a1381a6b72085d076112cf5e8"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/3428/Shino_Aburame",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/16/292449.jpg",
+      "sha256": "cc4d569cd316a0a14e474e7de7ace74109ae5c108fb6242a91c43cad3e690770",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Shippuden",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "cc484d9336e65aa38e83a58b4b22e99bfcfc9a7d0a43030f440d8b8c9e6dca1d",
+      "size_bytes": 1235503
+    },
+    "cast_atlas.png": {
+      "sha256": "40257f3dc027ba9743e8d34c311bd91667b7130d4e2bae399e76235ba0b9128c",
+      "size_bytes": 1059434
+    },
+    "fall_atlas.png": {
+      "sha256": "2da55dfe574b416c9913b39eab79711f5a4cb40766fa28d73adad589e25d0b03",
+      "size_bytes": 1045732
+    },
+    "hit_atlas.png": {
+      "sha256": "10c927483cb27ad50614125f84d0bdcccc1f3e3d9212c08b2e56b2df4b575a85",
+      "size_bytes": 1081335
+    },
+    "idle_atlas.png": {
+      "sha256": "d271978c9b506469eb6b5dd4da838d8f044be9b2454a213a577ce9515a89e181",
+      "size_bytes": 1154070
+    },
+    "move_atlas.png": {
+      "sha256": "9a660d6a94f2ea012ddf6016914128062bb0d7f767bcc8a2f76fc6cc39fa87a1",
+      "size_bytes": 1303071
+    },
+    "model.png": {
+      "sha256": "97c925677b4d4a8c787a3857a90e85bb60a1256c6e3126c84ce358f0acfef619",
+      "size_bytes": 1442134
+    },
+    "identity_reference.png": {
+      "sha256": "6cfcb99c577b0b761ed9ebb9cded3ec9c4c30d0a1381a6b72085d076112cf5e8",
+      "size_bytes": 22144
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-051.png": "bfbcb4a81ba3b201587a4f574f005b637f096f1879f5947b584b10d7476b23cd",
+    "animation/NIN-051/idle_se.png": "9c89c0ed348470f02a9ec6e2576ab1509ca4362e6099417f5e108f2b4026bc3b",
+    "animation/NIN-051/idle_sw.png": "8fdeedac7654a965ed7a3db4a7b5874052f2668a7ee790a0e84fdcd84fcd9f47",
+    "animation/NIN-051/move_se.png": "c6a42e0231ef30e114ecd002af2bc352d6f70ba460854fb2b20b2b96052a18f7",
+    "animation/NIN-051/move_sw.png": "7dd35c8687f5c750c207a9edff5ae069722eaecec44d713b642652126ffd7ff1",
+    "animation/NIN-051/attack_se.png": "79d5f341581b16c92fd50e8c3e31505a0209e5b6563f37f000c7f906eff0c8ed",
+    "animation/NIN-051/attack_sw.png": "58c1ceda6e40d1328ce37ff60f2405a7e114e67c78861a4931372aad70794d69",
+    "animation/NIN-051/cast_se.png": "682cc67c7ee09ed0347f35242bdc7146f87857b4f87323b3428f979eae28e1bf",
+    "animation/NIN-051/cast_sw.png": "2560af8b72df0d61e6251bd0dc3d1e4f636b5127346860f4dc404be5a416b880",
+    "animation/NIN-051/hit_se.png": "9eef5c821ec6c29d9a221bc4df529e4a42ef7a0ed370da80e07f2aa3b337e5ef",
+    "animation/NIN-051/hit_sw.png": "3c2465eaa2eaf95ceb62f3a3cb02727da1e3f3300ee3d06cc97c702cc7255148",
+    "animation/NIN-051/fall_se.png": "735f532fb59c472772e0cbaa19143d08e275449feab53a017303542083154827",
+    "animation/NIN-051/fall_sw.png": "20d52904a8e6925838eca68faa27d4cb5784491c3fc2537964c0242095427ed1"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.268657,
+      "source_heights": [
+        335,
+        338,
+        343,
+        347,
+        335,
+        334
+      ],
+      "source_widths": [
+        172,
+        170,
+        171,
+        171,
+        171,
+        172
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.27027,
+      "source_heights": [
+        333,
+        335,
+        342,
+        343,
+        334,
+        332
+      ],
+      "source_widths": [
+        181,
+        179,
+        177,
+        175,
+        182,
+        180
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.289389,
+      "source_heights": [
+        311,
+        287,
+        310,
+        287,
+        301,
+        281,
+        303,
+        284
+      ],
+      "source_widths": [
+        218,
+        177,
+        197,
+        203,
+        188,
+        173,
+        193,
+        205
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.290323,
+      "source_heights": [
+        310,
+        285,
+        309,
+        286,
+        302,
+        283,
+        297,
+        284
+      ],
+      "source_widths": [
+        205,
+        164,
+        181,
+        201,
+        186,
+        165,
+        190,
+        204
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267857,
+      "source_heights": [
+        336,
+        326,
+        328,
+        324,
+        313,
+        329
+      ],
+      "source_widths": [
+        162,
+        167,
+        170,
+        219,
+        228,
+        166
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.269461,
+      "source_heights": [
+        334,
+        321,
+        327,
+        323,
+        313,
+        332
+      ],
+      "source_widths": [
+        174,
+        179,
+        182,
+        228,
+        238,
+        172
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.264706,
+      "source_heights": [
+        340,
+        340,
+        340,
+        340,
+        340,
+        340
+      ],
+      "source_widths": [
+        155,
+        163,
+        155,
+        155,
+        154,
+        154
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.268657,
+      "source_heights": [
+        335,
+        335,
+        336,
+        335,
+        335,
+        336
+      ],
+      "source_widths": [
+        157,
+        159,
+        157,
+        158,
+        157,
+        157
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.223881,
+      "source_heights": [
+        402,
+        386,
+        366,
+        381
+      ],
+      "source_widths": [
+        209,
+        235,
+        232,
+        224
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.222222,
+      "source_heights": [
+        405,
+        388,
+        365,
+        381
+      ],
+      "source_widths": [
+        217,
+        243,
+        242,
+        238
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.209026,
+      "source_heights": [
+        414,
+        387,
+        311,
+        178
+      ],
+      "source_widths": [
+        243,
+        225,
+        283,
+        421
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.211031,
+      "source_heights": [
+        415,
+        379,
+        303,
+        174
+      ],
+      "source_widths": [
+        244,
+        227,
+        280,
+        417
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "PENDING_XVFB_CAPTURE",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T04:53:03Z",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Hood, dark glasses, and concealed silhouette read; action changes remain legible.",
+      "runtime": "Documented separately in runtime_capture receipt after GitHub Actions evidence is available."
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-051.json",
+    "sha256": "3b5bd136f0432aab697f6e3039180dfd61fe65a9cba1c283550a365e06b0b6b4"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "91b4aff14affd5e6ea3e12e0d4534f1f6101ca98bcffec5389b8b60bf4b33f13"
+  }
+}
