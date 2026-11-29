@@ -11,6 +11,21 @@ const fs=require("fs");
   await page.waitForFunction(()=>window.naruPublicArtCount>=224&&window.naruReady===true&&window.naruProbe===true,null,{timeout:150000});
   const state=()=>page.evaluate(()=>window.naruUI);
   const click=async(text,id)=>{
+   // The product now exposes global navigation only on the village scene.
+   // Navigate through the same visible return button that a player uses.
+   const global=["Hành trình","Làng","Ninja","Phiêu lưu","Nhẫn giới","Kho","Cài đặt"];
+   if(global.includes(text)){
+    const u=await state();
+    if(u?.screen!=="home"&&!u?.buttons?.some(b=>b.text===text&&!b.disabled)){
+     const back=u?.buttons?.find(b=>b.text==="‹ Làng Lá"&&!b.disabled);
+     if(!back)throw Error("Missing visible return to village from "+u?.screen);
+     const canvas=await page.locator("canvas").boundingBox();
+     await page.mouse.click(canvas.x+back.x*canvas.width/u.width,canvas.y+back.y*canvas.height/u.height);
+     await page.waitForFunction(()=>window.naruUI?.screen==="home",null,{timeout:30000});
+     await page.waitForTimeout(350);
+     if(text==="Làng")return;
+    }
+   }
    console.log("NARU_WEB_CLICK",text,id);
    try{await page.waitForFunction(t=>window.naruUI?.buttons?.some(b=>b.text===t&&!b.disabled),text,{timeout:30000});}catch(e){console.error("NARU_WEB_CLICK_FAIL",text,JSON.stringify(await state()));await page.screenshot({path:"public-qa/click-fail.png"});throw e;}
    const u=await state(),b=u.buttons.find(b=>b.text===text&&!b.disabled);
