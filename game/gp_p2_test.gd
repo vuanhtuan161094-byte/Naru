@@ -2,6 +2,7 @@ extends SceneTree
 const Registry=preload("res://game/data_registry.gd")
 const Store=preload("res://game/save_store.gd")
 const Combat=preload("res://game/combat.gd")
+const Formula=preload("res://game/combat_formula_service.gd")
 const Village=preload("res://game/village_service.gd")
 var failures=0
 func check(ok: bool,label: String) -> void:
@@ -68,9 +69,16 @@ func _initialize() -> void:
 	var before=float(target.hp)
 	full.update_status(target,1.0)
 	check(float(target.hp)<before or target.shield>0,"dot tick")
-	full.apply_status(source,target,{"status_id":"stun","chance":1.0,"duration_s":0.1})
+	# Earlier 6v6 ticks may have reached the authored diminishing-return cap.
+	# Reset only this fixture actor so it verifies immunity from a confirmed stun,
+	# rather than accidentally depending on the preceding organic rotation.
+	target.cc_chain_count=0
+	target.cc_chain_remaining=0.0
+	var unresisted={"status_id":"stun","chance":1.0,"duration_s":0.1,"ignore_resist_stats":["stun_resist","control_resist"]}
+	check(full.apply_status(source,target,unresisted),"control applied")
 	full.update_status(target,0.2)
 	check(target.immune>0,"control immunity")
+	check(not full.apply_status(source,target,unresisted),"control immunity rejects follow-up")
 	var summon_skill=reg.skills["NIN-001-S1"]
 	full.summon_actor(source,summon_skill,summon_skill.effects[0])
 	check(full.summon_count(source,summon_skill.skill_id)==1,"summon spawned")
@@ -114,7 +122,7 @@ func _initialize() -> void:
 	persisted.save_path=store.save_path
 	persisted.load_or_new(reg)
 	check(persisted.state.gear_instances[gear_id].owner=="NIN-001","gear reload")
-	check(equipped.actors[0].stats.size()==48,"48 typed stats")
+	check(equipped.actors[0].stats.size()==78,"78 typed stats")
 	check(not store.unlock_form(reg,"NIN-001","NIN-001-F1"),"form realm gate")
 	p.realm=3
 	store.state.inventory["RES-127"]=20
@@ -234,12 +242,14 @@ func _initialize() -> void:
 	shield_sim.setup(reg,store.state,stage,42)
 	var a1=shield_sim.actors[0]
 	var a2=shield_sim.actors[1]
+	var shield_from_a1=30.0*Formula.shield_multiplier(reg,a1)
+	var shield_from_a2=20.0*Formula.shield_multiplier(reg,a2)
 	shield_sim.add_shield(a1,a1,30,2)
 	shield_sim.add_shield(a2,a1,20,4)
 	shield_sim.add_shield(a1,a1,10,1)
-	check(is_equal_approx(float(a1.shield),50),"shield per source max")
+	check(is_equal_approx(float(a1.shield),shield_from_a1+shield_from_a2),"shield per source max")
 	shield_sim.update_status(a1,2.1)
-	check(is_equal_approx(float(a1.shield),20),"shield independent expiry")
+	check(is_equal_approx(float(a1.shield),shield_from_a2),"shield independent expiry")
 	var reach={}
 	for source_def in reg.supply:reach[source_def.resource_id]=true
 	for i in range(150):
