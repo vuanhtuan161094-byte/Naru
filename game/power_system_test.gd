@@ -166,6 +166,9 @@ func _initialize() -> void:
 	impact_target.stats.crit_resist=10.0
 	impact_target.stats.block_chance=28.0
 	impact_target.stats.block_efficiency=28.0
+	var block_penetration_source=impact_source.duplicate(true)
+	block_penetration_source.stats.block_pen=1000.0
+	check(Formula.block_reduction(registry,block_penetration_source,impact_target)<Formula.block_reduction(registry,impact_source,impact_target),"block_pen reduces both block chance and block efficiency")
 	impact_target.stats.damage_reduction=22.0
 	var impact_skill={"skill_id":"NIN-001-S0","kind":"basic","shape":"single","element":"neutral","damage_type":"physical","range_m":5.0,"radius_m":0.0,"line_width_m":0.0,"max_targets":1,"effects":[{"type":"damage","damage_type":"physical","coefficient":0.82}]}
 	impact_target.hp=impact_target.max_hp

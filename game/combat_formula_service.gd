@@ -113,7 +113,7 @@ static func expected_damage_effect(reg,attacker: Dictionary,target: Dictionary,p
 	var critical_multiplier=1.5+float(payload.get("critical_damage_bonus",rating(reg,attacker,"crit_damage")))
 	var hit_probability=hit_chance(reg,attacker,target,float(payload.get("accuracy_bonus",0.0)),float(payload.get("evasion_bonus",0.0)))
 	var block_probability=block_chance(reg,attacker,target) if bool(payload.get("block_enabled",true)) else 0.0
-	var block_reduction_value=block_reduction(reg,target)
+	var block_reduction_value=block_reduction(reg,attacker,target)
 	var reduction=damage_reduction(reg,attacker,target)
 	var passive_reduction=clampf(float(target.get("passive_mods",{}).get("damage_reduction",0.0)),0.0,0.10) if bool(payload.get("passives_enabled",false)) else 0.0
 	var shield_break_value=shield_break(reg,attacker)
@@ -177,7 +177,7 @@ static func expected_damage_factor(reg,attacker: Dictionary,target: Dictionary,d
 	var payload={"attack":attack,"coefficient":1.0,"defense":defense,"physical":physical,"damage_type":damage_type,"element":element,"realm_factor":realm_factor,"environment_factor":environment_factor,"critical_multiplier":critical_multiplier}
 	var packet=direct_damage(reg,attacker,target,payload)
 	var expected=float(packet.amount)*hit_chance(reg,attacker,target,accuracy_bonus,evasion_bonus)
-	expected*=1.0-block_chance(reg,attacker,target)*block_reduction(reg,target)
+	expected*=1.0-block_chance(reg,attacker,target)*block_reduction(reg,attacker,target)
 	expected*=1.0-damage_reduction(reg,attacker,target)
 	return expected/baseline
 
@@ -187,8 +187,9 @@ static func damage_reduction(reg,attacker: Dictionary,target: Dictionary) -> flo
 static func block_chance(reg,attacker: Dictionary,target: Dictionary) -> float:
 	return clampf(rating(reg,target,"block_chance")*(1.0-rating(reg,attacker,"block_pen")),0.0,0.35)
 
-static func block_reduction(reg,target: Dictionary) -> float:
-	return clampf(0.25+rating(reg,target,"block_efficiency"),0.0,0.75)
+static func block_reduction(reg,attacker: Dictionary,target: Dictionary) -> float:
+	var effective_efficiency=rating(reg,target,"block_efficiency")*(1.0-rating(reg,attacker,"block_pen"))
+	return clampf(0.25+effective_efficiency,0.0,0.75)
 
 static func shield_break(reg,attacker: Dictionary) -> float:
 	return clampf(rating(reg,attacker,"shield_break"),0.0,0.65)

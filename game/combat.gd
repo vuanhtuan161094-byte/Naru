@@ -447,7 +447,7 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 			hit(b,a,float(b.patk)*float(response.coefficient)*100.0/(100.0+float(a.armor)),false)
 		return
 	if allow_counter and a.side!=b.side and rng.randf()<Formula.block_chance(registry,a,b):
-		var reduction=Formula.block_reduction(registry,b)
+		var reduction=Formula.block_reduction(registry,a,b)
 		dmg*=1.0-reduction
 		art_event("block",b.pos,dmg*reduction)
 		log.append(str(b.id)+" đỡ đòn")
