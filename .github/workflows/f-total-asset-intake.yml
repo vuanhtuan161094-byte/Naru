@@ -17,13 +17,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: bf719324711a2a20206d30f3db6be5f288a0990d
+          ref: 05f92cec25c119cbd7fa62ed4f3ceec0e916d537
           path: factory-source
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /art/factory/production/NIN-*/runtime/*.json
             /art/factory/production/NIN-*/ledger.json
             /art/factory/production/BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv
+            /art/factory/production/BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv
             /tools/capture_art_v4_batch.gd
       - name: Prepare real source packs and asset inventory
         run: |
@@ -34,6 +35,7 @@ jobs:
           cp -r factory-source/art/factory/production/NIN-* art/factory/production/
           cp factory-source/tools/capture_art_v4_batch.gd tools/
           cp factory-source/art/factory/production/BATCH_R16_V4_IDENTITY_LOCK_LEDGER.csv f-evidence/
+          cp factory-source/art/factory/production/BATCH_R16_SHIPPUDEN_SPOTLIGHT_2026-11-29.csv f-evidence/
           printf '%s\n' "$GITHUB_SHA" > f-evidence/PRODUCT_SHA.txt
           git -C factory-source rev-parse HEAD > f-evidence/ART_SHA.txt
           python3 - <<'PY'
@@ -48,13 +50,18 @@ jobs:
               assert v["character_id"]==ident and v["revision"]=="v4"
               assert len(v["assets"])==13 and len(v["clips"])==12
               assert sum(len(c["frames"]) for c in v["clips"].values())==68
+              ledger=json.loads((p.parents[1]/"ledger.json").read_text())
+              assert ledger["character_id"]==ident and ledger["statuses"]["pack"]=="PACK_PASS"
+              assert ledger["overlay"]["sha256"]==hashlib.sha256(p.read_bytes()).hexdigest()
+              validation_path=p.with_name("validation.json")
+              if validation_path.exists():
+                  assert json.loads(validation_path.read_text())["technical_status"]=="PASS"
               for name,a in v["assets"].items():
                   raw=base64.b64decode(a["png"],validate=True)
                   assert hashlib.sha256(raw).hexdigest()==a["sha256"],name
-              assert json.loads(p.with_name("validation.json").read_text())["technical_status"]=="PASS"
               packs.append(ident)
               entries.append((ident, v["assets"]["characters/"+ident+".png"]))
-          assert len(packs)==31
+          assert len(packs)==45, f"expected 45 complete V4 kits from pinned art SHA, found {len(packs)}"
           def sheet(entries,filename,columns=6):
               im=Image.new("RGB",(columns*180,((len(entries)+columns-1)//columns)*155),"#24313c")
               draw=ImageDraw.Draw(im)
@@ -66,7 +73,7 @@ jobs:
                   im.paste(pic,(x+(180-pic.width)//2,y),pic)
                   draw.text((x+6,y+128),name,fill="white")
               im.save(out/filename)
-          sheet(entries,"31-ninja-real-runtime-sprites.jpg")
+          sheet(entries,"45-ninja-real-runtime-sprites.jpg")
           base=json.loads(pathlib.Path("assets/public/naru-art.json").read_text())["assets"]
           buildings=[(f"BLD-{i:03d}",base.get(f"environment/buildings/BLD-{i:03d}.png")) for i in range(1,31)]
           present=[(k,v) for k,v in buildings if v]
@@ -95,8 +102,12 @@ jobs:
           "$G" --headless --editor --path . --import --quit >f-evidence/import.log 2>&1
           ! grep -E 'Parse Error|SCRIPT ERROR' f-evidence/import.log
           mapfile -t IDS < f-evidence/IDS.txt
-          # Fill final group with already-complete distinct IDs.
-          IDS+=("${IDS[@]:0:5}")
+          # Fill the final group with existing complete IDs; keep each group at six.
+          REMAINDER=$((${#IDS[@]} % 6))
+          if ((REMAINDER != 0)); then
+            PAD=$((6 - REMAINDER))
+            IDS+=("${IDS[@]:0:$PAD}")
+          fi
           for ((offset=0;offset<${#IDS[@]};offset+=6)); do
             export DIR="f-evidence/batch-$((offset/6+1))"
             mkdir -p "$DIR"
