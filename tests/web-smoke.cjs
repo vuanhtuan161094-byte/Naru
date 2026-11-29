@@ -21,7 +21,7 @@ const crypto=require('crypto');
   await click('Phân công khởi đầu','village_hub');
   await clickPrefix('‹ Làng Lá','home');
   await clickPrefix('Tổng bộ','building');
-  await click('Xây/nâng cấp: 100 Ryo, 10 gỗ, 5 đá','building');
+  await click('Xây / nâng cấp','building');
   await click('Nhân lực','building');
   await click('Sản xuất','building');
   await click('Tổng quan','building');
