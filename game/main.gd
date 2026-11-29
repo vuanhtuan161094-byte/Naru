@@ -1134,6 +1134,48 @@ func arena_scale() -> float:
 func iso(p: Vector2) -> Vector2:
 	return BattleCamera.project_framed(p,field.size,Vector2(sim.map_width,sim.map_height),battle_frame)
 
+func draw_fallback_actor_labels(entries:Array[Dictionary],obstacles:Array[Dictionary])->void:
+	if entries.is_empty():return
+	var offsets:Array[Vector2]=[Vector2.ZERO]
+	for radius in range(1,12):
+		for step in range(-radius,radius+1):
+			offsets.append(Vector2(step*8,-radius*8))
+			offsets.append(Vector2(step*8,radius*8))
+		for step in range(-radius+1,radius):
+			offsets.append(Vector2(-radius*8,step*8))
+			offsets.append(Vector2(radius*8,step*8))
+	var occupied:Array[Rect2]=[]
+	for entry in entries:
+		var title=str(entry.name)
+		var measured=ThemeDB.fallback_font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
+		var size=Vector2(clampf(measured+12,58,196),18)
+		var anchor:Vector2=entry.pos
+		var preferred=Vector2(anchor.x-size.x*0.5,anchor.y+16)
+		var placed=Rect2()
+		var found=false
+		for offset in offsets:
+			var candidate=Rect2(preferred+offset,size)
+			if candidate.position.x<2 or candidate.position.y<2 or candidate.end.x>field.size.x-2 or candidate.end.y>field.size.y-2:continue
+			var padded=candidate.grow(3)
+			var blocked=false
+			for obstacle in obstacles:
+				if padded.intersects(obstacle.rect):blocked=true;break
+			if blocked:continue
+			for other in occupied:
+				if padded.intersects(other):blocked=true;break
+			if blocked:continue
+			placed=candidate
+			found=true
+			break
+		if not found:continue
+		occupied.append(placed.grow(2))
+		var edge:Color=entry.color
+		field.draw_rect(placed,Color(0.035,0.065,0.072,0.94))
+		field.draw_rect(placed,edge.darkened(0.12),false,1.0,true)
+		var baseline=Vector2(placed.position.x,placed.position.y+13)
+		field.draw_string_outline(ThemeDB.fallback_font,baseline,title,HORIZONTAL_ALIGNMENT_CENTER,placed.size.x,11,3,Color("#091214"))
+		field.draw_string(ThemeDB.fallback_font,baseline,title,HORIZONTAL_ALIGNMENT_CENTER,placed.size.x,11,Color("#f1d398"))
+
 
 # HUD uses actual actor state, never invented cast times or ready states.
 var actor_skill_hud_cache:Dictionary={}
@@ -1256,6 +1298,8 @@ func draw_field() -> void:
 		if battle_grid and sim.link_count(a)>0:field.draw_arc(iso(a.pos),14*q,0,TAU,24,Color(0.4,0.85,1.0,0.7),2)
 	var render_order=sim.actors.duplicate()
 	render_order.sort_custom(func(a,b):return iso(a.pos).y<iso(b.pos).y)
+	var fallback_labels:Array[Dictionary]=[]
+	var actor_label_obstacles:Array[Dictionary]=[]
 	for a in render_order:
 		if a.hp<=0 and sim.ticks-int(a.get("fall_started",a.get("hit_until",0)))>24:continue
 		var p=iso(a.pos)
@@ -1287,6 +1331,9 @@ func draw_field() -> void:
 			field.draw_rect(Rect2(-Vector2(5,42),Vector2(10,4)),c)
 			field.draw_set_transform(Vector2.ZERO)
 			sprite_top=48*visual_scale
+		if a.hp>0:
+			var body_width=maxf(26.0,96.0*visual_scale)
+			actor_label_obstacles.append({"uid":int(a.uid),"rect":Rect2(Vector2(p.x-body_width*0.5,p.y-sprite_top-12),Vector2(body_width,sprite_top+24))})
 		if a.hp<=0 or (a.get("summon",false) and a.uid!=inspected_uid and not battle_details):continue
 		var bar_width=clampf(54*visual_scale,28,56)
 		var bar=p-Vector2(bar_width*0.5,sprite_top+8)
@@ -1309,9 +1356,8 @@ func draw_field() -> void:
 			field.draw_circle(bar+Vector2(4+8*badge_index,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
 			badge_index+=1
 		if missing_sprite:
-			var missing_name=str(reg.ninjas.get(a.id,{}).get("name_vi",a.id))
-			field.draw_string_outline(ThemeDB.fallback_font,p+Vector2(-38,14),missing_name,HORIZONTAL_ALIGNMENT_LEFT,-1,11,3,Color("#161b23"))
-			field.draw_string(ThemeDB.fallback_font,p+Vector2(-38,14),missing_name,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#f1d398"))
+			fallback_labels.append({"uid":int(a.uid),"name":str(reg.ninjas.get(a.id,{}).get("name_vi",a.id)),"pos":p,"color":c})
+	draw_fallback_actor_labels(fallback_labels,actor_label_obstacles)
 	for projectile in sim.projectiles if bool(store.state.get("settings",{}).get("projectiles",true)) else []:
 		var source=sim.actor_by_uid(int(projectile.source))
 		var target=sim.actor_by_uid(int(projectile.target))
