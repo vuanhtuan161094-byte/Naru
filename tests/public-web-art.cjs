@@ -11,7 +11,8 @@ const fs=require("fs");
   await page.waitForFunction(()=>window.naruPublicArtCount>=224&&window.naruReady===true&&window.naruProbe===true,null,{timeout:150000});
   const state=()=>page.evaluate(()=>window.naruUI);
   const click=async(text,id)=>{
-   await page.waitForFunction(t=>window.naruUI?.buttons?.some(b=>b.text===t&&!b.disabled),text,{timeout:30000});
+   console.log("NARU_WEB_CLICK",text,id);
+   try{await page.waitForFunction(t=>window.naruUI?.buttons?.some(b=>b.text===t&&!b.disabled),text,{timeout:30000});}catch(e){console.error("NARU_WEB_CLICK_FAIL",text,JSON.stringify(await state()));await page.screenshot({path:"public-qa/click-fail.png"});throw e;}
    const u=await state(),b=u.buttons.find(b=>b.text===text&&!b.disabled);
    const c=await page.locator("canvas").boundingBox();
    await page.mouse.click(c.x+b.x*c.width/u.width,c.y+b.y*c.height/u.height);
@@ -27,7 +28,9 @@ const fs=require("fs");
   await page.screenshot({path:"public-qa/building-hq.png"});
   await click("Nhân lực","building");
   await page.screenshot({path:"public-qa/building-staff.png"});
-  await click("Sản xuất","building");
+  const buildingTab=(await state()).buttons.find(b=>["Sản xuất","Chức năng"].includes(b.text)&&!b.disabled);
+  if(!buildingTab)throw Error("Missing building function/production tab");
+  await click(buildingTab.text,"building");
   await page.screenshot({path:"public-qa/building-production.png"});
   await click("Tổng quan","building");
   await click("Cài đặt","settings");
