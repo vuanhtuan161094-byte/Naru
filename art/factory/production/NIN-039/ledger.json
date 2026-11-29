@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-039",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Tayuya",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-039.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "9fc200557167d5f61ae3d2265568f59d90931dff901dd87601aade1fdffbc161",
+        "size_bytes": 1492663,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "79333355974f31b24aa2eedf1aa1c92140402a03bc75c3674bf9e10c3d8c3c1e",
+        "size_bytes": 1273455,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "3098b656c4d8fde08c497f3f55ee97e1be75314e123420c1b17dd1ca7f07a089",
+        "size_bytes": 3003752,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "b2e749181c414acd8550b29dcbfb4f91cd86a39869c18f52385f3577e42128e9",
+        "size_bytes": 1424327,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "e12337dcc6ebd1244cf8d4a28f265490f6b8e258013322466fdbca9074396178",
+        "size_bytes": 1302324,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "c5684f30368f9169cf7a312423b94cace6f2c1578ca69399a40e56f42d54eae1",
+        "size_bytes": 1412170,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/3052/Tayuya",
+        "canon_reference_sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-039_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "db4349d4ad130976432100527a4c234fa80cc7b870d5821219285d1e62bbddb3",
+        "size_bytes": 1318646,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.243298+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "9fc200557167d5f61ae3d2265568f59d90931dff901dd87601aade1fdffbc161",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "e93137225c7b62667581445fbc7dd2fc53a08396ae89cb0b7996dcb6371aec1b",
+        "bounds": [
+          227,
+          160,
+          627,
+          964
+        ],
+        "height": 804
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "ad49356296e31cfff4db5628f42ef762b4cc3048bef797b18752945d9eb40743",
+        "bounds": [
+          141,
+          160,
+          533,
+          964
+        ],
+        "height": 804
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "1402769a3c4b8c48e775e3367c3e3ca3d48f9372f0287274708cebce78748f14"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/3052/Tayuya",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/10/295205.jpg",
+      "sha256": "645210e1afdebf9e7c51b1d40366a49a37beaec5c03283b79719aebd4228ee0c",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Naruto",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "b2e749181c414acd8550b29dcbfb4f91cd86a39869c18f52385f3577e42128e9",
+      "size_bytes": 1424327
+    },
+    "cast_atlas.png": {
+      "sha256": "e12337dcc6ebd1244cf8d4a28f265490f6b8e258013322466fdbca9074396178",
+      "size_bytes": 1302324
+    },
+    "fall_atlas.png": {
+      "sha256": "db4349d4ad130976432100527a4c234fa80cc7b870d5821219285d1e62bbddb3",
+      "size_bytes": 1318646
+    },
+    "hit_atlas.png": {
+      "sha256": "c5684f30368f9169cf7a312423b94cace6f2c1578ca69399a40e56f42d54eae1",
+      "size_bytes": 1412170
+    },
+    "idle_atlas.png": {
+      "sha256": "79333355974f31b24aa2eedf1aa1c92140402a03bc75c3674bf9e10c3d8c3c1e",
+      "size_bytes": 1273455
+    },
+    "move_atlas.png": {
+      "sha256": "3098b656c4d8fde08c497f3f55ee97e1be75314e123420c1b17dd1ca7f07a089",
+      "size_bytes": 3003752
+    },
+    "model.png": {
+      "sha256": "9fc200557167d5f61ae3d2265568f59d90931dff901dd87601aade1fdffbc161",
+      "size_bytes": 1492663
+    },
+    "identity_reference.png": {
+      "sha256": "1402769a3c4b8c48e775e3367c3e3ca3d48f9372f0287274708cebce78748f14",
+      "size_bytes": 22037
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-039.png": "9b89a971df919c707ece1a70b25e395030b24a98ed792d4fe55ed1028f5a3d9e",
+    "animation/NIN-039/idle_se.png": "20163f9770a17601c824d315387fec5c5fca053905884431338722383858df4e",
+    "animation/NIN-039/idle_sw.png": "89c8e85dc4b59f276fac504b6ffc78bb775978959b34af908f0bdd5388c59dc6",
+    "animation/NIN-039/move_se.png": "bc8aee01e13082d787bc2e9efc08b268e700bfc030eea67396be39d70be55d07",
+    "animation/NIN-039/move_sw.png": "c3484f91fe46ab64eb8b8b021958d7cb2347fd2025cefd7678517a8b9e746200",
+    "animation/NIN-039/attack_se.png": "8b1fd05915859431eea112d8008dbf5f4699d7fd04143c5b209d857b81cc2a3c",
+    "animation/NIN-039/attack_sw.png": "b98ebcd7b78c9d7e33cdc82a86430c3ab5b1eb69b35b852572a6dafa80d3e034",
+    "animation/NIN-039/cast_se.png": "a94172383a5c330422b41a0fd7f7dfaa59b85ccdb3be63cc23ac10b710f4ead3",
+    "animation/NIN-039/cast_sw.png": "3330167bc33244ab8ecabd2a0d0f40d61ba526161ee0c7023de64bceae7953ce",
+    "animation/NIN-039/hit_se.png": "c4b1c70745e0e235f4d4a365aa7af13d395a217e27505168e0ac82c42155f4c2",
+    "animation/NIN-039/hit_sw.png": "aeb98af7a511678d4d4cafb475429875fabc4c8ecb3688bc668f563b7dbaad82",
+    "animation/NIN-039/fall_se.png": "8bad23cc76b9bca430a2caf22845bd257346941c38f6e0d6c284c6a0dec9b582",
+    "animation/NIN-039/fall_sw.png": "dc3d867f7da8f247440522e13c40e57e42cd588527d5d42df27162922162ef19"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.28125,
+      "source_heights": [
+        320,
+        323,
+        332,
+        336,
+        325,
+        320
+      ],
+      "source_widths": [
+        188,
+        181,
+        170,
+        171,
+        182,
+        181
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.280374,
+      "source_heights": [
+        321,
+        325,
+        332,
+        339,
+        323,
+        321
+      ],
+      "source_widths": [
+        193,
+        187,
+        172,
+        172,
+        186,
+        188
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.280374,
+      "source_heights": [
+        321,
+        299,
+        317,
+        304,
+        303,
+        293,
+        309,
+        283
+      ],
+      "source_widths": [
+        224,
+        179,
+        212,
+        216,
+        204,
+        180,
+        197,
+        220
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.283019,
+      "source_heights": [
+        318,
+        293,
+        309,
+        289,
+        304,
+        291,
+        302,
+        260
+      ],
+      "source_widths": [
+        211,
+        182,
+        199,
+        215,
+        206,
+        184,
+        205,
+        218
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.266272,
+      "source_heights": [
+        338,
+        338,
+        336,
+        335,
+        335,
+        338
+      ],
+      "source_widths": [
+        198,
+        196,
+        192,
+        241,
+        231,
+        197
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.267062,
+      "source_heights": [
+        337,
+        335,
+        336,
+        334,
+        334,
+        337
+      ],
+      "source_widths": [
+        198,
+        199,
+        202,
+        256,
+        253,
+        194
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.264706,
+      "source_heights": [
+        340,
+        339,
+        338,
+        338,
+        338,
+        339
+      ],
+      "source_widths": [
+        180,
+        181,
+        180,
+        180,
+        179,
+        184
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.264706,
+      "source_heights": [
+        340,
+        340,
+        340,
+        340,
+        340,
+        340
+      ],
+      "source_widths": [
+        183,
+        180,
+        179,
+        178,
+        179,
+        179
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215827,
+      "source_heights": [
+        417,
+        404,
+        370,
+        392
+      ],
+      "source_widths": [
+        216,
+        248,
+        225,
+        226
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215827,
+      "source_heights": [
+        417,
+        408,
+        370,
+        396
+      ],
+      "source_widths": [
+        234,
+        247,
+        235,
+        238
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.213592,
+      "source_heights": [
+        414,
+        380,
+        302,
+        194
+      ],
+      "source_widths": [
+        250,
+        249,
+        306,
+        412
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.215827,
+      "source_heights": [
+        417,
+        377,
+        303,
+        200
+      ],
+      "source_widths": [
+        254,
+        262,
+        335,
+        406
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "NOT_TESTED",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T03:26:57+00:00",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Red hair and Sound outfit read; flute stays with model. Attack is a non-contact training strike.",
+      "runtime": "NOT_TESTED"
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-039.json",
+    "sha256": "0bfa01ac6e0e38fefcf8be86df31648c6efbd44d700deb3d07a37424a0c9f9e6"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "c4ceccf9bc9b1f49be050286735c6ab8f6da3b2aa356c12b41cf18119e390732"
+  }
+}

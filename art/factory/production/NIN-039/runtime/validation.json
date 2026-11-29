@@ -1,0 +1,111 @@
+{
+  "character_id": "NIN-039",
+  "revision": "v4",
+  "technical_status": "PASS",
+  "visual_status": "NOT_TESTED",
+  "runtime_status": "NOT_TESTED",
+  "issues": [],
+  "warnings": [
+    "animation/NIN-039/move_se.png: motion anchor/scale review {'frames': 8, 'distinct': 8, 'height_span': 11, 'center_span': 8.5, 'bottom_span': 1}",
+    "animation/NIN-039/move_sw.png: motion anchor/scale review {'frames': 8, 'distinct': 8, 'height_span': 16, 'center_span': 5.0, 'bottom_span': 0}"
+  ],
+  "metrics": {
+    "animation/NIN-039/idle_se.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 4,
+      "center_span": 6.0,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/idle_sw.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 5,
+      "center_span": 4.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/move_se.png": {
+      "frames": 8,
+      "distinct": 8,
+      "height_span": 11,
+      "center_span": 8.5,
+      "bottom_span": 1
+    },
+    "animation/NIN-039/move_sw.png": {
+      "frames": 8,
+      "distinct": 8,
+      "height_span": 16,
+      "center_span": 5.0,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/attack_se.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 1,
+      "center_span": 6.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/attack_sw.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 1,
+      "center_span": 6.0,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/cast_se.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 1,
+      "center_span": 3.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/cast_sw.png": {
+      "frames": 6,
+      "distinct": 6,
+      "height_span": 0,
+      "center_span": 1.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/hit_se.png": {
+      "frames": 4,
+      "distinct": 4,
+      "height_span": 10,
+      "center_span": 3.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/hit_sw.png": {
+      "frames": 4,
+      "distinct": 4,
+      "height_span": 10,
+      "center_span": 2.0,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/fall_se.png": {
+      "frames": 4,
+      "distinct": 4,
+      "height_span": 47,
+      "center_span": 0.5,
+      "bottom_span": 0
+    },
+    "animation/NIN-039/fall_sw.png": {
+      "frames": 4,
+      "distinct": 4,
+      "height_span": 47,
+      "center_span": 1.0,
+      "bottom_span": 0
+    },
+    "characters/NIN-039.png": {
+      "frames": 1,
+      "distinct": 1,
+      "height_span": 0,
+      "center_span": 0.0,
+      "bottom_span": 0
+    }
+  },
+  "manual_visual_review": {
+    "status": "PASS_AT_96X112",
+    "reviewed_utc": "2026-11-29T03:26:57+00:00",
+    "contact_sheet": "previews/contact_sheet_96x112.png",
+    "note": "Red hair and Sound outfit read; flute stays with model. Attack is a non-contact training strike."
+  }
+}

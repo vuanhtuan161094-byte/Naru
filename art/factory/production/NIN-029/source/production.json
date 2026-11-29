@@ -1,0 +1,272 @@
+{
+  "character_id": "NIN-029",
+  "identity": {
+    "name": "Anko Mitarashi",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-029",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "canon_reference_source": {
+    "character_id": "NIN-029",
+    "name": "Anko Mitarashi",
+    "era": "Naruto",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/809/Anko_Mitarashi",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/8/66177.jpg",
+    "sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-029.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "action_direction_anchor_pair": "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+    "action_canon_roster_pair": "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+    "pair_composites": "Input-only composites, derived from original model/canon/roster images without repainting.",
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "sha256": "e799a7f96a0c16ec7fbaf89f7e3a2cfb962d7360dd0159fc9746c86e788a4945",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "sha256": "5a8dc1f7156ad88a1c9eab4ac7ece22dc020ca816a898f28b89940e9113d797d",
+        "dimensions_px": [
+          504,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "source_render_attempt_count": 7,
+  "source_render_rejections": [],
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-029.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "47b92df03c1bf54dca584f425c1bc08efe86c945c22cf4cfc9132d8e458fecb9",
+      "size_bytes": 1556302,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "733a082294cb94aeeb33d50bd578b2ebe0e94a040cf7af715b98f17132b2db6f",
+      "size_bytes": 1430277,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2170,
+        725
+      ],
+      "sha256": "924f73d6cf7ef1507392ac4abdb08553a8fc4c66d1086524442872ee829bd7c7",
+      "size_bytes": 1517829,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "f9ccc6356a20df16f8fe814930c60ae3f91a1c8f66eb5e9b6954e7cb62cdd46c",
+      "size_bytes": 1494074,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "ef56e76582dfb67166cc2365f421a0cf991274e7afce25659ce45eadbc93a252",
+      "size_bytes": 1335010,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "6bd04674b2be7977a277a6d7b0af2045ebcbd2d5edf54b359d5c4d9e281ab1dd",
+      "size_bytes": 1319550,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "e435c598c2275dcdd556bb73f4a3fe867f2677d96b91c30a4806d70f2962ea4d",
+      "size_bytes": 1376773,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+    }
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-029.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  }
+}

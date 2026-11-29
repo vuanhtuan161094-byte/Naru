@@ -1,0 +1,17 @@
+{
+  "character_id": "NIN-040",
+  "name": "Sakon và Ukon",
+  "era": "Naruto",
+  "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+  "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+  "provider": "MyAnimeList character index (Naruto-associated entry)",
+  "source_page": "https://myanimelist.net/character/8760/Sakon",
+  "source_image_url": "https://cdn.myanimelist.net/images/characters/15/105422.jpg",
+  "sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+  "dimensions_px": [
+    225,
+    350
+  ],
+  "temporary_image_path": "/tmp/naru-identity-refs/NIN-040.jpg",
+  "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+}

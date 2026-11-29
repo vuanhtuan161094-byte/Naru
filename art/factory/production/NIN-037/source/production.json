@@ -1,0 +1,272 @@
+{
+  "character_id": "NIN-037",
+  "identity": {
+    "name": "Jirobo",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-037",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "canon_reference_source": {
+    "character_id": "NIN-037",
+    "name": "Jirobo",
+    "era": "Naruto",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/8495/Jiroubou",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/15/103579.jpg",
+    "sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-037.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "action_direction_anchor_pair": "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+    "action_canon_roster_pair": "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+    "pair_composites": "Input-only composites, derived from original model/canon/roster images without repainting.",
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "sha256": "70b109cf2071562b4ce90886f5f9ba62f1aef239f9e087aa73bfd01feba113aa",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "sha256": "5945be3d1d7156d510e9139ce31fd5cb9d4121506a8350b11490d84d7c68e444",
+        "dimensions_px": [
+          642,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "source_render_attempt_count": 7,
+  "source_render_rejections": [],
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-037.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "6fd9362319fa8a3d5a9c24a7d8319fd714532d03785bcfdac0ab01080e88ca4b",
+      "size_bytes": 1689350,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "e1fe90028d27c8bc80b6c402759dc38aa26742ec7342ff9673e031746c749f23",
+      "size_bytes": 1456639,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "2c8eed98a83f3371c1c366d1f6469c725b988306858ef3cc109fabc986954466",
+      "size_bytes": 1823024,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "f43d5113293b417300f863a3866b5bc575c819e04e4c8fcfc7ccb2132d32657c",
+      "size_bytes": 1417601,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "3e672eb781d7f6847040d58e5f276314705d880525ac23a162bef9e56723a85f",
+      "size_bytes": 1355843,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "5fd1c40aee5717a0ae64b65bde663ea34c640a57cc6cea062c4e5f6af9553130",
+      "size_bytes": 1497158,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8495/Jiroubou",
+      "canon_reference_sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "ef3bc3b67dc22b80999bb37ca0c145a58684ba870c3bcfc49e6f7f416695db18",
+      "size_bytes": 1387586,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.055260+00:00"
+    }
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-037.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-037_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  }
+}

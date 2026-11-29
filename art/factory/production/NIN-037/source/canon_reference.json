@@ -1,0 +1,17 @@
+{
+  "character_id": "NIN-037",
+  "name": "Jirobo",
+  "era": "Naruto",
+  "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+  "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+  "provider": "MyAnimeList character index (Naruto-associated entry)",
+  "source_page": "https://myanimelist.net/character/8495/Jiroubou",
+  "source_image_url": "https://cdn.myanimelist.net/images/characters/15/103579.jpg",
+  "sha256": "b55fc146bd6a497036a23d9692c7433d1f85f4c8fe736e0f2c134352063259a0",
+  "dimensions_px": [
+    225,
+    350
+  ],
+  "temporary_image_path": "/tmp/naru-identity-refs/NIN-037.jpg",
+  "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+}

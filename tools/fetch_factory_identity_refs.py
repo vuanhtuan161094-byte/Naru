@@ -28,6 +28,8 @@ ALIASES = {
     "NIN-020": "Jiraiya", "NIN-021": "Tsunade", "NIN-022": "Orochimaru",
     "NIN-023": "Kabuto Yakushi", "NIN-024": "Gaara", "NIN-025": "Temari",
     "NIN-026": "Kankurou", "NIN-027": "Zabuza Momochi", "NIN-028": "Haku",
+    "NIN-029": "Anko Mitarashi", "NIN-036": "Kimimaro", "NIN-037": "Jiroubou",
+    "NIN-038": "Kidoumaru", "NIN-039": "Tayuya", "NIN-040": "Sakon",
 }
 
 

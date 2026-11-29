@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-029",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Anko Mitarashi",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-029.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "47b92df03c1bf54dca584f425c1bc08efe86c945c22cf4cfc9132d8e458fecb9",
+        "size_bytes": 1556302,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "733a082294cb94aeeb33d50bd578b2ebe0e94a040cf7af715b98f17132b2db6f",
+        "size_bytes": 1430277,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2170,
+          725
+        ],
+        "sha256": "924f73d6cf7ef1507392ac4abdb08553a8fc4c66d1086524442872ee829bd7c7",
+        "size_bytes": 1517829,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "f9ccc6356a20df16f8fe814930c60ae3f91a1c8f66eb5e9b6954e7cb62cdd46c",
+        "size_bytes": 1494074,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "ef56e76582dfb67166cc2365f421a0cf991274e7afce25659ce45eadbc93a252",
+        "size_bytes": 1335010,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "6bd04674b2be7977a277a6d7b0af2045ebcbd2d5edf54b359d5c4d9e281ab1dd",
+        "size_bytes": 1319550,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/809/Anko_Mitarashi",
+        "canon_reference_sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-029_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "e435c598c2275dcdd556bb73f4a3fe867f2677d96b91c30a4806d70f2962ea4d",
+        "size_bytes": 1376773,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.867004+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "47b92df03c1bf54dca584f425c1bc08efe86c945c22cf4cfc9132d8e458fecb9",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "b46be2b676d174522134cb80c65e49a9cc1e4b62b3ca16367bbbb56c9f5e9451",
+        "bounds": [
+          222,
+          61,
+          620,
+          978
+        ],
+        "height": 917
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "bd81081c9a795948ab17ef0ec333ad30a96ad6d19e28e78e4fa7eceaa6c744ec",
+        "bounds": [
+          141,
+          64,
+          537,
+          978
+        ],
+        "height": 914
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "9bfcae807cc45498a60e9087525c9b4b607cea512dbdd8d0f53906ea880607fe"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/809/Anko_Mitarashi",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/8/66177.jpg",
+      "sha256": "17038f8d4e231f906531ec7a4fbfb314c9efe19cf65b20b0c4b9bbbe648a13df",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Naruto",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "f9ccc6356a20df16f8fe814930c60ae3f91a1c8f66eb5e9b6954e7cb62cdd46c",
+      "size_bytes": 1494074
+    },
+    "cast_atlas.png": {
+      "sha256": "ef56e76582dfb67166cc2365f421a0cf991274e7afce25659ce45eadbc93a252",
+      "size_bytes": 1335010
+    },
+    "fall_atlas.png": {
+      "sha256": "e435c598c2275dcdd556bb73f4a3fe867f2677d96b91c30a4806d70f2962ea4d",
+      "size_bytes": 1376773
+    },
+    "hit_atlas.png": {
+      "sha256": "6bd04674b2be7977a277a6d7b0af2045ebcbd2d5edf54b359d5c4d9e281ab1dd",
+      "size_bytes": 1319550
+    },
+    "idle_atlas.png": {
+      "sha256": "733a082294cb94aeeb33d50bd578b2ebe0e94a040cf7af715b98f17132b2db6f",
+      "size_bytes": 1430277
+    },
+    "move_atlas.png": {
+      "sha256": "924f73d6cf7ef1507392ac4abdb08553a8fc4c66d1086524442872ee829bd7c7",
+      "size_bytes": 1517829
+    },
+    "model.png": {
+      "sha256": "47b92df03c1bf54dca584f425c1bc08efe86c945c22cf4cfc9132d8e458fecb9",
+      "size_bytes": 1556302
+    },
+    "identity_reference.png": {
+      "sha256": "9bfcae807cc45498a60e9087525c9b4b607cea512dbdd8d0f53906ea880607fe",
+      "size_bytes": 21754
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-029.png": "d1f1fdb1ee422756e262c8befe6f5dbbfe5f03f9c77206c979d0791d0c27ea8c",
+    "animation/NIN-029/idle_se.png": "4b7da2f5a00f12d711ee6292051504b4c0e5c3c9ab0754cf2e8a1ee6f0f8ebe3",
+    "animation/NIN-029/idle_sw.png": "d8b58cf5d3145c2fea1264ef3509a936613d8dd8eaab920d6c5e0a670de49376",
+    "animation/NIN-029/move_se.png": "c566693463f3f70d38936ff0c9b30b589bdb36c270bcf6bee6f70a865229d5a5",
+    "animation/NIN-029/move_sw.png": "c002c32297a29c716ee7bbd09c5f6804c73bc52e480133e38c20616c64ae748f",
+    "animation/NIN-029/attack_se.png": "ebf85a71c26c1b607b820ff725ff5491a10bb6ebb1986e83a409eba976f50d83",
+    "animation/NIN-029/attack_sw.png": "0d912f489fe2eafd73b5ecd3aca9275605420593803378e92a8b8de400bce08e",
+    "animation/NIN-029/cast_se.png": "206eca8cb41ee53c516d95a733dc35a0b4845295fd9df5472828e3d4c73fc7b0",
+    "animation/NIN-029/cast_sw.png": "1cf1c011fc1314547e8309e8db348a99ec8c9b191082a906d9794fb8f502743f",
+    "animation/NIN-029/hit_se.png": "e92086020e3b97880120ebe896774ef7f43f421a79b698b7424f2f5942fb17dd",
+    "animation/NIN-029/hit_sw.png": "093c19bb8a282005fd586e41edd8a8b3f53c3337704b2e9dce4897998cfa7d76",
+    "animation/NIN-029/fall_se.png": "e751dacf873a4609e3f16ef4a191b8328dd0bca881936e8caec5a581510c7fdc",
+    "animation/NIN-029/fall_sw.png": "1fd1dfe46af6315e02ab45952a46a6ac52261d735c8a4a7bc9ebf17bfa79ada8"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.26393,
+      "source_heights": [
+        341,
+        342,
+        350,
+        353,
+        348,
+        341
+      ],
+      "source_widths": [
+        174,
+        174,
+        171,
+        191,
+        177,
+        171
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.263158,
+      "source_heights": [
+        342,
+        344,
+        344,
+        350,
+        346,
+        341
+      ],
+      "source_widths": [
+        170,
+        175,
+        173,
+        191,
+        174,
+        170
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.28481,
+      "source_heights": [
+        316,
+        303,
+        309,
+        298,
+        302,
+        299,
+        315,
+        297
+      ],
+      "source_widths": [
+        220,
+        211,
+        212,
+        218,
+        222,
+        219,
+        217,
+        218
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.283019,
+      "source_heights": [
+        318,
+        300,
+        311,
+        300,
+        306,
+        300,
+        308,
+        303
+      ],
+      "source_widths": [
+        224,
+        204,
+        202,
+        210,
+        220,
+        207,
+        211,
+        209
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.261128,
+      "source_heights": [
+        337,
+        333,
+        331,
+        321,
+        328,
+        335
+      ],
+      "source_widths": [
+        196,
+        215,
+        231,
+        297,
+        337,
+        223
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 1,
+        "removed_pixels": 9
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.265487,
+      "source_heights": [
+        339,
+        334,
+        331,
+        321,
+        320,
+        335
+      ],
+      "source_widths": [
+        186,
+        212,
+        235,
+        300,
+        258,
+        218
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.25788,
+      "source_heights": [
+        349,
+        349,
+        349,
+        349,
+        349,
+        349
+      ],
+      "source_widths": [
+        205,
+        210,
+        195,
+        196,
+        195,
+        196
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.26087,
+      "source_heights": [
+        345,
+        345,
+        346,
+        346,
+        346,
+        345
+      ],
+      "source_widths": [
+        188,
+        207,
+        186,
+        186,
+        187,
+        186
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.20979,
+      "source_heights": [
+        429,
+        413,
+        386,
+        426
+      ],
+      "source_widths": [
+        194,
+        276,
+        238,
+        222
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.208817,
+      "source_heights": [
+        431,
+        418,
+        387,
+        424
+      ],
+      "source_widths": [
+        196,
+        285,
+        250,
+        223
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.211765,
+      "source_heights": [
+        425,
+        393,
+        320,
+        227
+      ],
+      "source_widths": [
+        231,
+        288,
+        333,
+        413
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.211268,
+      "source_heights": [
+        426,
+        396,
+        327,
+        224
+      ],
+      "source_widths": [
+        239,
+        281,
+        327,
+        416
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 1,
+        "removed_pixels": 1
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "NOT_TESTED",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T03:26:57+00:00",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Purple hair, coat/fishnet silhouette reads; attack and fall sequences visibly distinct.",
+      "runtime": "NOT_TESTED"
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-029.json",
+    "sha256": "ac78afe06ba4da5b8302419fc24caa7b943a0ad851a9f87edc28813547a56160"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "b66db806492ad0ebc16215ec15ca50fc190e0feda5d14e7493b6adcc5559c756"
+  }
+}

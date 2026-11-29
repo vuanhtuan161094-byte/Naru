@@ -1,0 +1,272 @@
+{
+  "character_id": "NIN-040",
+  "identity": {
+    "name": "Sakon và Ukon",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "identity_reference_origin": "assets/production/r14/static_roster.svg#NIN-040",
+  "canon_reference": "source/canon_reference.json",
+  "approved_style_reference": "art/factory/production/NIN-007/source/model.png",
+  "target_source_render_count": 7,
+  "owner_visual_acceptance": "PENDING",
+  "canon_reference_source": {
+    "character_id": "NIN-040",
+    "name": "Sakon và Ukon",
+    "era": "Naruto",
+    "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+    "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite",
+    "provider": "MyAnimeList character index (Naruto-associated entry)",
+    "source_page": "https://myanimelist.net/character/8760/Sakon",
+    "source_image_url": "https://cdn.myanimelist.net/images/characters/15/105422.jpg",
+    "sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+    "dimensions_px": [
+      225,
+      350
+    ],
+    "temporary_image_path": "/tmp/naru-identity-refs/NIN-040.jpg",
+    "storage": "Reference image remains in /tmp and is not bundled into public/game assets"
+  },
+  "identity_reference_usage": {
+    "canon_image_record": "source/canon_reference.json",
+    "canon_image_available": true,
+    "master_direct_canon_reference_used": true,
+    "master_used_canon_image": true,
+    "master_used_shikamaru_style": true,
+    "style_reference": "art/factory/production/NIN-007/source/model.png (style only)",
+    "body_face_transfer_from_style_reference": false,
+    "master_identity_source": "direct canon image + source/identity_reference.png roster form",
+    "action_atlases_used_locked_master": true,
+    "action_atlases_used_direct_canon_reference": true,
+    "action_direction_anchor_pair": "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+    "action_canon_roster_pair": "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+    "pair_composites": "Input-only composites, derived from original model/canon/roster images without repainting.",
+    "temporary_reference_composites": {
+      "identity_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "sha256": "ef66c8dcb59b0d7ff87dc66981fcc17d8f04cce96522bf76992a52dca44ca675",
+        "dimensions_px": [
+          433,
+          350
+        ]
+      },
+      "direction_pair": {
+        "path": "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "sha256": "0985ead940ef009fb90f584ab206f2d436e4100c9f902d311e3fd903efaf062c",
+        "dimensions_px": [
+          640,
+          520
+        ]
+      }
+    }
+  },
+  "source_render_requests": 7,
+  "actual_source_render_count": 7,
+  "source_render_attempt_count": 7,
+  "source_render_rejections": [],
+  "generated_source_records": {
+    "model.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/identity_reference.png",
+        "/tmp/naru-identity-refs/NIN-040.jpg",
+        "art/factory/production/NIN-007/source/model.png (style only)"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "e983f9b69c0c7c4e256a1f6f578aff9019281eb27ebe9c0567e2b8c74aa69619",
+      "size_bytes": 909360,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "idle_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/idle_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "aae0f55b194e0cb4a56edeceace0a73047aa7b25d5c528140cfdd69fb89562a1",
+      "size_bytes": 2915185,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "move_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/move_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "fcfe00ae869fb5df2faef7c6f816549a1fba5cbc20fc5f413e4fdaf49c035ecd",
+      "size_bytes": 1632426,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "attack_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/attack_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "80b226b95c1d7489b92fb3c2105e33fd7e2bd6ccbb29ee60ae5d823934894926",
+      "size_bytes": 1392932,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "cast_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/cast_motion_guide.png"
+      ],
+      "dimensions_px": [
+        2172,
+        724
+      ],
+      "sha256": "f71b6dc5cda2aa61f0875192793ba64de255955aeb34682d93114c2ea1992ef1",
+      "size_bytes": 1356771,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "hit_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/hit_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "d3bdcfb2a387cf83b7fc6a475ecfa366c6424b09a2c491504e4319f838cb1548",
+      "size_bytes": 1437246,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    },
+    "fall_atlas.png": {
+      "provider": "OpenAI imagegen",
+      "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+      "canon_reference_source": "https://myanimelist.net/character/8760/Sakon",
+      "canon_reference_sha256": "1d5dbc95d30fd43ba50fd04b2c07fd7ead5e54f2bceeebef31aa374c0d44a566",
+      "prompt_record": "source/PROMPTS.md",
+      "input_references": [
+        "source/model.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+        "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+        "art/factory/production/NIN-007/source/model.png (style only)",
+        "source/guides/fall_motion_guide.png"
+      ],
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "sha256": "d7a25db7aad119c6d926c66061da4a96477a5c6733c20b48857ec416f3a9b765",
+      "size_bytes": 1338658,
+      "provider_creation_timestamp": null,
+      "packaged_observed_utc": "2026-11-29T03:26:18.904811+00:00"
+    }
+  },
+  "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+  "render_input_references": {
+    "model": [
+      "source/identity_reference.png",
+      "/tmp/naru-identity-refs/NIN-040.jpg",
+      "art/factory/production/NIN-007/source/model.png (style only)"
+    ],
+    "idle": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/idle_motion_guide.png"
+    ],
+    "move": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/move_motion_guide.png"
+    ],
+    "attack": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/attack_motion_guide.png"
+    ],
+    "cast": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/cast_motion_guide.png"
+    ],
+    "hit": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/hit_motion_guide.png"
+    ],
+    "fall": [
+      "source/model.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_identity_pair.png",
+      "/tmp/naru-v4-anchor-inputs/NIN-040_direction_pair.png",
+      "art/factory/production/NIN-007/source/model.png (style only)",
+      "source/guides/fall_motion_guide.png"
+    ]
+  }
+}

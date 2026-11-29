@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "character_id": "NIN-038",
+  "revision": "V4_FAST_OWNER_LOCKED_2026-11-28",
+  "identity": {
+    "name": "Kidomaru",
+    "era": "Naruto",
+    "form": "Naruto Part I base roster form",
+    "source_identity_status": "DIRECT_CANON_AND_ROSTER_CONDITIONED; OWNER_ACCEPTANCE_PENDING"
+  },
+  "production": {
+    "provider": "OpenAI imagegen",
+    "model": "not exposed by tool",
+    "seed": null,
+    "transparent_background": true,
+    "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+    "prompt_record": "source/PROMPTS.md",
+    "target_source_render_count": 7,
+    "actual_source_render_count": 7,
+    "source_render_records": {
+      "model.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/identity_reference.png",
+          "/tmp/naru-identity-refs/NIN-038.jpg",
+          "art/factory/production/NIN-007/source/model.png (style only)"
+        ],
+        "dimensions_px": [
+          1536,
+          1024
+        ],
+        "sha256": "8a5f3d6c2097fd36f0d691fa97e490474aed24cd56c4112e3adb09d603c2ab6a",
+        "size_bytes": 1638279,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "idle_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/idle_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "40db22d0f934b3b70673a041e80499004c4df0c80c94f0f8fdbcec60658d89b0",
+        "size_bytes": 1374920,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "move_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/move_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "3f68c35d5e81e04044ea70275176e15062e5857680172aa482289fdd2b0f1364",
+        "size_bytes": 1569058,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "attack_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/attack_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "3667f765ba94f08c945854c8ae6511c3de7c287b68577c403843edb3c654bf4c",
+        "size_bytes": 2805581,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "cast_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/cast_motion_guide.png"
+        ],
+        "dimensions_px": [
+          2172,
+          724
+        ],
+        "sha256": "6c8f721ee87c002401997f41e94a144c3732fee8b1bc2fdf7cd48c0cbb604407",
+        "size_bytes": 1263675,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "hit_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/hit_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "bd3d6bc2919f8537e68788b58ccd119d61c59391f011577a735f59fdd6b63cbf",
+        "size_bytes": 1372859,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      },
+      "fall_atlas.png": {
+        "provider": "OpenAI imagegen",
+        "prompt_version": "ART_V4_FAST_IDENTITY_LOCK_V2",
+        "canon_reference_source": "https://myanimelist.net/character/8497/Kidoumaru",
+        "canon_reference_sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+        "prompt_record": "source/PROMPTS.md",
+        "input_references": [
+          "source/model.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_identity_pair.png",
+          "/tmp/naru-v4-anchor-inputs/NIN-038_direction_pair.png",
+          "art/factory/production/NIN-007/source/model.png (style only)",
+          "source/guides/fall_motion_guide.png"
+        ],
+        "dimensions_px": [
+          1774,
+          887
+        ],
+        "sha256": "1accb8d06e5421c4854c3816f54789c3a7dac735cc67a0e647a23b643200528e",
+        "size_bytes": 1231271,
+        "provider_creation_timestamp": null,
+        "packaged_observed_utc": "2026-11-29T03:26:18.332121+00:00"
+      }
+    },
+    "method": "reference-conditioned model and action atlases; no mirror/tween/rig/interpolation",
+    "runtime_normalization": "one fixed isotropic scale per action/direction atlas; calibrated to 90px neutral pose; Fall extracted from variable-width row alpha runs; per-frame crop/placement only"
+  },
+  "references": {
+    "global_style": "art/factory/production/NIN-007/source/model.png",
+    "global_style_sha256": "6ab5c5ecc84e371d85171b7997ca4bc2cba70812ad430ccd723488b25b6585ae",
+    "secondary_style_reference": "art/factory/references/generated/Move_R3_6_Ninja.gif",
+    "motion_guides": {
+      "idle": {
+        "path": "source/guides/idle_motion_guide.png",
+        "sha256": "bfbe772dd1d678b30721b9f75fb31e1f5d5099f2f505c1155bb82b4c82487883",
+        "source_se_sha256": "01f7aa4f7bde0d9ea33a56ef0f05c37f2e8ae3e2903af0c8ce53116c6ec7338d",
+        "source_sw_sha256": "8362adbb0a6fbb382018f7dc08f98e4c345fc69b1bf71a5863dbe6329af1c284"
+      },
+      "move": {
+        "path": "source/guides/move_motion_guide.png",
+        "sha256": "0b07ea1e17dca18ffb3a9f5a6fc50f5d46db6fc5764ac0916452d5e8b0c3b762",
+        "source_se_sha256": "a24b88f0a84dd2179907810c1cdb30f11f8f71d231d495617e85918581624ade",
+        "source_sw_sha256": "4df33d24ae92938957f89b19c5198628293970e37ec3eea00376c183778bf97d"
+      },
+      "attack": {
+        "path": "source/guides/attack_motion_guide.png",
+        "sha256": "92e2632683efe2575e3616518a8fe6b2925022f62c585ae3863428158dd94601",
+        "source_se_sha256": "242eb2d66eff7fb1d0eed1335cf6e0599c50ffd93887727f73a7400b613e5a36",
+        "source_sw_sha256": "ed67fed21cdf99bb3b86eaf02b2e8d69ac7fce43990c176fe9a955797eebef4f"
+      },
+      "cast": {
+        "path": "source/guides/cast_motion_guide.png",
+        "sha256": "8fcb3fe3d91e8ffbf57924c9d1ae6ab482792e0b2fd87420c8ecc8a0da54e01e",
+        "source_se_sha256": "655712eba46da4194b1066cd09596dbcaa2455aa07a03570244fcfc221877b38",
+        "source_sw_sha256": "c7263f8aed1df95dc85dcd1965799759c896b8a3349c1f7e5191a57aa76f0c7f"
+      },
+      "hit": {
+        "path": "source/guides/hit_motion_guide.png",
+        "sha256": "6dcadde08878109cf532bb086ffd3814678c4e137e72069901d10a50bea342dc",
+        "source_se_sha256": "e521e01ef41d5be07582318913d72eba5857db7b36e1fcb809c7170023162afd",
+        "source_sw_sha256": "117ba999ab4ed1664686e0da156221ebbd612223a75209d30c50ab3421270df1"
+      },
+      "fall": {
+        "path": "source/guides/fall_motion_guide.png",
+        "sha256": "2442703d0fd0091470666b52d86741071eceda9954be6c05aff69b8f611a6144",
+        "source_se_sha256": "8ba76dbdfcc7c612e835cb4956c4bbb60793b8bc3b704dd6dd27ff4870e4ac92",
+        "source_sw_sha256": "a7612b3669c506f7953ddaa715e41746a853cde65c74d865e6dccf5f59d9911c"
+      }
+    },
+    "model_sheet_sha256": "8a5f3d6c2097fd36f0d691fa97e490474aed24cd56c4112e3adb09d603c2ab6a",
+    "model_views": {
+      "se": {
+        "path": "native/model_se.png",
+        "sha256": "2bb7a9b7b6fc95384ed263ec9461e979ff2580886b8194c26d77d48eff04a5df",
+        "bounds": [
+          175,
+          26,
+          677,
+          1000
+        ],
+        "height": 974
+      },
+      "sw": {
+        "path": "native/model_sw.png",
+        "sha256": "2d3a1a59e571fe0b2d3081e9c35380c224eaa79a8c81a5a66c6bf5367e99fffd",
+        "bounds": [
+          92,
+          26,
+          592,
+          998
+        ],
+        "height": 972
+      }
+    },
+    "identity_reference": {
+      "path": "source/identity_reference.png",
+      "sha256": "1eb81b8c68aa077a9be99f0d7e1006ad3c0a1916888fb977c5952d216d976ba7"
+    },
+    "canon_identity_reference": {
+      "provider": "MyAnimeList character index (Naruto-associated entry)",
+      "source_page": "https://myanimelist.net/character/8497/Kidoumaru",
+      "source_image_url": "https://cdn.myanimelist.net/images/characters/4/103588.jpg",
+      "sha256": "62b1f9a0ac5419db6184ec84ec0f9f29bffacf80658ed78d55f9c48cf3f5feb2",
+      "dimensions_px": [
+        225,
+        350
+      ],
+      "era": "Naruto",
+      "form": "base roster form; use the local database sprite as the exact outfit/age anchor",
+      "reference_role": "Naruto-associated character image for face, eye, hair and accessories; it does not override the database era/form sprite"
+    }
+  },
+  "source_atlases": {
+    "attack_atlas.png": {
+      "sha256": "3667f765ba94f08c945854c8ae6511c3de7c287b68577c403843edb3c654bf4c",
+      "size_bytes": 2805581
+    },
+    "cast_atlas.png": {
+      "sha256": "6c8f721ee87c002401997f41e94a144c3732fee8b1bc2fdf7cd48c0cbb604407",
+      "size_bytes": 1263675
+    },
+    "fall_atlas.png": {
+      "sha256": "1accb8d06e5421c4854c3816f54789c3a7dac735cc67a0e647a23b643200528e",
+      "size_bytes": 1231271
+    },
+    "hit_atlas.png": {
+      "sha256": "bd3d6bc2919f8537e68788b58ccd119d61c59391f011577a735f59fdd6b63cbf",
+      "size_bytes": 1372859
+    },
+    "idle_atlas.png": {
+      "sha256": "40db22d0f934b3b70673a041e80499004c4df0c80c94f0f8fdbcec60658d89b0",
+      "size_bytes": 1374920
+    },
+    "move_atlas.png": {
+      "sha256": "3f68c35d5e81e04044ea70275176e15062e5857680172aa482289fdd2b0f1364",
+      "size_bytes": 1569058
+    },
+    "model.png": {
+      "sha256": "8a5f3d6c2097fd36f0d691fa97e490474aed24cd56c4112e3adb09d603c2ab6a",
+      "size_bytes": 1638279
+    },
+    "identity_reference.png": {
+      "sha256": "1eb81b8c68aa077a9be99f0d7e1006ad3c0a1916888fb977c5952d216d976ba7",
+      "size_bytes": 21712
+    }
+  },
+  "counts": {
+    "model_views": 2,
+    "animation_clips": 12,
+    "cels": 68,
+    "runtime_assets": 13
+  },
+  "assets": {
+    "characters/NIN-038.png": "c7807624110cc37ff549230d8433ba4c5ec695ce1a1541d44ac98509d251530b",
+    "animation/NIN-038/idle_se.png": "bd714ca072263327e6311aa90666b6c3649a8272790fff55b015e03b68a3ccf9",
+    "animation/NIN-038/idle_sw.png": "393ebecf300d411826094387265d19e8af4f228b50a42f6a74dee0a265eefa8b",
+    "animation/NIN-038/move_se.png": "a57f9a03ab6e5ce72960c3cab8a798747d5bdde5b4e2a1d1b4cc45b77dde90d4",
+    "animation/NIN-038/move_sw.png": "85f605de1c0b0dff20294bc1694193b9fcc97cc96b3f6d24f57dff4cb3942395",
+    "animation/NIN-038/attack_se.png": "d5cf1bd3e22044d9d7af01541fd52bea5b1dda118c55862c78f6aa78c3d24550",
+    "animation/NIN-038/attack_sw.png": "58e8d1dbe207f09451249ebd1e5244222196c9e815dfbdbaefc9a235dde5fc48",
+    "animation/NIN-038/cast_se.png": "7b7c676f774dd7a666a87fc7c89c304f18cffba87ee26ca4769552598103dfa5",
+    "animation/NIN-038/cast_sw.png": "8eb8e62d2c7550d447907631a65901279904c673c6b1ed248bb093a519bebe52",
+    "animation/NIN-038/hit_se.png": "714a0709658204f5287ee7e3dfb613b1bea7fb8c44eee64e2802efc0eb100515",
+    "animation/NIN-038/hit_sw.png": "ba0c3c2fd732a8bae7d952e01872a1d5c90603e51e71dc9ee1bf02b5d5e4502b",
+    "animation/NIN-038/fall_se.png": "459ef772dd6ece590c6d577705a13276b53b93f86f87336e9d38ceb06b716b5f",
+    "animation/NIN-038/fall_sw.png": "952eaf042d2b7cc55e698872811365fdc7f4b9e53a209987ede630eca48c3aad"
+  },
+  "metrics_96x112": {
+    "idle_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.262391,
+      "source_heights": [
+        343,
+        343,
+        348,
+        362,
+        344,
+        343
+      ],
+      "source_widths": [
+        188,
+        189,
+        190,
+        189,
+        188,
+        189
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "idle_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.262391,
+      "source_heights": [
+        343,
+        342,
+        345,
+        352,
+        341,
+        342
+      ],
+      "source_widths": [
+        194,
+        194,
+        194,
+        194,
+        194,
+        193
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_se": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.291262,
+      "source_heights": [
+        309,
+        295,
+        311,
+        269,
+        296,
+        278,
+        299,
+        249
+      ],
+      "source_widths": [
+        215,
+        176,
+        183,
+        201,
+        222,
+        177,
+        185,
+        185
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "move_sw": {
+      "frames": 8,
+      "distinct_runtime_frames": 8,
+      "fixed_source_scale": 0.28754,
+      "source_heights": [
+        313,
+        292,
+        312,
+        272,
+        299,
+        282,
+        306,
+        254
+      ],
+      "source_widths": [
+        212,
+        170,
+        177,
+        185,
+        206,
+        178,
+        173,
+        183
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.248619,
+      "source_heights": [
+        362,
+        322,
+        311,
+        306,
+        311,
+        362
+      ],
+      "source_widths": [
+        193,
+        192,
+        207,
+        277,
+        252,
+        193
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "attack_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.260116,
+      "source_heights": [
+        346,
+        325,
+        314,
+        306,
+        312,
+        359
+      ],
+      "source_widths": [
+        195,
+        203,
+        216,
+        291,
+        258,
+        260
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_se": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.263158,
+      "source_heights": [
+        342,
+        341,
+        341,
+        342,
+        341,
+        342
+      ],
+      "source_widths": [
+        192,
+        192,
+        191,
+        191,
+        191,
+        191
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "cast_sw": {
+      "frames": 6,
+      "distinct_runtime_frames": 6,
+      "fixed_source_scale": 0.264706,
+      "source_heights": [
+        340,
+        340,
+        341,
+        341,
+        340,
+        341
+      ],
+      "source_widths": [
+        192,
+        192,
+        191,
+        191,
+        191,
+        191
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.211268,
+      "source_heights": [
+        426,
+        395,
+        397,
+        418
+      ],
+      "source_widths": [
+        247,
+        270,
+        237,
+        237
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "hit_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.206897,
+      "source_heights": [
+        435,
+        403,
+        407,
+        428
+      ],
+      "source_widths": [
+        260,
+        277,
+        245,
+        248
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_se": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.181818,
+      "source_heights": [
+        403,
+        362,
+        315,
+        136
+      ],
+      "source_widths": [
+        291,
+        269,
+        330,
+        484
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    },
+    "fall_sw": {
+      "frames": 4,
+      "distinct_runtime_frames": 4,
+      "fixed_source_scale": 0.178138,
+      "source_heights": [
+        405,
+        379,
+        322,
+        131
+      ],
+      "source_widths": [
+        294,
+        278,
+        343,
+        494
+      ],
+      "runtime_speck_filter": {
+        "removed_components": 0,
+        "removed_pixels": 0
+      }
+    }
+  },
+  "statuses": {
+    "source": "SOURCE_PASS",
+    "pack": "PACK_PASS",
+    "visual": "VISUAL_PASS_AT_96X112",
+    "runtime": "NOT_TESTED",
+    "owner": "PENDING"
+  },
+  "qa": {
+    "manual_visual_review": {
+      "status": "PASS_AT_96X112",
+      "reviewed_utc": "2026-11-29T03:26:57+00:00",
+      "method": "One combined contact-sheet review at logical 96x112 game size across both directions and all 12 clips.",
+      "note": "Six-arm silhouette reads in idle/attack/cast; run remains readable at target size.",
+      "runtime": "NOT_TESTED"
+    }
+  },
+  "blockers": [],
+  "overlay": {
+    "path": "runtime/NIN-038.json",
+    "sha256": "4d307d06ba57aeb3fda627637d872f2b98217cdcc22edaf515a303026c380b7d"
+  },
+  "contact_sheet": {
+    "path": "previews/contact_sheet_96x112.png",
+    "sha256": "898da2674d3a7fad45ced354b68dd8bb05553cbf821e007be00c98018147d602"
+  }
+}
