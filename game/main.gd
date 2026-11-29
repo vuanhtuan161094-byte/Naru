@@ -30,7 +30,7 @@ var header: HBoxContainer
 var navigation: HBoxContainer
 var scene_title: Label
 var scene_back: Button
-var scene_actions: HBoxContainer
+
 var resource_bar: Label
 var e4_resource_values: Array[Label]=[]
 var e4_section_caption: Label
@@ -132,8 +132,8 @@ func _ready() -> void:
 	var brand_box=VBoxContainer.new()
 	brand_box.custom_minimum_size.x=210
 	header.add_child(brand_box)
-	var brand=label(brand_box,"NARUTO",24)
-	brand.modulate=Color("#ffc780")
+	scene_title=label(brand_box,"NARUTO",21)
+	scene_title.modulate=Color("#ffc780")
 	e4_section_caption=label(brand_box,"LÀNG LÁ",13)
 	e4_section_caption.modulate=Color("#b9c5d4")
 	resource_bar=label(header,"",13)
@@ -157,14 +157,8 @@ func _ready() -> void:
 		nav_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		nav_button.custom_minimum_size=Vector2(66,36)
 		nav_button.add_theme_font_size_override("font_size",15)
-	scene_actions=HBoxContainer.new()
-	scene_actions.add_theme_constant_override("separation",12)
-	shell.add_child(scene_actions)
-	scene_back=button(scene_actions,"‹ Làng Lá",menu)
+	scene_back=button(header,"‹ Làng Lá",menu)
 	scene_back.custom_minimum_size=Vector2(112,36)
-	scene_title=label(scene_actions,"",24)
-	scene_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	scene_title.modulate=Color("#f7d7a2")
 	root=VBoxContainer.new()
 	root.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation",8)
@@ -797,7 +791,7 @@ func campaign() -> void:
 	var selected=selected_stage if suggested.is_empty() else suggested
 	var chapter_index=maxi(0,floori(float(selected.right(3).to_int()-1)/5.0))
 	chapter_select.select(mini(23,chapter_index))
-	var rows=VBoxContainer.new()
+	var rows=HBoxContainer.new()
 	root.add_child(rows)
 	rows.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	var populate=func(index: int):
@@ -808,18 +802,37 @@ func campaign() -> void:
 		for id in reg.chapters[key].stage_ids:
 			var s=reg.stages[id]
 			var locked=s.requires!=null and not store.state.cleared.has(str(s.requires))
-			var line=ui_card_row(rows,Color("#85734e") if id==suggested else Color("#42574d"))
-			line.custom_minimum_size.y=57
+			var frame=PanelContainer.new()
+			frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			frame.add_theme_stylebox_override("panel",combat_panel(Color(0.09,0.14,0.19,0.84),Color("#e5b86c") if id==suggested else Color("#506171"),8))
+			rows.add_child(frame)
+			var line=VBoxContainer.new()
+			line.add_theme_constant_override("separation",8)
+			frame.add_child(line)
+			var number=label(line,"ẢI "+str(id).right(3),19)
+			number.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			number.modulate=Color("#f2d398")
 			var enemy_lv=0
 			for npc_id in s.enemy_ids:enemy_lv=maxi(enemy_lv,int(reg.npcs[npc_id].level))
-			var l=label(line,("%s  %s • địch cấp %d • %d thể lực" % [id,s.name_vi,enemy_lv,int(s.stamina_cost)])+(" • Đã vượt" if store.state.cleared.has(id) else ""),18)
-			l.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			var enemy_id=str(reg.npcs[s.enemy_ids[0]].template_ninja_id) if not s.enemy_ids.is_empty() else ""
+			var art_view=TextureRect.new()
+			art_view.texture=art.texture("portraits/"+enemy_id+".png")
+			art_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+			art_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			art_view.size_flags_vertical=Control.SIZE_EXPAND_FILL
+			art_view.custom_minimum_size.y=100
+			line.add_child(art_view)
+			var l=label(line,str(s.name_vi),19)
+			l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			label(line,"Địch cấp %d • %d thể lực" % [enemy_lv,int(s.stamina_cost)],14).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			label(line,"Đã vượt" if store.state.cleared.has(id) else "Chưa mở" if locked else "Sẵn sàng",14).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			var b=button(line,"Chưa mở" if locked else "Vào "+id,func():start_battle(s))
 			b.disabled=locked or int(store.state.stamina)<int(s.stamina_cost) or store.state.team.is_empty()
-			if s.boss_id!=null:label(line,"BOSS",16)
+			if s.boss_id!=null:label(line,"BOSS",16).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			var reason="Cần vượt "+str(s.requires) if locked else "Thiếu thể lực" if int(store.state.stamina)<int(s.stamina_cost) else "Cần bố trận ninja" if store.state.team.is_empty() else "Sẵn sàng"
 			b.tooltip_text=reason+" • Thưởng: "+cost_text(s.repeat_rewards if store.state.cleared.has(id) else s.first_clear_rewards)
-		label(rows,"Thắng ải để mở ải kế tiếp. Tuyệt kỹ do người chơi điều khiển.",17)
+	label(root,"Thắng ải để mở ải kế tiếp. Tuyệt kỹ do người chơi điều khiển.",16)
 	chapter_select.item_selected.connect(populate)
 	populate.call(chapter_select.selected)
 
@@ -2101,10 +2114,13 @@ func faction_screen(id: String,message: String="") -> void:
 		sell_bulk.disabled=int(store.state.inventory.get(resource,0))<10
 
 func activity_rows(title: String,message: String,back: Callable) -> VBoxContainer:
-	clear()
+	open_screen("subscreen")
+	scene_title.text="Nhẫn giới"
 	label(root,title,28)
-	label(root,message,18)
-	button(root,"Trở về",back)
+	if not message.is_empty():label(root,message,18)
+	var local_nav=HBoxContainer.new()
+	root.add_child(local_nav)
+	button(local_nav,"Trở về",back)
 	var scroll=ScrollContainer.new()
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_child(scroll)
@@ -2683,14 +2699,14 @@ func open_screen(id: String) -> void:
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture("environment/village_plate.png") if id=="home" else null
 	header.visible=id!="battle"
-	navigation.visible=id!="battle"
-	scene_actions.visible=id!="battle" and id!="home"
+	navigation.visible=id=="home"
+	scene_back.visible=id!="battle" and id!="home"
 	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
 	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","skill_tree":"Nhẫn thuật","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
-	scene_title.text=str(titles.get(id,""))
+	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
 	section.merge({"skill":"Ninja","passive":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu"},false)
 	if is_instance_valid(e4_section_caption):e4_section_caption.text=str(section.get(id,"Nhẫn giới")).to_upper()
@@ -2956,13 +2972,14 @@ func recruit_screen(message: String="") -> void:
 	if not message.is_empty():label(root,message,16)
 	var panel=PanelContainer.new()
 	panel.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",combat_panel(Color("#23333e"),Color("#b79a62"),10))
+	panel.add_theme_stylebox_override("panel",combat_panel(Color(0.08,0.12,0.18,0.65),Color("#b79a62"),10))
 	root.add_child(panel)
 	var content=VBoxContainer.new()
 	content.alignment=BoxContainer.ALIGNMENT_CENTER
 	content.add_theme_constant_override("separation",12)
 	panel.add_child(content)
 	var display=HBoxContainer.new()
+	display.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	content.add_child(display)
 	for id in ["NIN-041","NIN-042","NIN-060","NIN-093"]:
 		var tile=VBoxContainer.new()
@@ -2976,6 +2993,7 @@ func recruit_screen(message: String="") -> void:
 			img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 			img.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			img.custom_minimum_size=Vector2(0,140)
+			img.size_flags_vertical=Control.SIZE_EXPAND_FILL
 			tile.add_child(img)
 		var title=label(tile,str(reg.ninjas[id].name_vi),14)
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
