@@ -22,6 +22,7 @@ const VillageMap=preload("res://game/village_map_r11.gd")
 var village_map=VillageMap.new()
 var art_callback: JavaScriptObject
 var auto_art_callback: JavaScriptObject
+var save_file_callback: JavaScriptObject
 var review_mode=false
 var internal_tools=false
 var private_backdrop: TextureRect
@@ -1416,8 +1417,6 @@ func draw_field() -> void:
 	if battle_details and not observation_mode:
 		for a in render_order:
 			if a.hp>0 and not a.get("summon",false):draw_actor_skill_hud(a,iso(a.pos))
-	if art.factory_routes.has("premium_credit"):
-		field.draw_string(ThemeDB.fallback_font,Vector2(10,field.size.y-5),str(art.factory_routes.premium_credit),HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color(0.85,0.87,0.9,0.8))
 
 func _process(delta: float) -> void:
 	if not reg.ninjas.is_empty() and not store.state.is_empty():
@@ -1750,6 +1749,10 @@ func awakening_screen(id: String,message: String="") -> void:
 	var portrait_path="portraits/"+id+".png"
 	if art.texture(portrait_path)==null:portrait_path="characters/"+id+".png"
 	product_art_header(root,portrait_path,"THỨC TỈNH • "+str(reg.ninjas[id].name_vi),"Phẩm %s • Thành thạo %d • Thiên phú %s" % [p.quality,store.total_mastery(p),p.get("talent","")],74)
+	var nav=HBoxContainer.new()
+	root.add_child(nav)
+	button(nav,"Hình thái",func():forms_screen(id))
+	button(nav,"Về phát triển ninja",func():growth_detail(id))
 	if not message.is_empty():label(root,message,16)
 	if int(p.quality)<8:
 		var rule=reg.growth.quality_upgrade_steps[int(p.quality)-1]
@@ -1768,8 +1771,20 @@ func awakening_screen(id: String,message: String="") -> void:
 		trial.disabled=int(p.realm)<int(rule.min_realm) or store.total_mastery(p)<int(rule.min_mastery) or p.quality_trials.has(str(p.quality))
 		var evolve=button(quality_actions,"Tiến hóa phẩm chất",func():awakening_screen(id,"Đã tiến hóa" if store.evolve_quality(reg,id) else "Chưa đủ điều kiện"))
 		evolve.disabled=int(p.realm)<int(rule.min_realm) or store.total_mastery(p)<int(rule.min_mastery) or not p.quality_trials.has(str(p.quality)) or int(p.shards)<int(rule.shards) or not store.has_cost(resources)
+
+func forms_screen(id: String,message: String="") -> void:
+	open_screen("forms")
+	var p=store.state.owned[id]
+	var portrait_path="portraits/"+id+".png"
+	if art.texture(portrait_path)==null:portrait_path="characters/"+id+".png"
+	product_art_header(root,portrait_path,"HÌNH THÁI • "+str(reg.ninjas[id].name_vi),"Mở hình thái bằng cảnh giới và tinh hoa. Điều kiện kích hoạt diễn ra trong chiến đấu.",74)
+	var nav=HBoxContainer.new()
+	root.add_child(nav)
+	button(nav,"Về thức tỉnh",func():awakening_screen(id))
+	button(nav,"Về phát triển ninja",func():growth_detail(id))
+	if not message.is_empty():label(root,message,16)
 	var form_rows=scroll_rows(root)
-	label(form_rows,"HÌNH THÁI • Mở bằng cảnh giới và tinh hoa; dùng trong trận theo điều kiện chiến đấu.",17)
+	if reg.ninjas[id].form_ids.is_empty():label(form_rows,"Chưa có hình thái riêng cho ninja này.",17)
 	for form_id in reg.ninjas[id].form_ids:
 		var form=reg.forms[form_id]
 		var card=ui_card_row(form_rows,Color("#b29461"))
@@ -1785,10 +1800,9 @@ func awakening_screen(id: String,message: String="") -> void:
 			label(card,"ĐÃ MỞ",15).modulate=Color("#9fd38e")
 		else:
 			var cost={str(form.require_resource):int(form.resource_count)}
-			var unlock=button(card,"Mở hình thái",func():awakening_screen(id,"Đã mở hình thái" if store.unlock_form(reg,id,form_id) else "Chưa đủ cảnh giới hoặc tinh hoa"))
+			var unlock=button(card,"Mở hình thái",func():forms_screen(id,"Đã mở hình thái" if store.unlock_form(reg,id,form_id) else "Chưa đủ cảnh giới hoặc tinh hoa"))
 			unlock.disabled=int(p.realm)<int(form.unlock_realm) or not store.has_cost(cost)
 			unlock.tooltip_text="Cần cảnh %d và %d %s" % [int(form.unlock_realm),int(form.resource_count),reg.resources[form.require_resource].name_vi]
-	button(root,"Về phát triển ninja",func():growth_detail(id))
 
 func village_screen(message: String="") -> void:
 	home_screen(message)
@@ -2767,9 +2781,12 @@ func save_screen(message: String="") -> void:
 	root.add_child(row)
 	button(row,"Sao chép bản sao lưu",func():DisplayServer.clipboard_set(exported))
 	if OS.has_feature("web"):button(row,"Tải tệp sao lưu",func():JavaScriptBridge.download_buffer(exported.to_utf8_buffer(),"naru-save.json","application/json"))
+	button(row,"Chọn tệp sao lưu",choose_save_file)
 	var import_button:Button
 	import_button=button(row,"Khôi phục",func():
 		if store.import_save(reg,edit.text):
+			apply_settings()
+			update_resources()
 			notice.text="Đã khôi phục tiến trình."
 			edit.hide()
 			import_button.hide()
@@ -2779,6 +2796,31 @@ func save_screen(message: String="") -> void:
 	import_button.hide()
 	button(row,"Dán bản sao lưu",func():edit.show();edit.grab_focus();import_button.show())
 	button(row,"Trở về",func():menu())
+
+func choose_save_file() -> void:
+	if OS.has_feature("web"):
+		save_file_callback=JavaScriptBridge.create_callback(_receive_save_file_web)
+		JavaScriptBridge.get_interface("window").naruSaveFileCallback=save_file_callback
+		JavaScriptBridge.eval("(function(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.id='naru-save-file';input.style.position='fixed';input.style.left='-9999px';document.body.appendChild(input);input.onchange=async()=>{const f=input.files[0];if(f&&f.size<=8000000)window.naruSaveFileCallback(await f.text());input.remove();};input.click();})()")
+		return
+	var dialog=FileDialog.new()
+	dialog.file_mode=FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access=FileDialog.ACCESS_FILESYSTEM
+	dialog.add_filter("*.json","Tệp sao lưu Naruto RPG")
+	add_child(dialog)
+	dialog.file_selected.connect(func(path):restore_save_text(FileAccess.get_file_as_string(path));dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered_ratio(0.8)
+
+func _receive_save_file_web(args:Array) -> void:
+	if args.size()==1:restore_save_text(str(args[0]))
+
+func restore_save_text(raw:String) -> void:
+	var restored=store.import_save(reg,raw)
+	if restored:
+		apply_settings()
+		update_resources()
+	save_screen("Đã khôi phục tiến trình." if restored else "Tệp không hợp lệ hoặc cũ hơn thời điểm lưu hiện tại.")
 
 func affix_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("THUỘC TÍNH TRANG BỊ",message,func():gear_detail(id),"gear_affix","Trang bị","Kho")
@@ -2961,14 +3003,14 @@ func open_screen(id: String) -> void:
 	header.visible=id!="battle"
 	navigation.visible=id=="home"
 	scene_back.visible=id!="battle" and id!="home"
-	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","forms":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","passive":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
-	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","awakening":"Thức tỉnh","skill_tree":"Nhẫn thuật","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
+	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
 	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
-	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu","save":"Cài đặt"},false)
+	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","forms":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu","save":"Cài đặt"},false)
 	if is_instance_valid(e4_section_caption):e4_section_caption.text=str(section.get(id,"Nhẫn giới")).to_upper()
 	for item in navigation.get_children():
 		if item is Button:
@@ -4073,7 +4115,7 @@ func squad_formation_screen(key: String,message: String="") -> void:
 	label(rows,"Cấp trận pháp dùng chung toàn tài khoản; bố trí từng đội độc lập.",16)
 
 func passive_screen(id: String,message: String="") -> void:
-	open_screen("skill_tree")
+	open_screen("passive")
 	var p=store.state.owned[id]
 	var svc=preload("res://game/passive_service.gd")
 	label(root,"NỘI TẠI • "+str(reg.ninjas[id].name_vi),24)
