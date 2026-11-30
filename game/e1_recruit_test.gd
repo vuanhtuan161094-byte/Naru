@@ -38,7 +38,9 @@ func _initialize()->void:
 	while int(s.fragment_unlock_quote(reg,target).stock)<int(q.need):
 		var qty=mini(20,int(q.need)-int(s.fragment_unlock_quote(reg,target).stock))
 		if not s.buy_target_fragments(reg,target,qty):check(false,"fragment exchange");break
+	var recruit_count_before=int(s.state.daily_counts.get("recruit",0))
 	check(s.unlock_by_fragments(reg,target) and s.state.owned.has(target),"fragment unlock")
+	check(int(s.state.daily_counts.get("recruit",0))==recruit_count_before+1 and int(s.state.lifetime_counts.get("recruit",0))==recruit_count_before+1,"fragment recruitment counts toward daily quest progress")
 	check(not s.unlock_by_fragments(reg,target),"no repeat unlock")
 	check(Guard.valid(reg,s.state),"valid save")
 	var loaded=Store.new()

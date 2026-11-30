@@ -193,6 +193,7 @@ func unlock_by_fragments(reg,id:String) -> bool:
 	var old_rng=rng.state
 	state.recruit_fragments[id]=int(q.stock)-int(q.need)
 	grant(reg,id)
+	Content.bump(state,"recruit")
 	return commit_change(prior,old_rng)
 
 func use_world_food(id:String) -> bool:
