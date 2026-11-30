@@ -3906,6 +3906,10 @@ func cost_text(inputs: Array) -> String:
 		parts.append("%s %s/%s" % [reg.resources[r.resource_id].name_vi,store.state.inventory.get(r.resource_id,0),r.qty])
 	return " · ".join(parts)
 
+func craft_select_workshop(id: String) -> void:
+	craft_building_filter=id
+	craft_screen()
+
 func craft_screen(message: String="") -> void:
 	var rows=activity_rows("CHẾ TẠO",message,func():home_screen(),"craft","Chế tạo","Làng")
 	screen_id="craft"
@@ -3918,30 +3922,33 @@ func craft_screen(message: String="") -> void:
 		if not recipe_buildings.has(building_id):recipe_buildings.append(building_id)
 		recipe_counts[building_id]=int(recipe_counts.get(building_id,0))+1
 	recipe_buildings.sort()
-	var filter_row=HBoxContainer.new()
-	rows.add_child(filter_row)
-	label(filter_row,"Xưởng",16)
-	var picker=OptionButton.new()
-	picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	picker.add_item("Tất cả xưởng • "+str(reg.recipes.size()))
-	for building_id in recipe_buildings:
-		picker.add_item(str(reg.buildings[building_id].name_vi)+" • "+str(recipe_counts[building_id])+" công thức")
-	filter_row.add_child(picker)
-	var selected_index=recipe_buildings.find(craft_building_filter)+1 if not craft_building_filter.is_empty() else 0
-	picker.select(clampi(selected_index,0,picker.item_count-1))
-	picker.item_selected.connect(func(index):
-		craft_building_filter="" if index==0 else recipe_buildings[index-1]
-		craft_screen())
-	var recipe_count=int(reg.recipes.size()) if craft_building_filter.is_empty() else int(recipe_counts.get(craft_building_filter,0))
-	label(rows,str(recipe_count)+" công thức • Chọn xưởng để xem đúng nhóm chế tạo.",16)
+	if not craft_building_filter.is_empty() and not recipe_counts.has(craft_building_filter):craft_building_filter=""
 	craft_visible_recipe_count=0
+	if craft_building_filter.is_empty():
+		label(rows,str(reg.recipes.size())+" công thức • Chọn xưởng để xem sản xuất theo công trình.",18)
+		var grid=GridContainer.new()
+		grid.columns=3
+		grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		rows.add_child(grid)
+		for building_id in recipe_buildings:
+			var building_name=str(reg.buildings[building_id].name_vi)
+			var recipe_count=int(recipe_counts[building_id])
+			var level=Village.level(store.state,building_id)
+			var tile_title=building_name+" • "+str(recipe_count)+" công thức"
+			var tile_description="Cấp xưởng "+str(level)+" • Mở công thức và quản lý sản xuất."
+			var tile_action=Callable(self,"craft_select_workshop").bind(building_id)
+			activity_tile(grid,tile_title,tile_description,tile_action,"environment/buildings/"+building_id+".png")
+		return
+	button(rows,"Tất cả xưởng",Callable(self,"craft_select_workshop").bind(""))
+	var selected_name=str(reg.buildings[craft_building_filter].name_vi)
+	label(rows,selected_name+" • Cấp "+str(Village.level(store.state,craft_building_filter)),20)
 	for id in reg.recipes:
 		var recipe=reg.recipes[id]
-		if not craft_building_filter.is_empty() and str(recipe.building_id)!=craft_building_filter:continue
+		if str(recipe.building_id)!=craft_building_filter:continue
 		craft_visible_recipe_count+=1
 		var line=HBoxContainer.new()
 		rows.add_child(line)
-		var l=label(line,"%s ×%d • %s • %s" % [reg.resources[recipe.output.resource_id].name_vi,int(recipe.output.qty),reg.buildings[recipe.building_id].name_vi,cost_text(recipe.inputs)],15)
+		var l=label(line,"%s ×%d • %s" % [reg.resources[recipe.output.resource_id].name_vi,int(recipe.output.qty),cost_text(recipe.inputs)],15)
 		l.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.tooltip_text=l.text
