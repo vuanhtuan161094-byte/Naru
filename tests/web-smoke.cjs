@@ -111,6 +111,8 @@ const crypto=require('crypto');
   await click('Xem','wiki');
   await click('Danh sách bách khoa','wiki');
   await click('Về làng','home');
+  await menuClick('Cài đặt','settings');
+  if(!(await state()).buttons.some(b=>b.text==='Xuất / nhập save'))await click('Lưu & hướng dẫn','settings');
   await click('Xuất / nhập save','save');
   const drawsBeforeInvalidSave=(await state()).draws;
   await click('Chọn tệp sao lưu','save');
