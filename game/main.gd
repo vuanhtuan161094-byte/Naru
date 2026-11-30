@@ -86,6 +86,7 @@ var roster_element=""
 var roster_era=""
 var roster_job=""
 var inventory_query=""
+var inventory_group="all"
 var selected_territory="TER-058"
 var selected_slot=0
 var formation_query=""
@@ -1967,11 +1968,29 @@ func world_food_screen(message:String="") -> void:
 
 func inventory_screen() -> void:
 	open_screen("inventory")
-	label(root,"KHO TÀI NGUYÊN & TRANG BỊ",26)
+	var resources=reg.resources.values()
+	var groups=[
+		{"id":"all","title":"Tất cả","categories":[]},
+		{"id":"currency","title":"Tiền tệ","categories":["currency"]},
+		{"id":"materials","title":"Nguyên liệu","categories":["raw","processed","craft"]},
+		{"id":"living","title":"Sinh hoạt","categories":["food","herb"]},
+		{"id":"ninja","title":"Phát triển ninja","categories":["training","evolution","bloodline"]},
+		{"id":"chakra","title":"Chakra & phong ấn","categories":["chakra","seal","special"]}
+	]
+	var current_group:Dictionary=groups[0]
+	for group in groups:
+		if str(group.id)==inventory_group:current_group=group
+	if not groups.any(func(group):return str(group.id)==inventory_group):inventory_group="all"
+	var visible_count=0
+	for r in resources:
+		var matches_category=inventory_group=="all" or str(r.category) in current_group.categories
+		var matches_query=inventory_query=="" or (str(r.name_vi)+" "+str(r.id)).to_lower().contains(inventory_query.to_lower())
+		if matches_category and matches_query:visible_count+=1
+	label(root,"KHO ĐỒ  •  %d vật phẩm" % visible_count,26)
 	var row=HBoxContainer.new()
 	root.add_child(row)
 	var search=LineEdit.new()
-	search.placeholder_text="Tìm tên tài nguyên"
+	search.placeholder_text="Tìm vật phẩm"
 	search.text=inventory_query
 	search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	row.add_child(search)
@@ -1980,16 +1999,32 @@ func inventory_screen() -> void:
 	button(row,"Thức ăn",world_food_screen)
 	button(row,"Chế tạo",craft_screen)
 	button(row,"Thưởng chờ nhận ("+str(store.state.reward_inbox.size())+")",reward_inbox_screen)
+	var category_row=HBoxContainer.new()
+	category_row.add_theme_constant_override("separation",5)
+	root.add_child(category_row)
+	for group in groups:
+		var group_id=str(group.id)
+		var tab=button(category_row,str(group.title),func():inventory_group=group_id;inventory_screen())
+		tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		tab.custom_minimum_size.x=104
+		tab.self_modulate=Color("#f4cc82") if inventory_group==group_id else Color.WHITE
+	var group_caption=label(root,str(current_group.title).to_upper(),14)
+	group_caption.modulate=Color("#e2c27f")
 	var rows=scroll_rows(root)
 	var grid=GridContainer.new()
-	grid.columns=4
+	grid.columns=3
 	rows.add_child(grid)
-	for id in reg.resources:
-		var r=reg.resources[id]
+	for r in resources:
+		var id=str(r.id)
+		if inventory_group!="all" and not str(r.category) in current_group.categories:continue
 		if inventory_query!="" and not (str(r.name_vi)+" "+id).to_lower().contains(inventory_query.to_lower()):continue
-		var tile=button(grid,"%s\n%d / %d" % [r.name_vi,int(store.state.inventory.get(id,0)),int(Village.capacity(store.state,id))],func():resource_detail(id))
+		var amount=int(store.state.inventory.get(id,0))
+		var cap=int(Village.capacity(store.state,id))
+		var quantity_text=str(amount)
+		if cap<1000000000000:quantity_text+=" / "+str(cap)
+		var tile=button(grid,"%s\n%s" % [r.name_vi,quantity_text],func():resource_detail(id))
 		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		tile.custom_minimum_size.y=78
+		tile.custom_minimum_size.y=68
 		tile.tooltip_text=str(r.name_vi)+" • Nguồn / công dụng"
 	if grid.get_child_count()==0:label(rows,"Không tìm thấy tài nguyên.",18)
 
