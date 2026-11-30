@@ -24,6 +24,7 @@ var art_callback: JavaScriptObject
 var auto_art_callback: JavaScriptObject
 var save_file_callback: JavaScriptObject
 var review_mode=false
+var combat_video_mode=false
 var internal_tools=false
 var private_backdrop: TextureRect
 var screen_id="home"
@@ -242,6 +243,12 @@ func _ready() -> void:
 		call_deferred("e4_capture_screens")
 		return
 	if "--combat-video" in OS.get_cmdline_user_args():
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--d2-pack="):
+				if not art.load_d2_pack(arg.trim_prefix("--d2-pack=")):
+					push_error("NARU_D2_PACK_FAIL")
+					get_tree().quit(3)
+					return
 		if "--private-capture" in OS.get_cmdline_user_args():
 			if not art.enabled or art.textures.size()<224:
 				push_error("NARU_PRIVATE_CAPTURE_FAIL missing P3 art pack")
@@ -253,14 +260,20 @@ func _ready() -> void:
 					get_tree().quit(2)
 					return
 			print("NARU_PRIVATE_CAPTURE_ART_READY ",art.textures.size()," textures, 12 character identities")
-		for arg in OS.get_cmdline_user_args():
-			if arg.begins_with("--d2-pack="):
-				if not art.load_d2_pack(arg.trim_prefix("--d2-pack=")):
-					push_error("NARU_D2_PACK_FAIL")
-					get_tree().quit(3)
-					return
-		start_art_review()
-		print("NARU_VIDEO_BATTLE ",sim.actors.size()," actors")
+			start_art_review()
+			print("NARU_VIDEO_BATTLE_REVIEW ",sim.actors.size()," actors")
+		else:
+			if not setup_combat_video_profile():
+				push_error("NARU_VIDEO_PROFILE_FAIL")
+				get_tree().quit(4)
+				return
+			combat_video_mode=true
+			start_battle(reg.stages["STG-101"])
+			if sim==null:
+				push_error("NARU_VIDEO_BATTLE_FAIL stage=STG-101")
+				get_tree().quit(5)
+				return
+			print("NARU_VIDEO_BATTLE stage=",selected_stage," players=",sim.primary_alive(0).size()," enemies=",sim.primary_alive(1).size()," actors=",sim.actors.size())
 		return
 	if OS.has_feature("web") and not web_qa and art.textures.is_empty():call_deferred("try_local_art_pack")
 	if web_qa:
@@ -923,6 +936,25 @@ func start_battle(stage: Dictionary,expedition:String="",tower_floor:int=0) -> v
 	sim.setup(reg,store.state,battle_stage,int(store.state.battle_seq))
 	battle_view()
 
+func setup_combat_video_profile() -> bool:
+	store.save_path="user://naru_gameplay_video.json"
+	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(store.save_path+suffix)
+	store.new_game(reg)
+	store.rng.seed=42
+	var video_team=["NIN-001","NIN-002","NIN-003","NIN-004","NIN-016","NIN-070"]
+	for id in video_team:store.grant(reg,id)
+	for stage_number in range(1,101):store.state.cleared["STG-%03d"%stage_number]=true
+	for id in video_team:
+		var p=store.state.owned[id]
+		p.level=185
+		p.realm=9
+		p.stars=5
+		p.forms=reg.ninjas[id].form_ids.duplicate()
+		p.unlocked_skills=reg.ninjas[id].additional_skill_ids.duplicate()
+		store.ensure_growth(p)
+	store.state.stamina=120
+	return store.set_team(video_team)
+
 func battle_display_name() -> String:
 	return "Trận thử 6v6" if review_mode else str(battle_stage.name_vi)
 
@@ -1445,7 +1477,7 @@ func _process(delta: float) -> void:
 		print("NARU_PRIVATE_TRACE tick=",sim.ticks," actors=",sim.primary_alive(0).size()+sim.primary_alive(1).size()," draws=",art.actor_draws," fallback=",art.fallback_draws," clone=",art.clone_draws," summon=",art.summon_draws," directional_pose=",art.directional_pose_draws)
 		print("NARU_SASUKE_CLIP_DRAWS ",art.character_clip_draws("NIN-002"))
 		print("NARU_E3_MOTION ",sim.e3_metrics)
-	if "--combat-video" in OS.get_cmdline_user_args() and review_mode and sim.ticks>=60 and sim.ticks%40==0 and last_video_ult_tick!=sim.ticks:
+	if "--combat-video" in OS.get_cmdline_user_args() and sim.ticks>=60 and sim.ticks%40==0 and last_video_ult_tick!=sim.ticks:
 		last_video_ult_tick=sim.ticks
 		# Stagger actual manual requests so the sample does not queue every ultimate simultaneously.
 		var index=posmod(floori(float(sim.ticks)/40.0),6)
@@ -1530,6 +1562,7 @@ func _process(delta: float) -> void:
 
 func finish(won: bool) -> void:
 	if sim==null:return
+	if combat_video_mode:print("NARU_VIDEO_RESULT stage=",selected_stage," won=",won)
 	if review_mode:
 		sim=null
 		review_mode=false

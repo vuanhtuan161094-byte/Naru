@@ -229,7 +229,7 @@ jobs:
           done
           grep 'NARU_PUBLIC_ART_READY 224' /tmp/naru-video.log
           grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/naru-video.log
-          grep NARU_VIDEO_BATTLE /tmp/naru-video.log
+          grep 'NARU_VIDEO_BATTLE stage=STG-101 players=6 enemies=6 actors=12' /tmp/naru-video.log
           sleep 1
           ffmpeg -hide_banner -loglevel error -y -f x11grab -video_size 1280x720 -framerate 20 -i :98.0 -t 24 -c:v libx264 -preset veryfast -pix_fmt yuv420p combat-video/Naru-One-Game-V2-6v6.mp4
           kill "$GAME" 2>/dev/null || true
