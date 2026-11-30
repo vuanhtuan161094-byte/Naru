@@ -59,11 +59,15 @@ func apply_hub(g) -> bool:
   hotspot.name="District%02d"%i
   hotspot.text=str(district[0])+"\n"+str(built)+" / "+str(district[1].size())+" đã mở"
   hotspot.alignment=HORIZONTAL_ALIGNMENT_CENTER
+  hotspot.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
   hotspot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
   hotspot.expand_icon=true
   hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i]) if not compact else null
   hotspot.add_theme_constant_override("icon_max_width",58 if compact else 78)
   hotspot.add_theme_font_size_override("font_size",14 if compact else 17)
+  hotspot.add_theme_color_override("font_shadow_color",Color("#17231c"))
+  hotspot.add_theme_constant_override("shadow_offset_x",1)
+  hotspot.add_theme_constant_override("shadow_offset_y",2)
   hotspot.tooltip_text="Mở khu vực "+str(district[0])+" • "+", ".join(PackedStringArray(district[1].map(func(id):return str(game.reg.buildings[id].name_vi))))
   hotspot.anchor_left=0.025+float(col)*0.325
   hotspot.anchor_right=0.325+float(col)*0.325
@@ -73,11 +77,11 @@ func apply_hub(g) -> bool:
   hotspot.offset_right=-4
   hotspot.offset_top=3
   hotspot.offset_bottom=-3
-  # The map remains the focal point; each district is a small signpost rather than a management card.
-  hotspot.add_theme_stylebox_override("normal",style(Color(0.055,0.085,0.07,0.28),Color(0.78,0.69,0.48,0.28),16))
-  hotspot.add_theme_stylebox_override("hover",style(Color(0.09,0.14,0.09,0.72),Color("#f2d08d"),16))
-  hotspot.add_theme_stylebox_override("pressed",style(Color(0.12,0.16,0.10,0.86),Color("#f2d08d"),16))
-  hotspot.add_theme_stylebox_override("focus",style(Color(0.10,0.13,0.09,0.68),Color("#f2d08d"),16))
+  # Keep the map visible; labels and existing building marks act as scene hotspots.
+  hotspot.add_theme_stylebox_override("normal",style(Color(0,0,0,0),Color(0,0,0,0),16))
+  hotspot.add_theme_stylebox_override("hover",style(Color(0.09,0.14,0.09,0.22),Color(0.95,0.82,0.56,0.72),16))
+  hotspot.add_theme_stylebox_override("pressed",style(Color(0.12,0.16,0.10,0.36),Color("#f2d08d"),16))
+  hotspot.add_theme_stylebox_override("focus",style(Color(0.10,0.13,0.09,0.28),Color("#f2d08d"),16))
   hotspot.pressed.connect(Callable(game,"village_district").bind(i))
   map.add_child(hotspot)
  return true
