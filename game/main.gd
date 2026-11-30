@@ -33,7 +33,12 @@ var private_backdrop: TextureRect
 var screen_id="home"
 var building_return_screen="home"
 var building_return_resource=""
+var building_return_beast=""
+var building_return_gear_material=""
 var resource_detail_selected_id=""
+var beast_detail_selected_id=""
+var gear_material_selected_id=""
+var production_screen_mode="center"
 var shell: VBoxContainer
 var header: HBoxContainer
 var navigation: HBoxContainer
@@ -2015,6 +2020,7 @@ func return_from_building() -> void:
 		"village_hub":village_hub()
 		"resource_detail":resource_detail(building_return_resource)
 		"craft":craft_screen()
+		"production":world_projects_screen() if production_screen_mode=="projects" else production_center()
 		"journey":journey_screen()
 		"world":world_screen()
 		"world_intelligence":world_intelligence_screen()
@@ -2025,6 +2031,8 @@ func return_from_building() -> void:
 		"quest":quest_screen()
 		"weekly":weekly_screen()
 		"beasts":beast_screen()
+		"beast_detail":beast_detail(building_return_beast)
+		"gear_material":gear_material_screen(building_return_gear_material)
 		_:home_screen()
 
 func building_screen(id: String,message: String="") -> void:
@@ -2033,6 +2041,8 @@ func building_screen(id: String,message: String="") -> void:
 	if screen_id!="building" and screen_id!="profession":
 		building_return_screen=screen_id
 		building_return_resource=resource_detail_selected_id if screen_id=="resource_detail" else ""
+		building_return_beast=beast_detail_selected_id if screen_id=="beast_detail" else ""
+		building_return_gear_material=gear_material_selected_id if screen_id=="gear_material" else ""
 	if building_worker_id!=id:
 		building_worker_id=id
 		building_tab=0
@@ -2607,6 +2617,7 @@ func resource_trials_screen() -> void:
 	button(root,"Hoạt động",activities_screen)
 
 func world_projects_screen(message:String="") -> void:
+	production_screen_mode="projects"
 	open_screen("production")
 	label(root,"PHÒNG NGHIÊN CỨU • 4 công nghệ",26)
 	label(root,"Mỗi công nghệ 5 cấp; tốn nguyên liệu và yêu cầu cấp phòng nghiên cứu. "+message,16)
@@ -2628,6 +2639,7 @@ func world_projects_screen(message:String="") -> void:
 	button(root,"Điều phối sản xuất",production_center)
 
 func production_center(message:String="") -> void:
+	production_screen_mode="center"
 	open_screen("production")
 	label(root,"ĐIỀU PHỐI SẢN XUẤT",26)
 	var built=0
@@ -2765,6 +2777,7 @@ func mission_detail(ninja: String,message: String="") -> void:
 			trial.disabled=not store.resource_trial_ready(reg,ninja,resource)
 
 func beast_detail(id: String,message: String="") -> void:
+	beast_detail_selected_id=id
 	var rows=activity_rows("VĨ THÚ • "+str(reg.beasts[id].name),message,func():beast_screen(),"beast_detail","Vĩ thú","Ninja")
 	var def=reg.beasts[id]
 	var req=def.capture_requires
@@ -4556,6 +4569,7 @@ func frontier_screen() -> void:
 		button(rows,"%s • %s • %ds • %s" % [reg.territories[id].name_vi,owner,int(entry.seconds),", ".join(PackedStringArray(materials))],func():selected_territory=id;world_screen())
 
 func gear_material_screen(id: String,message:String="") -> void:
+	gear_material_selected_id=id
 	var def=reg.gear_templates[id]
 	var rows=activity_rows("NGUYÊN LIỆU • "+str(def.name_vi),"Chuỗi tham khảo theo công thức; chỉ đặt mẻ khi bấm. "+message,gear_craft_screen,"gear_material","Xưởng rèn","Kho")
 	button(rows,"Mở "+str(reg.buildings[def.craft.building_id].name_vi),func():building_screen(def.craft.building_id))
