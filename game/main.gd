@@ -1114,7 +1114,7 @@ func battle_view() -> void:
 	left.add_child(field)
 	battle_actions_panel=ScrollContainer.new()
 	battle_actions_panel.name="BattleActions"
-	battle_actions_panel.custom_minimum_size.y=126
+	battle_actions_panel.custom_minimum_size.y=108
 	battle_actions_panel.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
 	battle_actions_panel.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(battle_actions_panel)
@@ -1182,9 +1182,9 @@ func battle_view() -> void:
 			mini.text=""
 			var image=TextureRect.new()
 			image.texture=portrait
-			image.custom_minimum_size=Vector2(52,46)
+			image.custom_minimum_size=Vector2(60,62)
 			image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-			image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			image.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 			top.add_child(image)
 			art.portrait_draws+=1
@@ -1206,10 +1206,11 @@ func battle_view() -> void:
 		text_col.add_child(inspect)
 		var hp=combat_meter(text_col,Color("#87c95c"))
 		var cp=combat_meter(text_col,Color("#56b8e4"))
-		var state_label=label(text_col,"",10)
+		var state_label=label(text_col,"",11)
 		var skill_line=label(group,"",11)
 		skill_line.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		skill_line.custom_minimum_size.y=16
+		skill_line.custom_minimum_size.y=14
+		skill_line.hide()
 		skill_line.add_theme_color_override("font_color",Color("#ebd6a4"))
 		var skill_row=HBoxContainer.new()
 		skill_row.add_theme_constant_override("separation",3)
@@ -1217,7 +1218,7 @@ func battle_view() -> void:
 		var skill_cells:Array=[]
 		for k in range(5):
 			var cell=Label.new()
-			cell.custom_minimum_size=Vector2(21,17)
+			cell.custom_minimum_size=Vector2(19,14)
 			cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 			cell.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			cell.add_theme_font_size_override("font_size",10)
@@ -1232,7 +1233,8 @@ func battle_view() -> void:
 		for skill_id in a.skills:
 			if not reg.depth_ultimates.has(skill_id) and reg.skills[skill_id].kind!="ultimate":continue
 			var b=combat_button(group if first else extra,str(reg.names[skill_id].name_vi),func():sim.ultimate_skill(actor_index,skill_id),0)
-			b.custom_minimum_size=Vector2(0,30)
+			b.custom_minimum_size=Vector2(0,28)
+			b.add_theme_font_size_override("font_size",12)
 			b.add_theme_stylebox_override("normal",combat_panel(Color("#3b3022"),Color("#b18b4c"),6))
 			b.add_theme_stylebox_override("hover",combat_panel(Color("#594329"),Color("#ffd38a"),6))
 			ult_actions.append({"button":b,"index":actor_index,"skill":skill_id})
@@ -1429,6 +1431,60 @@ func draw_actor_skill_hud(a:Dictionary,p:Vector2)->void:
 			field.draw_string_outline(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,3,Color("#14202b"))
 			field.draw_string(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,Color("#ffe4a2") if d.active_ult else Color("#e6edf1"))
 
+# Presentation only: draw bars last, prioritizing allied and inspected actors.
+# Search small nearby offsets, never cover another actor silhouette to force a label.
+func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->void:
+	entries.sort_custom(func(a,b):
+		var ap=0 if int(a.actor.uid)==inspected_uid else 1 if int(a.actor.side)==0 else 2
+		var bp=0 if int(b.actor.uid)==inspected_uid else 1 if int(b.actor.side)==0 else 2
+		if ap!=bp:return ap<bp
+		return int(a.actor.uid)<int(b.actor.uid)
+	)
+	var occupied:Array[Rect2]=[]
+	for entry in entries:
+		var a:Dictionary=entry.actor
+		var w:float=entry.width
+		var foot:Vector2=entry.foot
+		var base=foot-Vector2(w*0.5,float(entry.top)+12.0)
+		var found=false
+		var bar=base
+		for offset in [Vector2.ZERO,Vector2(0,-12),Vector2(0,-24),Vector2(-w*0.65,-12),Vector2(w*0.65,-12),Vector2(0,-36),Vector2(-w,-24),Vector2(w,-24)]:
+			var candidate=base+offset
+			var r=Rect2(candidate-Vector2(2,3),Vector2(w+4,13))
+			if r.position.x<2 or r.position.y<2 or r.end.x>field.size.x-2 or r.end.y>field.size.y-2:continue
+			var blocked=false
+			for o in obstacles:
+				if int(o.uid)!=int(a.uid) and r.intersects(o.rect):blocked=true;break
+			if blocked:continue
+			for o in occupied:
+				if o.intersects(r):blocked=true;break
+			if blocked:continue
+			bar=candidate
+			occupied.append(r)
+			found=true
+			break
+		if not found:continue
+		var hp_ratio=clampf(float(a.hp)/maxf(1.0,float(a.max_hp)),0,1)
+		var cp_ratio=clampf(float(a.chakra)/maxf(1.0,float(a.max_chakra)),0,1)
+		var hp_color=Color("#91ce73") if a.side==0 else Color("#d96d5e")
+		field.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color(0.035,0.06,0.065,0.88))
+		field.draw_rect(Rect2(bar,Vector2(w,5)),Color("#352c2b"))
+		field.draw_rect(Rect2(bar,Vector2(w*hp_ratio,5)),hp_color)
+		field.draw_line(bar,bar+Vector2(w*hp_ratio,0),hp_color.lightened(0.30),1)
+		if a.side==0 or battle_details or a.uid==inspected_uid:
+			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w,3)),Color(0.04,0.09,0.12,0.9))
+			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w*cp_ratio,3)),Color("#65b8df"))
+		if a.uid==inspected_uid:
+			field.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color("#f8d58b"),false,1)
+		if not a.active_form.is_empty():field.draw_arc(foot,22,0,TAU,24,Color("#e1ce72"),2)
+		if battle_details or a.uid==inspected_uid:
+			var count=0
+			for st in a.statuses.values():
+				if count>=4:break
+				var negative=st.id in ["stun","bind","silence","slow","blind","burn","poison","wet","freeze","shock","mark","chakra_lock","taunt","antiheal","fear","mud","steam","sleep","attack_down","beguile_tactical"]
+				field.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#ed827b") if negative else Color("#82d5a4"))
+				count+=1
+
 func draw_field() -> void:
 	if sim==null:return
 	# Fixed camera for combat readability. Simulation positions and tactics remain unchanged.
@@ -1464,7 +1520,10 @@ func draw_field() -> void:
 				var extent=maxf(24.0,absf(points[1].x-points[0].x))
 				var height_value=extent*float(prop.get_height())/maxf(1.0,float(prop.get_width()))
 				field.draw_texture_rect(prop,Rect2(foot-Vector2(extent*0.5,height_value),Vector2(extent,height_value)),false)
-			else:field.draw_colored_polygon(points,Color(0.30,0.37,0.35,0.30))
+			else:
+				# A subtle footprint communicates the obstacle without an opaque debug square.
+				field.draw_colored_polygon(points,Color(0.12,0.18,0.13,0.10))
+				field.draw_polyline(PackedVector2Array([points[0],points[1],points[2],points[3],points[0]]),Color(0.27,0.33,0.23,0.22),1.0,true)
 		elif not plate or battle_grid:field.draw_colored_polygon(points,Color(0.65,0.52,0.27,0.15))
 		if battle_grid:field.draw_polyline(PackedVector2Array([points[0],points[1],points[2],points[3],points[0]]),Color("#a7b8b7"),1.5,true)
 	for pair in sim.formation_pairs(0) if battle_grid else []:
@@ -1472,9 +1531,15 @@ func draw_field() -> void:
 	for a in sim.primary_alive(0):
 		if battle_grid and sim.link_count(a)>0:field.draw_arc(iso(a.pos),14*q,0,TAU,24,Color(0.4,0.85,1.0,0.7),2)
 	var render_order=sim.actors.duplicate()
-	render_order.sort_custom(func(a,b):return iso(a.pos).y<iso(b.pos).y)
+	render_order.sort_custom(func(a,b):
+		var ay=iso(a.pos).y
+		var by=iso(b.pos).y
+		# For almost equal feet positions, the player is drawn on top. Preserve depth otherwise.
+		if floori(ay/12.0)==floori(by/12.0) and int(a.side)!=int(b.side):return int(a.side)>int(b.side)
+		return ay<by)
 	var fallback_labels:Array[Dictionary]=[]
 	var actor_label_obstacles:Array[Dictionary]=[]
+	var vital_bars:Array[Dictionary]=[]
 	for a in render_order:
 		if a.hp<=0 and sim.ticks-int(a.get("fall_started",a.get("hit_until",0)))>24:continue
 		var p=iso(a.pos)
@@ -1510,26 +1575,8 @@ func draw_field() -> void:
 			var body_width=maxf(26.0,96.0*visual_scale)
 			actor_label_obstacles.append({"uid":int(a.uid),"rect":Rect2(Vector2(p.x-body_width*0.5,p.y-sprite_top-12),Vector2(body_width,sprite_top+24))})
 		if a.hp<=0 or (a.get("summon",false) and a.uid!=inspected_uid and not battle_details):continue
-		var bar_width=clampf(54*visual_scale,28,56)
-		var bar=p-Vector2(bar_width*0.5,sprite_top+8)
-		field.draw_rect(Rect2(bar-Vector2.ONE,Vector2(bar_width+2,7)),Color("#0b1719"))
-		field.draw_line(bar+Vector2(0,-1),bar+Vector2(bar_width,-1),Color(1,1,1,0.22),1)
-		field.draw_rect(Rect2(bar,Vector2(bar_width*clampf(float(a.hp)/maxf(1.0,float(a.max_hp)),0,1),5)),Color("#8bd663") if a.side==0 else Color("#f18070"))
-		if a.side==0 or battle_details or a.uid==inspected_uid:
-			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(bar_width,3)),Color("#182028"))
-			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(bar_width*float(a.chakra)/maxf(1.0,float(a.max_chakra)),3)),Color("#76bce8"))
-		var badge_index=0
-		for st in a.statuses.values() if battle_details or a.uid==inspected_uid else []:
-			if badge_index>=4:break
-			var negative=st.id in ["stun","bind","silence","slow","blind","burn","poison","wet","freeze","shock","mark","chakra_lock","taunt","antiheal","fear","mud","steam","sleep","attack_down","beguile_tactical"]
-			field.draw_circle(bar+Vector2(4+8*badge_index,-5),3.5,Color("#ed827b") if negative else Color("#82d5a4"))
-			badge_index+=1
-		if not a.active_form.is_empty():field.draw_arc(p,22,0,TAU,24,Color("#e1ce72"),2)
-		for mod in a.get("passive_mods",{}) if battle_details or a.uid==inspected_uid else {}:
-			var v=float(a.passive_mods[mod])
-			if absf(v)<0.00001 or badge_index>=6:continue
-			field.draw_circle(bar+Vector2(4+8*badge_index,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
-			badge_index+=1
+		var bar_width=clampf(48*visual_scale,30,50)
+		vital_bars.append({"actor":a,"foot":p,"top":sprite_top,"width":bar_width})
 		if missing_sprite:
 			fallback_labels.append({"uid":int(a.uid),"name":str(reg.ninjas.get(a.id,{}).get("name_vi","Thông linh thú" if a.get("summon",false) else "Ninja")),"pos":p,"color":c})
 	draw_fallback_actor_labels(fallback_labels,actor_label_obstacles)
@@ -1544,6 +1591,7 @@ func draw_field() -> void:
 			if not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,105) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,104):
 				field.draw_circle(point,5,Color("#ffcf84"))
 	if bool(store.state.get("settings",{}).get("cutin",true)):art.effects(field,sim,iso)
+	draw_vital_bars(vital_bars,actor_label_obstacles)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
 	if battle_details and not observation_mode:
 		for a in render_order:
@@ -1638,7 +1686,7 @@ func _process(delta: float) -> void:
 		action.button.disabled=paused or a.hp<=0 or (not sim.use_depth and not sim.ready(a,s))
 		var requested=sim.ultimate_requests.get(a.uid,"")==action.skill
 		var reason=sim.ultimate_reason(a,action.skill)
-		action.button.text=("Hủy • " if requested else "")+str(reg.names[action.skill].name_vi)+"\n"+reason
+		action.button.text=("Hủy • " if requested else "")+str(reg.names[action.skill].name_vi)+(" • Sẵn sàng" if reason=="Sẵn sàng" else "")
 		action.button.tooltip_text="Chọn trước để tích chakra và tự thi triển khi đủ điều kiện; bấm lại để hủy."
 		action.button.add_theme_stylebox_override("normal",combat_panel(Color("#8b642c") if reason=="Sẵn sàng" else Color("#292d36"),Color("#e1b76b") if reason=="Sẵn sàng" else Color("#5b6570"),5))
 		action.button.tooltip_text=str(reg.names[action.skill].name_vi)+" • "+reason+" • Chọn trước để giữ chakra; bấm lại để hủy."
@@ -4695,7 +4743,8 @@ func scroll_battle_visibility() -> void:
 		if is_instance_valid(group):group.visible=battle_details and not observation_mode and int(uid)==inspected_uid
 	for card in battle_cards:
 		var selected=int(card.uid)==inspected_uid
-		card.panel.add_theme_stylebox_override("panel",combat_panel(Color("#2f2b26") if selected else Color("#1b232c"),Color("#e8bd73") if selected else Color("#485360")))
+		card.panel.add_theme_stylebox_override("panel",combat_panel(Color("#342b20") if selected else Color("#121d24"),Color("#e8bd73") if selected else Color("#354752"),5))
+		card.skill_line.visible=battle_details
 		card.mini.self_modulate=Color("#f4cc82") if selected else Color.WHITE
 	refresh_battle_toggles()
 	update_battle_inspector()
