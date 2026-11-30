@@ -894,7 +894,8 @@ func campaign() -> void:
 			var b=button(line,"Chưa mở" if locked else "Vào trận",func():start_battle(s))
 			b.disabled=locked or int(store.state.stamina)<int(s.stamina_cost) or store.state.team.is_empty()
 			if s.boss_id!=null:label(line,"BOSS",16).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-			var reason="Cần vượt "+str(s.requires) if locked else "Thiếu thể lực" if int(store.state.stamina)<int(s.stamina_cost) else "Cần bố trận ninja" if store.state.team.is_empty() else "Sẵn sàng"
+			var requirement_name=str(reg.stages.get(str(s.requires),{}).get("name_vi","ải trước")) if locked else ""
+			var reason="Cần vượt "+requirement_name if locked else "Thiếu thể lực" if int(store.state.stamina)<int(s.stamina_cost) else "Cần bố trận ninja" if store.state.team.is_empty() else "Sẵn sàng"
 			b.tooltip_text=reason+" • Thưởng: "+cost_text(s.repeat_rewards if store.state.cleared.has(id) else s.first_clear_rewards)
 	label(root,"Thắng ải để mở ải kế tiếp. Tuyệt kỹ do người chơi điều khiển.",16)
 	chapter_select.item_selected.connect(populate)
@@ -2076,7 +2077,9 @@ func world_screen(message: String="") -> void:
 		for id in reg.territories:
 			var path=World.path(reg,store.state,store.state.world_location,id)
 			if store.state.territory_states[id].discovered or not path.is_empty():
-				button(rows,str(reg.territories[id].name_vi)+" • "+id,func():selected_territory=id;world_tab=0;world_screen())
+				var territory_state=store.state.territory_states[id]
+				var owner_name="Trung lập" if territory_state.owner==null else str(reg.factions[territory_state.owner].name_vi)
+				button(rows,str(reg.territories[id].name_vi)+" • "+owner_name,func():selected_territory=id;world_tab=0;world_screen())
 		return
 	var content=HBoxContainer.new()
 	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -2583,7 +2586,9 @@ func beast_detail(id: String,message: String="") -> void:
 	var def=reg.beasts[id]
 	var req=def.capture_requires
 	var beast=store.state.beasts.get(id,{})
-	label(rows,"Trạng thái • "+("Đã thu phục" if not beast.is_empty() else "Chưa thu phục")+(" • Đã liên kết với "+str(reg.ninjas.get(str(beast.get("host","")),{}).get("name_vi","")) if not str(beast.get("host","")).is_empty() else (" • Chưa liên kết" if not beast.is_empty() else "")),18)
+	var bound_host_id=str(beast.get("host",""))
+	var host_name=str(reg.ninjas.get(bound_host_id,{}).get("name_vi","")) if not bound_host_id.is_empty() else ""
+	label(rows,"Trạng thái • "+("Đã thu phục" if not beast.is_empty() else "Chưa thu phục")+(" • Đã liên kết với "+host_name if not host_name.is_empty() else (" • Chưa liên kết" if not beast.is_empty() else "")),18)
 	label(rows,"Thu phục: cảnh %d • %d %s • công trình %s" % [int(req.realm),int(req.seal_qty),reg.resources[req.seal_resource].name_vi,reg.buildings["BLD-027"].name_vi],17)
 	label(rows,"Trận thu phục tiêu %d ấn dù thắng hay thua. Liên kết thành công cần thêm %d ấn." % [int(req.seal_qty),int(req.seal_qty)],15)
 	button(rows,"Nguồn ấn thu phục",func():resource_detail(str(req.seal_resource)))
@@ -2595,7 +2600,7 @@ func beast_detail(id: String,message: String="") -> void:
 		if not store.state.owned.has(host_id):
 			button(rows,"Chiêu mộ chủ thể phù hợp • "+str(reg.ninjas[host_id].name_vi),func():fragment_recruit_target(host_id))
 	if not beast.is_empty():
-		label(rows,"Cấp %d • XP %d/%d • Chủ thể %s" % [int(beast.level),int(beast.xp),ceili(100*pow(float(beast.level),1.6)),str(beast.host)],17)
+		label(rows,"Cấp %d • XP %d/%d • Chủ thể %s" % [int(beast.level),int(beast.xp),ceili(100*pow(float(beast.level),1.6)),host_name if not host_name.is_empty() else "Chưa liên kết"],17)
 		button(rows,"Tu luyện • 1 "+str(reg.resources[def.training_resource].name_vi),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id) else "Thiếu tài nguyên"))
 		var qty=mini(100,int(store.state.inventory.get(def.training_resource,0)))
 		var bulk=button(rows,"Tu luyện ×"+str(qty),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id,qty) else "Thiếu tài nguyên"))
@@ -2694,7 +2699,9 @@ func contract_detail(id: String,message: String="") -> void:
 		label(rows,"Cần %d %s • %s" % [int(def.contract_qty),reg.resources[def.contract_resource].name_vi,reg.buildings["BLD-026"].name_vi],17)
 	else:
 		var contract=store.state.summon_contracts[id]
-		label(rows,"Cấp %d • Chủ: %s" % [int(contract.level),str(contract.owner)],17)
+		var owner_id=str(contract.owner)
+		var owner_name=str(reg.ninjas.get(owner_id,{}).get("name_vi","Chưa gán")) if not owner_id.is_empty() else "Chưa gán"
+		label(rows,"Cấp %d • Chủ: %s" % [int(contract.level),owner_name],17)
 		if str(contract.owner)!="":
 			button(rows,"Thu hồi chủ thể",func():contract_detail(id,"Đã thu hồi" if store.unassign_contract(id) else "Không thể thu hồi"))
 		var training=button(rows,"Tăng cấp • %d Ryo" % store.contract_training_cost(id),func():contract_detail(id,"Đã tăng cấp" if store.train_contract(id) else "Thiếu Ryo"))
