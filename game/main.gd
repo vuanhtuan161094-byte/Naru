@@ -3441,22 +3441,24 @@ func perform_recruit(count:int) -> void:
 		else:fragments+=int(item.shards)
 	label(root,"KẾT QUẢ CHIÊU MỘ",30)
 	label(root,"%d lượt • %d ninja mới • %d mảnh trùng • Đã lưu"%[results.size(),new_count,fragments],18)
-	var rows=scroll_rows(root)
-	var grid=GridContainer.new()
-	grid.columns=5 if results.size()>1 else 1
-	rows.add_child(grid)
-	for item in results:
+	if results.size()==1:
+		var item=results[0]
 		var id=str(item.id)
 		var q=int(item.quality)
-		var panel=PanelContainer.new()
-		panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		panel.add_theme_stylebox_override("panel",combat_panel(Color("#22323e"),quality_color(q),9))
-		grid.add_child(panel)
-		var col=VBoxContainer.new()
-		panel.add_child(col)
-		var rarity=label(col,str(reg.recruit.pool[q-1].label),21)
-		rarity.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		rarity.modulate=quality_color(q)
+		var reveal=HBoxContainer.new()
+		reveal.name="NaruRecruitReveal"
+		reveal.size_flags_vertical=Control.SIZE_EXPAND_FILL
+		reveal.add_theme_constant_override("separation",20)
+		root.add_child(reveal)
+		var portrait_stage=PanelContainer.new()
+		portrait_stage.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.4,320,500)
+		portrait_stage.size_flags_vertical=Control.SIZE_EXPAND_FILL
+		portrait_stage.add_theme_stylebox_override("panel",combat_panel(Color(0.055,0.085,0.12,0.82),quality_color(q),14))
+		reveal.add_child(portrait_stage)
+		var hero=VBoxContainer.new()
+		hero.alignment=BoxContainer.ALIGNMENT_CENTER
+		hero.add_theme_constant_override("separation",10)
+		portrait_stage.add_child(hero)
 		var tex=art.texture("portraits/"+id+".png")
 		if tex==null:tex=art.texture("characters/"+id+".png")
 		if tex!=null:
@@ -3464,14 +3466,55 @@ func perform_recruit(count:int) -> void:
 			img.texture=tex
 			img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 			img.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			img.custom_minimum_size=Vector2(0,104)
-			col.add_child(img)
-		var title=label(col,str(reg.ninjas[id].name_vi),14)
-		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		var reward=label(col,"NINJA MỚI" if item.new else "+%d mảnh ninja"%int(item.shards),15)
-		reward.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		reward.modulate=Color("#f3d18b") if item.new else Color("#c6dbe4")
-		button(col,"Phát triển",func():growth_detail(id))
+			img.custom_minimum_size.y=380
+			img.size_flags_vertical=Control.SIZE_EXPAND_FILL
+			hero.add_child(img)
+		var info=VBoxContainer.new()
+		info.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		info.alignment=BoxContainer.ALIGNMENT_CENTER
+		info.add_theme_constant_override("separation",14)
+		reveal.add_child(info)
+		var rarity=label(info,"PHẨM "+str(reg.recruit.pool[q-1].label),18)
+		rarity.modulate=quality_color(q)
+		label(info,str(reg.ninjas[id].name_vi),34).modulate=Color("#ffdda5")
+		var result_label=label(info,"NINJA MỚI" if item.new else "TRÙNG • MẢNH NINJA",22)
+		result_label.modulate=Color("#f3d18b") if item.new else Color("#c6dbe4")
+		if not item.new:label(info,"Nhận %d mảnh ninja" % int(item.shards),17)
+		var develop=button(info,"PHÁT TRIỂN NINJA",func():growth_detail(id))
+		develop.custom_minimum_size.y=56
+		develop.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	else:
+		var rows=scroll_rows(root)
+		var grid=GridContainer.new()
+		grid.columns=5
+		rows.add_child(grid)
+		for item in results:
+			var id=str(item.id)
+			var q=int(item.quality)
+			var panel=PanelContainer.new()
+			panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			panel.add_theme_stylebox_override("panel",combat_panel(Color("#22323e"),quality_color(q),9))
+			grid.add_child(panel)
+			var col=VBoxContainer.new()
+			panel.add_child(col)
+			var rarity=label(col,str(reg.recruit.pool[q-1].label),21)
+			rarity.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			rarity.modulate=quality_color(q)
+			var tex=art.texture("portraits/"+id+".png")
+			if tex==null:tex=art.texture("characters/"+id+".png")
+			if tex!=null:
+				var img=TextureRect.new()
+				img.texture=tex
+				img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+				img.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				img.custom_minimum_size=Vector2(0,104)
+				col.add_child(img)
+			var title=label(col,str(reg.ninjas[id].name_vi),14)
+			title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			var reward=label(col,"NINJA MỚI" if item.new else "+%d mảnh ninja"%int(item.shards),15)
+			reward.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			reward.modulate=Color("#f3d18b") if item.new else Color("#c6dbe4")
+			button(col,"Phát triển",func():growth_detail(id))
 	var nav=HBoxContainer.new()
 	root.add_child(nav)
 	button(nav,"Chiêu mộ tiếp",recruit_screen)
