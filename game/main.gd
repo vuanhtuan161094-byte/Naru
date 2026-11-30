@@ -368,6 +368,52 @@ func product_art_header(parent: Node,path: String,title_text: String,subtitle: S
 	sub.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	return info
 
+func ninja_feature_layout(id:String,title_text:String,subtitle:String) -> Dictionary:
+	var body=HBoxContainer.new()
+	body.name="NinjaFeatureLayout"
+	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation",16)
+	root.add_child(body)
+	var stage=PanelContainer.new()
+	stage.name="NinjaPortraitStage"
+	stage.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.27,260,350)
+	stage.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	stage.add_theme_stylebox_override("panel",combat_panel(Color(0.055,0.085,0.09,0.84),Color("#b89962"),14))
+	body.add_child(stage)
+	var hero=VBoxContainer.new()
+	hero.alignment=BoxContainer.ALIGNMENT_CENTER
+	hero.add_theme_constant_override("separation",7)
+	stage.add_child(hero)
+	var section=label(hero,title_text,15)
+	section.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	section.modulate=Color("#e9c477")
+	var portrait=TextureRect.new()
+	portrait.texture=art.texture("portraits/"+id+".png")
+	if portrait.texture==null:portrait.texture=art.texture("characters/"+id+".png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.custom_minimum_size.y=240
+	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	hero.add_child(portrait)
+	var name_label=label(hero,str(reg.ninjas[id].name_vi),23)
+	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	name_label.modulate=quality_color(int(store.state.owned[id].quality))
+	var p=store.state.owned[id]
+	var status_line=label(hero,"Cấp %d • Phẩm %d • Cảnh %d" % [int(p.level),int(p.quality),int(p.realm)],15)
+	status_line.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var detail=label(hero,subtitle,15)
+	detail.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var content=VBoxContainer.new()
+	content.name="NinjaFeatureContent"
+	content.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation",8)
+	body.add_child(content)
+	return {"body":body,"hero":hero,"content":content}
+
 func e4_metric_grid(parent:Node,items:Array,columns:int=4)->void:
 	var grid=GridContainer.new()
 	grid.columns=columns
@@ -1660,16 +1706,17 @@ func finish(won: bool) -> void:
 
 func skill_screen(id: String,message: String="") -> void:
 	open_screen("skill_tree")
-	product_art_header(root,"portraits/"+id+".png","NHẪN THUẬT",str(reg.ninjas[id].name_vi),64)
+	var layout=ninja_feature_layout(id,"NHẪN THUẬT","Phát triển kỹ năng của ninja.")
+	var content:VBoxContainer=layout.content
 	var skill_nav=HBoxContainer.new()
-	root.add_child(skill_nav)
+	content.add_child(skill_nav)
 	button(skill_nav,"Trở về",func():growth_detail(id))
 	button(skill_nav,"Nội tại",func():passive_screen(id))
 	button(skill_nav,"Trang bị",func():ninja_gear_screen(id))
-	label(root,message,16)
+	if not message.is_empty():label(content,message,16)
 	var scroll=ScrollContainer.new()
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	root.add_child(scroll)
+	content.add_child(scroll)
 	var rows=VBoxContainer.new()
 	rows.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	scroll.add_child(rows)
@@ -1835,19 +1882,18 @@ func salvage_confirm_screen(id:String) -> void:
 func awakening_screen(id: String,message: String="") -> void:
 	open_screen("awakening")
 	var p=store.state.owned[id]
-	var portrait_path="portraits/"+id+".png"
-	if art.texture(portrait_path)==null:portrait_path="characters/"+id+".png"
-	product_art_header(root,portrait_path,"THỨC TỈNH • "+str(reg.ninjas[id].name_vi),"Phẩm %s • Thành thạo %d • Thiên phú %s" % [p.quality,store.total_mastery(p),p.get("talent","")],74)
+	var layout=ninja_feature_layout(id,"THỨC TỈNH","Thành thạo %d • Thiên phú %s" % [store.total_mastery(p),p.get("talent","")])
+	var content:VBoxContainer=layout.content
 	var nav=HBoxContainer.new()
-	root.add_child(nav)
+	content.add_child(nav)
 	button(nav,"Hình thái",func():forms_screen(id))
 	button(nav,"Về phát triển ninja",func():growth_detail(id))
-	if not message.is_empty():label(root,message,16)
+	if not message.is_empty():label(content,message,16)
 	if int(p.quality)<8:
 		var rule=reg.growth.quality_upgrade_steps[int(p.quality)-1]
 		var quality=PanelContainer.new()
 		quality.add_theme_stylebox_override("panel",combat_panel(Color("#26342f"),Color("#ba9b63"),8))
-		root.add_child(quality)
+		content.add_child(quality)
 		var quality_body=VBoxContainer.new()
 		quality.add_child(quality_body)
 		label(quality_body,"TIẾN HÓA PHẨM CHẤT",19).modulate=Color("#f5d39a")
@@ -1864,15 +1910,14 @@ func awakening_screen(id: String,message: String="") -> void:
 func forms_screen(id: String,message: String="") -> void:
 	open_screen("forms")
 	var p=store.state.owned[id]
-	var portrait_path="portraits/"+id+".png"
-	if art.texture(portrait_path)==null:portrait_path="characters/"+id+".png"
-	product_art_header(root,portrait_path,"HÌNH THÁI • "+str(reg.ninjas[id].name_vi),"Mở hình thái bằng cảnh giới và tinh hoa. Điều kiện kích hoạt diễn ra trong chiến đấu.",74)
+	var layout=ninja_feature_layout(id,"HÌNH THÁI","Kích hoạt hình thái trong chiến đấu.")
+	var content:VBoxContainer=layout.content
 	var nav=HBoxContainer.new()
-	root.add_child(nav)
+	content.add_child(nav)
 	button(nav,"Về thức tỉnh",func():awakening_screen(id))
 	button(nav,"Về phát triển ninja",func():growth_detail(id))
-	if not message.is_empty():label(root,message,16)
-	var form_rows=scroll_rows(root)
+	if not message.is_empty():label(content,message,16)
+	var form_rows=scroll_rows(content)
 	if reg.ninjas[id].form_ids.is_empty():label(form_rows,"Chưa có hình thái riêng cho ninja này.",17)
 	for form_id in reg.ninjas[id].form_ids:
 		var form=reg.forms[form_id]
@@ -1972,19 +2017,29 @@ func building_screen(id: String,message: String="") -> void:
 	store.advance_clock(reg,int(Time.get_unix_time_from_system()))
 	var b=store.state.building_states[id]
 	var def=reg.buildings[id]
-	var info=product_art_header(root,"","%s  /  Cấp %d" % [def.name_vi,int(b.level)],"Yêu cầu Tổng bộ %d | %s" % [int(def.unlock_hq),message],0)
+	var heading=HBoxContainer.new()
+	heading.add_theme_constant_override("separation",16)
+	root.add_child(heading)
+	var info=VBoxContainer.new()
+	info.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	info.alignment=BoxContainer.ALIGNMENT_CENTER
+	heading.add_child(info)
+	label(info,str(def.name_vi),30).modulate=Color("#ffdb9d")
 	var status_text="Đang xây / nâng cấp" if not b.upgrade.is_empty() else "Đã xây" if int(b.level)>0 else "Chưa xây"
 	label(info,status_text+" • Tình trạng %.0f%%" % (float(b.condition)*100),15)
+	label(info,"Tổng bộ cấp %d • Chuyên môn %s%s" % [int(def.unlock_hq),str(reg.professions[Village.specialty(id)].name_vi)," • "+message if not message.is_empty() else ""],15)
 	var cost=preload("res://game/village_service.gd").upgrade_cost(reg,store.state,id)
 	var nav=HBoxContainer.new()
+	nav.add_theme_constant_override("separation",8)
 	root.add_child(nav)
 	var upgrade=button(nav,"Xây / nâng cấp",func():building_screen(id,"Đã đặt lịch" if store.construct(reg,id) else "Chưa đủ điều kiện"))
-	upgrade.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	label(info,"Chi phí: %d Ryo • %d gỗ • %d đá" % [cost["RES-001"],cost["RES-006"],cost["RES-009"]],16)
 	var construction=Village.construction_quote(reg,store.state,id)
 	upgrade.disabled=not construction.ready
 	upgrade.tooltip_text=str(construction.reason)
-	label(info,str(construction.reason),15).modulate=Color("#b9c5d4")
+	var reason=label(info,str(construction.reason),15)
+	reason.modulate=Color("#b9c5d4")
+	reason.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if b.upgrade.is_empty():journey_shortages(root,Journey.missing(store.state,cost))
 	if not b.upgrade.is_empty():label(root,"Còn %d giây" % int(b.upgrade.remaining),18)
 	button(nav,"Làm mới",func():building_screen(id))
@@ -3345,12 +3400,14 @@ func stat_title(key: String) -> String:
 func ninja_gear_screen(id: String) -> void:
 	gear_detail_return_ninja_id=id
 	open_screen("ninja_gear")
-	product_art_header(root,"portraits/"+id+".png","TRANG BỊ",str(reg.ninjas[id].name_vi),76)
+	var equipped_count=store.state.owned[id].gear.size()
+	var layout=ninja_feature_layout(id,"TRANG BỊ","%d / 16 ô đã sử dụng" % equipped_count)
+	var content:VBoxContainer=layout.content
 	var nav=HBoxContainer.new()
-	root.add_child(nav)
+	content.add_child(nav)
 	button(nav,"Phát triển ninja",func():growth_detail(id))
 	button(nav,"Chế tạo trang bị",gear_craft_screen)
-	var rows=scroll_rows(root)
+	var rows=scroll_rows(content)
 	var grid=GridContainer.new()
 	grid.columns=4
 	rows.add_child(grid)
@@ -4243,11 +4300,11 @@ func passive_screen(id: String,message: String="") -> void:
 	open_screen("passive")
 	var p=store.state.owned[id]
 	var svc=preload("res://game/passive_service.gd")
-	label(root,"NỘI TẠI • "+str(reg.ninjas[id].name_vi),24)
-	button(root,"Trở về nhẫn thuật",func():skill_screen(id))
-	label(root,"Nội tại phát huy theo điều kiện trong trận và cảnh giới.",16)
-	label(root,message,15)
-	var rows=scroll_rows(root)
+	var layout=ninja_feature_layout(id,"NỘI TẠI","Nội tại phát huy theo điều kiện trận đấu.")
+	var content:VBoxContainer=layout.content
+	button(content,"Trở về nhẫn thuật",func():skill_screen(id))
+	if not message.is_empty():label(content,message,15)
+	var rows=scroll_rows(content)
 	var pilot_on=store.state.get("settings",{}).get("passive_pilot_dev",false) and store.state.get("settings",{}).get("passives_dev",false)
 	var pilot_rows=reg.passive_pilot_rows.get(id,[]) if reg.passive_pilot_ninjas.has(id) else []
 	var mixed_on=pilot_on and bool(store.state.get("settings",{}).get("passive_mixed_dev",true))
