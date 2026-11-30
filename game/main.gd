@@ -2469,15 +2469,19 @@ func world_screen(message: String="") -> void:
 	var d=reg.territories[selected_territory]
 	var route=World.path(reg,store.state,store.state.world_location,selected_territory)
 	label(side,str(d.name_vi) if t.discovered or not route.is_empty() else "Lãnh địa chưa khám phá",23)
-	label(side,"Sở hữu: "+("Trung lập" if t.owner==null else str(reg.factions[t.owner].name_vi))+" • Phòng thủ "+str(d.defense_rating) if t.discovered else "Chưa khám phá",17)
+	if t.discovered:
+		label(side,"Sở hữu: "+("Trung lập" if t.owner==null else str(reg.factions[t.owner].name_vi)),17)
+		label(side,"Phòng thủ: "+str(d.defense_rating),16)
+	else:
+		label(side,"Chưa khám phá",16)
 	if t.discovered:label(side,"Đã thăm "+str(t.visits)+" lần • "+str(d.country),16)
 	if t.discovered and t.owner=="FAC-009":
 		var development=Projects.territory_quote(reg,store.state,selected_territory)
 		var costs=[]
 		for resource in development.cost:costs.append(str(reg.resources[resource].name_vi)+" "+str(development.cost[resource]))
-		var upgrade=button(side,"Phát triển vùng %d/5 • +%.0f%% tốc độ khai thác" % [int(development.level),100*float(development.bonus)],func():world_screen("Đã đầu tư" if store.develop_territory(reg,selected_territory) else "Chưa đủ điều kiện"))
+		var upgrade=button(side,"Phát triển khai thác • %d/5 • +%.0f%%" % [int(development.level),100*float(development.bonus)],func():world_screen("Đã đầu tư" if store.develop_territory(reg,selected_territory) else "Chưa đủ điều kiện"))
 		upgrade.disabled=not development.ready
-		upgrade.tooltip_text=", ".join(PackedStringArray(costs))+" • "+str(development.reason)
+		upgrade.tooltip_text=", ".join(PackedStringArray(costs))+" • Tốc độ khai thác +%.0f%% • %s" % [100*float(development.bonus),str(development.reason)]
 		button(side,"Thuế khai thác "+str(t.get("tax_rate",0))+"%",func():territory_tax_screen(selected_territory))
 	if not store.state.travel.is_empty():label(side,"Đang đi • "+str(store.state.travel.remaining)+" giây",16)
 	elif selected_territory!=store.state.world_location and not route.is_empty():button(side,"Đi "+str(route.seconds)+" giây",func():world_screen("Đã xuất phát" if store.travel_to(reg,selected_territory) else "Không thể đi"))
