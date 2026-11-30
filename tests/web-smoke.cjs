@@ -82,6 +82,7 @@ const crypto=require('crypto');
   await menuClick('Ninja','ninja_hub');
   await click('Bố trận','formation');
   if(!(await state()).buttons.some(b=>b.text.startsWith('9\n')))throw Error('missing ninth slot');
+  if((await state()).buttons.some(b=>/[→▶]/.test(b.text)))throw Error('formation labels contain unsupported directional glyphs');
   await clickPrefix('Nâng trận pháp','formation');
   if((await state()).formation_levels['FRM-01']!==2)throw Error('upgrade not committed');
   await clickPrefix('9\n');
