@@ -25,7 +25,7 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 
 ## Checkpoint before the current UI follow-up
 
-- Last pushed code before this follow-up: `7111fbdc233dd32756c8ca0f487f009f85bf33d4`. Exact-SHA run `46359178572` was in progress at the last check; older runs `46358542598` and `46358098445` are also active on earlier SHAs. None is evidence for this follow-up.
+- Last pushed code before this Web smoke update: `a96270eb00f48e7247a5000ae9bb930ad20f8f8d`. Exact-SHA run `46359783294` is active; older runs `46359178572`, `46358542598`, and `46358098445` were still active on earlier SHAs at the last check. None is evidence for the current Web smoke change.
 - This follow-up uses human-readable form names in battle controls and turns the nine-beast page into distinct status cards showing each beast's tails and capture gate, without adding art. Inventory and encyclopedia searches use display names; resource-source actions hide stage codes; quest progress tracks now have visible contrast.
 - Inspect the latest Web screenshots, save/load results, and native 6v6 video when the exact-SHA run completes. Web export remains a multi-file package served from localhost because the Godot export includes separate JS, PCK, and WASM files.
 - Keep the observed natural path separate from controlled reachability: the 90-day sample owned 142 ninja and captured/bound five beasts. Continue source/yield tracing only if a real player route stalls; do not grant unearned roster or seals.
@@ -41,4 +41,5 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 - Local Godot 4.4.1 inventory UI smoke: PASS, 150 total resources / 50 material-group resources, no unrelated food in that group, no huge capacity sentinel, and no `STG-*` codes on the resource source screen.
 - Local Godot 4.4.1 quest UI smoke: PASS, 81 visible objectives have readable progress tracks.
 - Local Godot 4.4.1 beast UI smoke: PASS, all nine beast cards show the capture realm and seal requirement.
+- Browser smoke now asserts that all nine visible beast cards show the capture gate and no internal content IDs; its exact-SHA screenshot run is pending.
 - `git diff --check`: PASS. These local checks do not replace the pending exact-SHA CI or visual review.
