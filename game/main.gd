@@ -1659,6 +1659,7 @@ func finish(won: bool) -> void:
 	var capture_ninja=beast_capture_ninja
 	var ok=store.finish_beast_capture(reg,event_id,won) if capture_battle else store.finish_stage(reg,battle_stage,event_id,won,sim.counts,sim.mastery_counts,sim.action_stats,sim.passive_mastery)
 	var elapsed=sim.ticks*0.05
+	var result_team=[capture_ninja] if capture_battle else store.state.team.duplicate()
 	var contribution_rows=sim.contribution.duplicate(true)
 	var outcome_reason=("Vĩ thú đã được thu phục" if ok else "Trận thắng chưa được lưu") if capture_battle and won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui") if capture_battle else ("Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui"))
 	var combos=sim.combo_receipts.duplicate()
@@ -1669,13 +1670,52 @@ func finish(won: bool) -> void:
 	beast_capture_mode=false
 	open_screen("results")
 	var result_title="KẾT QUẢ CHƯA LƯU" if capture_battle and not ok else "THU PHỤC THÀNH CÔNG" if capture_battle and won else "PHONG ẤN THẤT BẠI" if capture_battle else "CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI"
-	label(root,result_title,34).modulate=Color("#ffd28a") if won else Color("#e7a6a6")
-	label(root,"%s • %.1f giây • %s" % [battle_display_name(),elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],18)
+	var banner=PanelContainer.new()
+	banner.custom_minimum_size.y=126
+	banner.add_theme_stylebox_override("panel",combat_panel(Color(0.025,0.055,0.075,0.86),Color("#d8b46d") if won else Color("#b87878"),12))
+	root.add_child(banner)
+	var banner_row=HBoxContainer.new()
+	banner_row.add_theme_constant_override("separation",16)
+	banner.add_child(banner_row)
+	var outcome=VBoxContainer.new()
+	outcome.alignment=BoxContainer.ALIGNMENT_CENTER
+	outcome.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	banner_row.add_child(outcome)
+	var outcome_label=label(outcome,result_title,32)
+	outcome_label.modulate=Color("#ffd28a") if won else Color("#e7a6a6")
+	var battle_name=label(outcome,battle_display_name(),20)
+	battle_name.modulate=Color("#e3e8e9")
+	label(outcome,"%.1f giây  •  %s" % [elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],16)
+	e4_metric_grid(banner_row,[["Thời gian","%.1fs"%elapsed],["Combo",combos.size()],["Hình thái",forms.size()]],3)
+	var team_strip=PanelContainer.new()
+	team_strip.custom_minimum_size.y=108
+	team_strip.add_theme_stylebox_override("panel",combat_panel(Color(0.04,0.075,0.09,0.74),Color("#687e7b"),10))
+	root.add_child(team_strip)
+	var team_row=HBoxContainer.new()
+	team_row.add_theme_constant_override("separation",8)
+	team_strip.add_child(team_row)
+	for id in result_team:
+		if not reg.ninjas.has(id):continue
+		var member=VBoxContainer.new()
+		member.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		member.alignment=BoxContainer.ALIGNMENT_CENTER
+		team_row.add_child(member)
+		var portrait=TextureRect.new()
+		portrait.texture=art.texture("portraits/"+str(id)+".png")
+		if portrait.texture==null:portrait.texture=art.texture("characters/"+str(id)+".png")
+		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait.custom_minimum_size=Vector2(54,66)
+		portrait.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		member.add_child(portrait)
+		var short_name=str(reg.ninjas[id].name_vi).split(" (")[0]
+		var member_name=label(member,short_name,12)
+		member_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		member_name.modulate=quality_color(int(store.state.owned.get(id,{}).get("quality",1)))
 	var rows=scroll_rows(root)
 	label(rows,outcome_reason,18)
 	if capture_battle and not won:label(rows,"Ấn phong ấn đã tiêu cho trận này.",16)
-	e4_metric_grid(rows,[["Thời gian","%.1fs"%elapsed],["Combo",combos.size()],["Hình thái",forms.size()]],3)
-	label(rows,"Đóng góp chiến đấu • HP thực tế / thời lượng khống chế áp dụng",20)
+	label(rows,"ĐÓNG GÓP TRONG TRẬN",20).modulate=Color("#ffd28a")
 	for entry in contribution_rows.values():
 		if int(entry.side)!=0:continue
 		var result_row=ui_card_row(rows,Color("#65748a"))
@@ -3237,10 +3277,10 @@ func open_screen(id: String) -> void:
 	header.visible=id!="battle"
 	navigation.visible=id=="home"
 	scene_back.visible=id!="battle" and id!="home"
-	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","ninja_gear":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","forms":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","passive":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","fragment_recruit":"environment/arena_open_r3.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear":"environment/village_plate.png","gear_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","ninja_gear":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","forms":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","passive":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","fragment_recruit":"environment/arena_open_r3.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","results":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear":"environment/village_plate.png","gear_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
-		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
+		private_backdrop.modulate=Color(0.52,0.54,0.58,0.90) if id=="results" else Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
 	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","ninja_gear":"Trang bị ninja","training":"Tu luyện ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","fragment_recruit":"Thu thập ninja","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","gear":"Trang bị","gear_detail":"Chi tiết trang bị","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
 	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","ninja_gear":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
