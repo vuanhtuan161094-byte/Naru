@@ -923,6 +923,9 @@ func start_battle(stage: Dictionary,expedition:String="",tower_floor:int=0) -> v
 	sim.setup(reg,store.state,battle_stage,int(store.state.battle_seq))
 	battle_view()
 
+func battle_display_name() -> String:
+	return "Trận thử 6v6" if review_mode else str(battle_stage.name_vi)
+
 func battle_view() -> void:
 	art.reset_battle()
 	actor_skill_hud_cache.clear()
@@ -948,7 +951,7 @@ func battle_view() -> void:
 	var toolbar=HBoxContainer.new()
 	toolbar.add_theme_constant_override("separation",5)
 	toolbar_frame.add_child(toolbar)
-	status=label(toolbar,"CHIẾN ĐẤU • "+str(battle_stage.name_vi),16)
+	status=label(toolbar,"CHIẾN ĐẤU • "+battle_display_name(),16)
 	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	status.add_theme_color_override("font_color",Color("#f4d39a"))
 	battle_team_status=label(toolbar,"6 VS 6",14)
@@ -1459,7 +1462,7 @@ func _process(delta: float) -> void:
 	field.queue_redraw()
 	if hud_clock<0.12:return
 	hud_clock=0.0
-	status.text="CHIẾN ĐẤU • "+str(battle_stage.name_vi)+" • %.1fs" % (sim.ticks*0.05)
+	status.text="CHIẾN ĐẤU • "+battle_display_name()+" • %.1fs" % (sim.ticks*0.05)
 	battle_team_status.text="%d VS %d" % [sim.primary_alive(0).size(),sim.primary_alive(1).size()]
 	refresh_actor_skill_hud()
 	for side in [0,1]:
@@ -1543,7 +1546,7 @@ func finish(won: bool) -> void:
 	sim=null
 	open_screen("results")
 	label(root,"CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI",34).modulate=Color("#ffd28a") if won else Color("#e7a6a6")
-	label(root,"%s • %.1f giây • %s" % [battle_stage.name_vi,elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],18)
+	label(root,"%s • %.1f giây • %s" % [battle_display_name(),elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],18)
 	var rows=scroll_rows(root)
 	label(rows,outcome_reason,18)
 	e4_metric_grid(rows,[["Thời gian","%.1fs"%elapsed],["Combo",combos.size()],["Hình thái",forms.size()]],3)
