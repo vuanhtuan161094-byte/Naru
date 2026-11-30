@@ -23,10 +23,10 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 - Runtime combat evidence is scoped. The latest ledger observed 467/677 eligible passive IDs and 4/12 combos; seven forms were not activated in the focused fixture. Preserve all 186 source-gated passives, reflection/era holds, and explicit fallbacks. Do not infer missing effects or declare all catalog entries validated.
 - The owner-approved public art pack covers 12 character identities. [`ART_ASSET_BACKLOG.csv`](ART_ASSET_BACKLOG.csv) tracks 132 roster identities still needing approved assets. Art remains on hold; do not promote pending/private R16 work.
 
-## Last pushed checkpoint and local continuation
+## Checkpoint before the current UI follow-up
 
-- Last pushed checkpoint: `c7fed1fa7d32cceeb82ff55d80fd82ea6350d4ed`. Exact-SHA run `46358542598` was queued at the last check; older run `46358098445` started on a runner for `b8babdee23213770211878ec92df84b84c2d7b0a` and is allowed to finish. Neither result is yet a pass for `c7fed1fa`.
-- The local follow-up removes technical IDs from player-facing resource and encyclopedia search, keeps stage codes off resource-source actions, and gives quest progress tracks visible contrast. Local Godot UI smoke covers those views.
+- Last pushed code before this follow-up: `7111fbdc233dd32756c8ca0f487f009f85bf33d4`. Exact-SHA run `46359178572` was in progress at the last check; older runs `46358542598` and `46358098445` are also active on earlier SHAs. None is evidence for this follow-up.
+- This follow-up uses human-readable form names in battle controls and turns the nine-beast page into distinct status cards showing each beast's tails and capture gate, without adding art. Inventory and encyclopedia searches use display names; resource-source actions hide stage codes; quest progress tracks now have visible contrast.
 - Inspect the latest Web screenshots, save/load results, and native 6v6 video when the exact-SHA run completes. Web export remains a multi-file package served from localhost because the Godot export includes separate JS, PCK, and WASM files.
 - Keep the observed natural path separate from controlled reachability: the 90-day sample owned 142 ninja and captured/bound five beasts. Continue source/yield tracing only if a real player route stalls; do not grant unearned roster or seals.
 - Continue on player-visible incomplete functions and system connections among progression, combat, buildings, production, resources, and rewards. Preserve the 186 passive source holds, six skill fallbacks, and all unresolved canon gates. Do not claim complete effect semantics from aggregate receipts.
@@ -40,4 +40,5 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 - Local Godot 4.7.2 building navigation smoke: PASS, restoring the selected village district, RES-100, BIJ-1, a gear-material page, research and production center after their building routes.
 - Local Godot 4.4.1 inventory UI smoke: PASS, 150 total resources / 50 material-group resources, no unrelated food in that group, no huge capacity sentinel, and no `STG-*` codes on the resource source screen.
 - Local Godot 4.4.1 quest UI smoke: PASS, 81 visible objectives have readable progress tracks.
+- Local Godot 4.4.1 beast UI smoke: PASS, all nine beast cards show the capture realm and seal requirement.
 - `git diff --check`: PASS. These local checks do not replace the pending exact-SHA CI or visual review.

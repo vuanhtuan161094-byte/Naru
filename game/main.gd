@@ -1236,7 +1236,8 @@ func battle_view() -> void:
 		if a.contract!="":combat_button(extra,"Thông linh",func():sim.summon_contract(a),0)
 		for form_id in a.forms:
 			if reg.form_rules[form_id].activation!="skill_trigger" or reg.p2_forms.get(form_id,{}).get("activation",{}).get("mode","") in ["manual_stance","hp_threshold_or_manual"]:
-				var fb=combat_button(extra,"Biến thân "+str(form_id).right(2),func():sim.activate_form(a,form_id,true),0)
+				var form_name=str(reg.forms.get(form_id,{}).get("name_vi","Hình thái"))
+				var fb=combat_button(extra,"Biến thân • "+form_name,func():sim.activate_form(a,form_id,true),0)
 				form_actions.append({"button":fb,"uid":uid,"form":form_id})
 	label(battle_dock_content,"NHẬT KÝ CHIẾN ĐẤU",15).add_theme_color_override("font_color",Color("#e9c477"))
 	log_label=combat_wrap(battle_dock_content,"",12)
@@ -2917,10 +2918,17 @@ func beast_screen(message: String="") -> void:
 	rows.add_child(grid)
 	for id in reg.beasts:
 		var b=store.state.beasts.get(id,{})
-		var state_text="Chưa thu phục" if b.is_empty() else "Chưa liên kết" if str(b.get("host","" )).is_empty() else "Đã liên kết • "+str(reg.ninjas.get(str(b.host),{}).get("name_vi",""))
-		var tile=button(grid,"%s\n%s" % [reg.beasts[id].name,state_text],func():beast_detail(id))
+		var def=reg.beasts[id]
+		var linked_host=str(b.get("host",""))
+		var is_linked=not linked_host.is_empty()
+		var state_text="Chưa thu phục" if b.is_empty() else "Đã liên kết • "+str(reg.ninjas.get(linked_host,{}).get("name_vi","")) if is_linked else "Đã thu phục • Chưa liên kết"
+		var req=def.capture_requires
+		var detail_text="Cần cảnh %d • Ấn ×%d" % [int(req.realm),int(req.seal_qty)] if b.is_empty() else "Cấp %d • Cảnh giới đã đạt" % int(b.level)
+		var tile=button(grid,"%s • %d đuôi\n%s\n%s" % [def.name,int(def.tails),state_text,detail_text],func():beast_detail(id))
 		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		tile.custom_minimum_size.y=105
+		tile.custom_minimum_size.y=112
+		tile.add_theme_stylebox_override("normal",combat_panel(Color("#2b4137") if is_linked else Color("#3b3325") if not b.is_empty() else Color("#26333b"),Color("#93c89b") if is_linked else Color("#d5ad66") if not b.is_empty() else Color("#61757e"),8))
+		tile.tooltip_text=state_text+" • Thu phục: cảnh "+str(req.realm)+" • "+str(req.seal_qty)+" "+str(reg.resources[req.seal_resource].name_vi)
 		tile.icon=art.texture("environment/buildings/BLD-027.png")
 		tile.expand_icon=true
 		tile.add_theme_constant_override("icon_max_width",72)
