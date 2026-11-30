@@ -1746,7 +1746,7 @@ func finish(won: bool) -> void:
 			var old_level=int(before.get("level",1))
 			var new_level=int(after.get("level",old_level))
 			if new_level>old_level:
-				changes.append("Cấp %d→%d" % [old_level,new_level])
+				changes.append("Cấp %d lên %d" % [old_level,new_level])
 				var xp_need=WorldQuotes.xp_need(new_level,int(after.get("realm",0)))
 				full_changes.append("XP còn %d/%d" % [int(after.get("xp",0)),xp_need])
 			else:
