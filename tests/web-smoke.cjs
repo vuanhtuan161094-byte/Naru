@@ -10,7 +10,8 @@ const crypto=require('crypto');
  const seen=new Set();
  async function state(){return page.evaluate(()=>window.naruUI)}
  async function waitScreen(id){await page.waitForFunction(id=>window.naruUI?.screen===id,id,{timeout:30000});await page.waitForTimeout(350);seen.add(id);fs.mkdirSync('ui-shots',{recursive:true});await page.screenshot({path:'ui-shots/'+id+'.png'});}
- async function click(text,id){await page.waitForFunction(text=>window.naruUI?.buttons?.some(b=>!b.disabled&&b.text===text),text,{timeout:15000});const ui=await state();const b=ui.buttons.find(b=>!b.disabled&&b.text===text);const canvas=await page.locator('canvas').first().boundingBox();await page.mouse.click(canvas.x+b.x*canvas.width/ui.width,canvas.y+b.y*canvas.height/ui.height);await page.waitForTimeout(400);if(id)await waitScreen(id)}
+ function canvasPoint(canvas,ui,button){const scale=Math.min(canvas.width/ui.width,canvas.height/ui.height);const padX=(canvas.width-ui.width*scale)/2;const padY=(canvas.height-ui.height*scale)/2;return{x:canvas.x+padX+button.x*scale,y:canvas.y+padY+button.y*scale}}
+ async function click(text,id){await page.waitForFunction(text=>window.naruUI?.buttons?.some(b=>!b.disabled&&b.text===text),text,{timeout:15000});const ui=await state();const b=ui.buttons.find(b=>!b.disabled&&b.text===text);const canvas=await page.locator('canvas').first().boundingBox();const point=canvasPoint(canvas,ui,b);await page.mouse.click(point.x,point.y);await page.waitForTimeout(400);if(id)await waitScreen(id)}
  async function clickPrefix(prefix,id){const ui=await state();const b=ui.buttons.find(b=>!b.disabled&&b.text.startsWith(prefix));if(!b)throw Error('missing '+prefix+' on '+ui.screen+' '+JSON.stringify(ui.buttons.map(x=>x.text)));await click(b.text,id)}
  async function menuClick(text,id){if((await state()).screen!=='home')await clickPrefix('‹ Làng Lá','home');await click(text,id)}
  try{
@@ -135,7 +136,7 @@ const crypto=require('crypto');
   await click('Danh sách ninja','ninja_roster');
   await page.screenshot({path:'ui-shots/landscape-960.png'});
   await clickPrefix('‹ Làng Lá','home');
-  const touchUI=await state();const touchButton=touchUI.buttons.find(b=>b.text==='Kho'&&!b.disabled);if(!touchButton)throw Error('missing touch inventory navigation');const touchCanvas=await page.locator('canvas').first().boundingBox();await page.touchscreen.tap(touchCanvas.x+touchButton.x*touchCanvas.width/touchUI.width,touchCanvas.y+touchButton.y*touchCanvas.height/touchUI.height);await waitScreen('inventory');
+  const touchUI=await state();const touchButton=touchUI.buttons.find(b=>b.text==='Kho'&&!b.disabled);if(!touchButton)throw Error('missing touch inventory navigation');const touchCanvas=await page.locator('canvas').first().boundingBox();const touchPoint=canvasPoint(touchCanvas,touchUI,touchButton);await page.touchscreen.tap(touchPoint.x,touchPoint.y);await waitScreen('inventory');
   console.log('NARU_UI_TOUCH_PASS');
   await page.setViewportSize({width:1280,height:720});
   await page.waitForTimeout(700);

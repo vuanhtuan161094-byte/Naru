@@ -199,13 +199,14 @@ jobs:
           path: dist/
           retention-days: 30
       - name: Upload browser screenshot
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: NARU-One-Game-V2-P7-Web-DEV-menu
           path: |
             web-menu.png
             ui-shots/
+          if-no-files-found: ignore
           retention-days: 30
       - name: Record actual native Godot combat
         run: |
