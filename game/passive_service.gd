@@ -1,5 +1,6 @@
 extends RefCounted
-# Published PASSIVE-P1 contract. Opt-in DEV; never casts or spends chakra.
+# PASSIVE-P1 runtime contract. Eligible candidates run in the DEV profile;
+# explicit source and typed-effect holds remain blocked by gate().
 const REALMS=[0,1,2,3,4,6]
 const DEFAULT={"level":1,"grade":1,"fails":0,"branch":"","mastery":0}
 const EVENTS=["derived_stats","continuous_aura","hp_threshold_crossed","chakra_threshold_crossed","critical_hit_confirmed","hostile_damage_confirmed","damage_taken_confirmed","kill_confirmed","heal_confirmed","cleanse_effective","summon_spawned","form_activated","status_applied","stance_effect_confirmed","resource_effect_confirmed","contact_or_effect_confirmed","mark_effect_confirmed","before_skill_effect","while_form_active","before_combo_payload","wall_blocked","teleport_arrived","counter_triggered"]

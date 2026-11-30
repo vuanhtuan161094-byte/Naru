@@ -23,6 +23,7 @@ var village_map=VillageMap.new()
 var art_callback: JavaScriptObject
 var auto_art_callback: JavaScriptObject
 var review_mode=false
+var internal_tools=false
 var private_backdrop: TextureRect
 var screen_id="home"
 var shell: VBoxContainer
@@ -73,6 +74,8 @@ var roster_job=""
 var inventory_query=""
 var selected_territory="TER-058"
 var selected_slot=0
+var formation_query=""
+var squad_filter_query=""
 var last_reward: Array=[]
 var last_growth: Dictionary={}
 const Village=preload("res://game/village_service.gd")
@@ -97,6 +100,10 @@ var building_worker_page=0
 var building_worker_filter=""
 var building_worker_id=""
 var building_tab=0
+var village_district_index=0
+var contract_owner_selected_id=""
+var beast_capture_candidate_id=""
+var beast_bind_host_id=""
 var ninja_detail_tab=0
 var detail_ninja_id=""
 var world_tab=0
@@ -104,6 +111,7 @@ var settings_tab=0
 var wiki_stats:Dictionary={}
 
 func _ready() -> void:
+	internal_tools="--naru-dev-tools" in OS.get_cmdline_user_args()
 	theme=make_theme()
 	art.restore()
 	for arg in OS.get_cmdline_user_args():
@@ -199,6 +207,7 @@ func _ready() -> void:
 		return
 	if OS.has_feature("web"):
 		web_qa=bool(JavaScriptBridge.eval("new URLSearchParams(location.search).has('qa')"))
+		internal_tools=internal_tools or web_qa
 		if web_qa:
 			store.save_path="user://naru_ui_qa.json"
 			store.new_game(reg)
@@ -445,12 +454,30 @@ func roster(message: String="") -> void:
 	right.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	content.add_child(right)
 	label(right,"Chọn ninja cho ô %d" % (selected_slot+1),20)
+	var filter=HBoxContainer.new()
+	right.add_child(filter)
+	var search=LineEdit.new()
+	search.placeholder_text="Tìm ninja để bố trận"
+	search.text=formation_query
+	search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	filter.add_child(search)
+	button(filter,"Tìm",func():formation_query=search.text;roster())
 	var rows=scroll_rows(right)
+	var found=0
 	for id in store.state.owned:
 		var p=store.state.owned[id]
-		var b=button(rows,"%s | Cấp %d | Phẩm %d%s" % [reg.ninjas[id].name_vi,int(p.level),int(p.quality)," | Đang trong đội" if id in store.state.team else ""],func():
+		if not formation_query.is_empty() and not str(reg.ninjas[id].name_vi).to_lower().contains(formation_query.to_lower()):continue
+		found+=1
+		var b=button(rows,"%s • Cấp %d • Phẩm %d%s" % [reg.ninjas[id].name_vi,int(p.level),int(p.quality)," • Trong đội" if id in store.state.team else ""],func():
 			roster("Đã bố trận" if store.set_formation_slot(selected_slot,id) else "Đã đủ 6 ninja hoặc ninja đang triển khai ở đội khác"))
 		b.disabled=not store.state.travel.is_empty()
+		b.custom_minimum_size.y=54
+		var portrait=art.texture("portraits/"+str(id)+".png")
+		if portrait!=null:
+			b.icon=portrait
+			b.expand_icon=true
+			b.add_theme_constant_override("icon_max_width",42)
+	if found==0:label(rows,"Không tìm thấy ninja theo tên này.",16)
 
 func growth_screen() -> void:
 	open_screen("ninja_roster")
@@ -530,9 +557,15 @@ func growth_detail(id: String,message: String="") -> void:
 	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation",16)
 	root.add_child(body)
+	var hero_stage=PanelContainer.new()
+	hero_stage.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.34,250,430)
+	hero_stage.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	hero_stage.add_theme_stylebox_override("panel",combat_panel(Color(0.05,0.08,0.12,0.72),quality_color(int(p.quality)).darkened(0.25),12))
+	body.add_child(hero_stage)
 	var hero=VBoxContainer.new()
-	hero.custom_minimum_size.x=310
-	body.add_child(hero)
+	hero.alignment=BoxContainer.ALIGNMENT_CENTER
+	hero.add_theme_constant_override("separation",6)
+	hero_stage.add_child(hero)
 	var hero_name=label(hero,str(reg.ninjas[id].name_vi),26)
 	hero_name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hero_name.custom_minimum_size=Vector2(0,72)
@@ -542,10 +575,15 @@ func growth_detail(id: String,message: String="") -> void:
 	hero_name.modulate=quality_color(int(p.quality))
 	var portrait=TextureRect.new()
 	portrait.texture=art.texture("portraits/"+id+".png")
+	if portrait.texture==null:portrait.texture=art.texture("characters/"+id+".png")
 	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.custom_minimum_size.y=280
 	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	hero.add_child(portrait)
+	var role=label(hero,str(reg.ninjas[id].role_hint),15)
+	role.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	role.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var hero_stats=label(hero,"Cấp %d/%d   •   %d/15 sao\nPhẩm %d   •   Cảnh %d" % [int(p.level),(int(p.realm)+1)*20,int(p.stars),int(p.quality),int(p.realm)],18)
 	hero_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	button(hero,"Trở về",growth_screen)
@@ -807,7 +845,7 @@ func campaign() -> void:
 	var row=HBoxContainer.new()
 	root.add_child(row)
 	var chapter_select=OptionButton.new()
-	for id in reg.chapters:chapter_select.add_item(id+" • "+reg.chapters[id].name_vi)
+	for id in reg.chapters:chapter_select.add_item(str(reg.chapters[id].name_vi))
 	chapter_select.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	row.add_child(chapter_select)
 	button(row,"Bố trận",roster)
@@ -852,7 +890,7 @@ func campaign() -> void:
 			l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			label(line,"Địch cấp %d • %d thể lực" % [enemy_lv,int(s.stamina_cost)],14).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			label(line,"Đã vượt" if store.state.cleared.has(id) else "Chưa mở" if locked else "Sẵn sàng",14).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-			var b=button(line,"Chưa mở" if locked else "Vào "+id,func():start_battle(s))
+			var b=button(line,"Chưa mở" if locked else "Vào trận",func():start_battle(s))
 			b.disabled=locked or int(store.state.stamina)<int(s.stamina_cost) or store.state.team.is_empty()
 			if s.boss_id!=null:label(line,"BOSS",16).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			var reason="Cần vượt "+str(s.requires) if locked else "Thiếu thể lực" if int(store.state.stamina)<int(s.stamina_cost) else "Cần bố trận ninja" if store.state.team.is_empty() else "Sẵn sàng"
@@ -1006,7 +1044,8 @@ func battle_view() -> void:
 		top.add_theme_constant_override("separation",4)
 		group.add_child(top)
 		var portrait=art.texture("portraits/"+str(a.id)+".png")
-		var mini=combat_button(battle_mini,str(a.id).right(3),func():select_battle_actor(uid),40)
+		var display_name=str(reg.ninjas.get(a.id,{}).get("name_vi","Ninja")).split(" (")[0]
+		var mini=combat_button(battle_mini,display_name.left(2),func():select_battle_actor(uid),40)
 		mini.custom_minimum_size=Vector2(40,40)
 		if portrait!=null:
 			mini.icon=portrait
@@ -1358,7 +1397,7 @@ func draw_field() -> void:
 			field.draw_circle(bar+Vector2(4+8*badge_index,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
 			badge_index+=1
 		if missing_sprite:
-			fallback_labels.append({"uid":int(a.uid),"name":str(reg.ninjas.get(a.id,{}).get("name_vi",a.id)),"pos":p,"color":c})
+			fallback_labels.append({"uid":int(a.uid),"name":str(reg.ninjas.get(a.id,{}).get("name_vi","Thông linh thú" if a.get("summon",false) else "Ninja")),"pos":p,"color":c})
 	draw_fallback_actor_labels(fallback_labels,actor_label_obstacles)
 	for projectile in sim.projectiles if bool(store.state.get("settings",{}).get("projectiles",true)) else []:
 		var source=sim.actor_by_uid(int(projectile.source))
@@ -1377,7 +1416,6 @@ func draw_field() -> void:
 			if a.hp>0 and not a.get("summon",false):draw_actor_skill_hud(a,iso(a.pos))
 	if art.factory_routes.has("premium_credit"):
 		field.draw_string(ThemeDB.fallback_font,Vector2(10,field.size.y-5),str(art.factory_routes.premium_credit),HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color(0.85,0.87,0.9,0.8))
-	if battle_details:field.draw_string(ThemeDB.fallback_font,Vector2(12,19),art.source_label,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#c7d5d5"))
 
 func _process(delta: float) -> void:
 	if not reg.ninjas.is_empty() and not store.state.is_empty():
@@ -1431,18 +1469,19 @@ func _process(delta: float) -> void:
 			if ultimate or int(e.tick)>=chosen_tick:
 				chosen_tick=int(e.tick)
 				chosen_ultimate=ultimate
-				headline=("TUYỆT KỸ • " if ultimate else "")+str(reg.ninjas.get(actor.id,{}).get("name_vi",actor.id)).split(" (")[0]+"  /  "+sim.skill_name(str(e.skill_id))
+				headline=("TUYỆT KỸ • " if ultimate else "")+str(reg.ninjas.get(actor.id,{}).get("name_vi","Thông linh thú" if actor.get("summon",false) else "Ninja")).split(" (")[0]+"  /  "+sim.skill_name(str(e.skill_id))
 		if side<cast_callouts.size() and is_instance_valid(cast_callouts[side]):cast_callouts[side].text=headline
 	if sim.deadlock:status.text+=" • Giằng co"
 	elif sim.pressure_mode:status.text+=" • Đổi chiến thuật"
-	if battle_details:status.tooltip_text=str(sim.side_formations.get(0,"FRM-01"))
+	if battle_details:status.tooltip_text=str(reg.formations.get(str(sim.side_formations.get(0,"")),{}).get("name_vi","Đội hình"))
 	for card in battle_cards:
 		var unit=sim.actor_by_uid(int(card.uid))
 		if unit.is_empty():continue
 		var marks=[]
 		for st in unit.statuses.values():
-			if not st.id in marks:marks.append(st.id)
-		if not unit.active_form.is_empty():marks.append(unit.active_form.id)
+			var status_name=str(reg.status_catalog.get(str(st.id),{}).get("name_vi","Hiệu ứng"))
+			if not status_name in marks:marks.append(status_name)
+		if not unit.active_form.is_empty():marks.append(str(reg.forms.get(str(unit.active_form.id),{}).get("name_vi","Hình thái")))
 		if unit.shield>0:marks.append("Khiên")
 		card.hp.value=100.0*float(unit.hp)/maxf(1.0,float(unit.max_hp))
 		card.cp.value=100.0*float(unit.chakra)/maxf(1.0,float(unit.max_chakra))
@@ -1475,7 +1514,7 @@ func _process(delta: float) -> void:
 		var a=sim.actor_by_uid(int(action.uid))
 		action.button.disabled=paused or not sim.form_ready(a,action.form,true)
 		var cd=float(a.form_cooldowns.get(action.form,0))
-		action.button.text="Biến thân "+str(action.form).right(2)+(" • %.1fs" % cd if cd>0 else "")
+		action.button.text="Biến thân "+str(reg.forms.get(str(action.form),{}).get("name_vi","Thức tỉnh"))+(" • %.1fs" % cd if cd>0 else "")
 	update_battle_inspector()
 	if battle_details and not observation_mode:log_label.text="\n".join(sim.log.slice(maxi(0,sim.log.size()-8)))
 
@@ -1505,7 +1544,7 @@ func finish(won: bool) -> void:
 	for entry in contribution_rows.values():
 		if int(entry.side)!=0:continue
 		var result_row=ui_card_row(rows,Color("#65748a"))
-		var result_name=label(result_row,str(reg.ninjas.get(entry.id,{}).get("name_vi",entry.id)),16)
+		var result_name=label(result_row,str(reg.ninjas.get(entry.id,{}).get("name_vi","Thông linh thú" if entry.get("summon",false) else "Ninja")),16)
 		result_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(result_row,"ST %.0f • Hồi %.0f • Nhận %.0f • Chặn %.0f • CC %.1fs" % [entry.damage,entry.heal,entry.taken,entry.absorbed,entry.control_applied_s],16)
 	if won and ok:
@@ -1538,7 +1577,7 @@ func skill_screen(id: String,message: String="") -> void:
 	var skill_nav=HBoxContainer.new()
 	root.add_child(skill_nav)
 	button(skill_nav,"Trở về",func():growth_detail(id))
-	button(skill_nav,"Nội tại P1–P6 (DEV)",func():passive_screen(id))
+	button(skill_nav,"Nội tại",func():passive_screen(id))
 	button(skill_nav,"Trang bị",func():ninja_gear_screen(id))
 	label(root,message,16)
 	var scroll=ScrollContainer.new()
@@ -1553,8 +1592,8 @@ func skill_screen(id: String,message: String="") -> void:
 		row.custom_minimum_size.y=56
 		var overlay=reg.p2_skills.get(skill_id,{})
 		var shown=str(reg.p2_design[skill_id].name_vi) if not overlay.is_empty() else str(reg.names[skill_id].name_vi)
-		var name_label=label(row,"%s | %s | Giai %d cấp %d | Thành thạo %d" % [shown,"P2 "+str(overlay.shape) if not overlay.is_empty() else "D4 fallback",int(sk.grade),int(sk.level),int(store.state.owned[id].skill_mastery.get(skill_id,0))],16)
-		name_label.tooltip_text=shown+" • "+str(overlay.get("shape",reg.p2_fallback.get(skill_id,"D4")))
+		var name_label=label(row,"%s | Giai %d • Cấp %d • Thành thạo %d" % [shown,int(sk.grade),int(sk.level),int(store.state.owned[id].skill_mastery.get(skill_id,0))],16)
+		name_label.tooltip_text=shown
 		name_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		if not store.skill_allowed(reg,id,skill_id):
 			var trial_id=str(reg.names[skill_id].unlock_require.challenge_id)
@@ -1610,7 +1649,7 @@ func gear_craft_screen() -> void:
 	root.add_child(filters)
 	button(filters,"Trở về",func():gear_screen())
 	var query=LineEdit.new()
-	query.placeholder_text="Tên hoặc mã nhẫn cụ"
+	query.placeholder_text="Tìm tên nhẫn cụ"
 	query.text=gear_filter_query
 	query.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	filters.add_child(query)
@@ -1648,8 +1687,8 @@ func gear_craft_screen() -> void:
 		button(row,"Nguồn nguyên liệu",func():gear_material_screen(id))
 		if int(def.quality)==1:
 			var q=store.starter_gear_cost(reg,id)
-			var early=button(row,"DEV nhập môn • 180 Ryo",func():gear_screen("Đã chế Q1 nhập môn" if not store.craft_gear(reg,id,true).is_empty() else "Chưa đủ điều kiện"))
-			early.tooltip_text="HQ2, Học viện; "+("3 gỗ + 2 quặng sắt" if def.craft.building_id=="BLD-017" else "3 gỗ + 2 chakra")
+			var early=button(row,"Gói trang bị khởi đầu • 180 Ryo",func():gear_screen("Đã chế trang bị khởi đầu" if not store.craft_gear(reg,id,true).is_empty() else "Chưa đủ điều kiện"))
+			early.tooltip_text="Tổng bộ cấp 2, Học viện; "+("3 gỗ + 2 quặng sắt" if def.craft.building_id=="BLD-017" else "3 gỗ + 2 chakra")
 			early.disabled=Village.level(store.state,"BLD-001")<2 or Village.level(store.state,"BLD-002")==0 or not store.has_cost(q)
 
 func gear_detail(id: String,message: String="") -> void:
@@ -1704,20 +1743,50 @@ func salvage_confirm_screen(id:String) -> void:
 	button(root,"Hủy",func():gear_detail(id))
 
 func awakening_screen(id: String,message: String="") -> void:
-	open_screen("ninja_detail")
+	open_screen("awakening")
 	var p=store.state.owned[id]
-	label(root,"THỨC TỈNH • "+str(reg.ninjas[id].name_vi),30)
-	label(root,"Phẩm %s | Thành thạo %d | Thiên phú %s" % [p.quality,store.total_mastery(p),p.get("talent","")],18)
-	label(root,message,18)
+	var portrait_path="portraits/"+id+".png"
+	if art.texture(portrait_path)==null:portrait_path="characters/"+id+".png"
+	product_art_header(root,portrait_path,"THỨC TỈNH • "+str(reg.ninjas[id].name_vi),"Phẩm %s • Thành thạo %d • Thiên phú %s" % [p.quality,store.total_mastery(p),p.get("talent","")],74)
+	if not message.is_empty():label(root,message,16)
 	if int(p.quality)<8:
 		var rule=reg.growth.quality_upgrade_steps[int(p.quality)-1]
-		label(root,"Phẩm kế: cảnh %d • thành thạo %d • mảnh %d/%d • %s" % [int(rule.min_realm),int(rule.min_mastery),int(p.shards),int(rule.shards),cost_text(rule.resources)],16)
-	button(root,"Thử thách phẩm chất",func():awakening_screen(id,"Thắng thử thách" if store.quality_trial(reg,id) else "Chưa đủ điều kiện hoặc chưa thắng"))
-	button(root,"Tiến hóa phẩm chất",func():awakening_screen(id,"Đã tiến hóa" if store.evolve_quality(reg,id) else "Chưa đủ điều kiện"))
+		var quality=PanelContainer.new()
+		quality.add_theme_stylebox_override("panel",combat_panel(Color("#26342f"),Color("#ba9b63"),8))
+		root.add_child(quality)
+		var quality_body=VBoxContainer.new()
+		quality.add_child(quality_body)
+		label(quality_body,"TIẾN HÓA PHẨM CHẤT",19).modulate=Color("#f5d39a")
+		label(quality_body,"Cảnh %d • thành thạo %d • mảnh %d/%d • %s" % [int(rule.min_realm),int(rule.min_mastery),int(p.shards),int(rule.shards),cost_text(rule.resources)],15)
+		var resources={}
+		for item in rule.resources:resources[str(item.resource_id)]=int(item.qty)
+		var quality_actions=HBoxContainer.new()
+		quality_body.add_child(quality_actions)
+		var trial=button(quality_actions,"Thử thách",func():awakening_screen(id,"Thắng thử thách" if store.quality_trial(reg,id) else "Chưa đủ điều kiện hoặc chưa thắng"))
+		trial.disabled=int(p.realm)<int(rule.min_realm) or store.total_mastery(p)<int(rule.min_mastery) or p.quality_trials.has(str(p.quality))
+		var evolve=button(quality_actions,"Tiến hóa phẩm chất",func():awakening_screen(id,"Đã tiến hóa" if store.evolve_quality(reg,id) else "Chưa đủ điều kiện"))
+		evolve.disabled=int(p.realm)<int(rule.min_realm) or store.total_mastery(p)<int(rule.min_mastery) or not p.quality_trials.has(str(p.quality)) or int(p.shards)<int(rule.shards) or not store.has_cost(resources)
+	var form_rows=scroll_rows(root)
+	label(form_rows,"HÌNH THÁI • Mở bằng cảnh giới và tinh hoa; dùng trong trận theo điều kiện chiến đấu.",17)
 	for form_id in reg.ninjas[id].form_ids:
-		var b=button(root,str(reg.forms[form_id].name_vi)+" • mở khóa",func():awakening_screen(id,"Đã mở hình thái" if store.unlock_form(reg,id,form_id) else "Chưa đủ cảnh giới hoặc tinh hoa"))
-		b.disabled=form_id in p.forms
-	button(root,"Trở về",func():growth_detail(id))
+		var form=reg.forms[form_id]
+		var card=ui_card_row(form_rows,Color("#b29461"))
+		var details=VBoxContainer.new()
+		details.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		card.add_child(details)
+		label(details,str(form.name_vi),18).modulate=Color("#ffdda5")
+		var runtime=reg.p2_forms.get(form_id,{})
+		var mode=str(runtime.get("activation",{}).get("mode",reg.form_rules.get(form_id,{}).get("activation","skill_trigger")))
+		var mode_text="Tự kích hoạt theo kỹ năng" if mode=="skill_trigger" else "Có thể kích hoạt trong trận" if mode in ["manual_stance","hp_threshold_or_manual"] else "Kích hoạt theo điều kiện chiến đấu"
+		label(details,"Cảnh %d • %d %s • %s" % [int(form.unlock_realm),int(form.resource_count),reg.resources[form.require_resource].name_vi,mode_text],15)
+		if form_id in p.forms:
+			label(card,"ĐÃ MỞ",15).modulate=Color("#9fd38e")
+		else:
+			var cost={str(form.require_resource):int(form.resource_count)}
+			var unlock=button(card,"Mở hình thái",func():awakening_screen(id,"Đã mở hình thái" if store.unlock_form(reg,id,form_id) else "Chưa đủ cảnh giới hoặc tinh hoa"))
+			unlock.disabled=int(p.realm)<int(form.unlock_realm) or not store.has_cost(cost)
+			unlock.tooltip_text="Cần cảnh %d và %d %s" % [int(form.unlock_realm),int(form.resource_count),reg.resources[form.require_resource].name_vi]
+	button(root,"Về phát triển ninja",func():growth_detail(id))
 
 func village_screen(message: String="") -> void:
 	home_screen(message)
@@ -1744,7 +1813,7 @@ func inventory_screen() -> void:
 	var row=HBoxContainer.new()
 	root.add_child(row)
 	var search=LineEdit.new()
-	search.placeholder_text="Tìm tên tài nguyên hoặc mã"
+	search.placeholder_text="Tìm tên tài nguyên"
 	search.text=inventory_query
 	search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	row.add_child(search)
@@ -2077,7 +2146,7 @@ func world_screen(message: String="") -> void:
 			label(side,str(reg.resources[key].name_vi)+" • sản lượng bản đồ "+str(resource.yield_per_tick),16)
 			var q=World.harvest_quote(reg,store.state,selected_territory,key)
 			if not q.is_empty():
-				var b=button(side,"DEV thu 1 • "+str(q.remaining)+"s",func():world_screen("Đã thu" if store.harvest_territory(reg,selected_territory,key) else "Thiếu điều kiện"))
+				var b=button(side,"Thu hoạch ×1 • "+str(q.remaining)+"s",func():world_screen("Đã thu" if store.harvest_territory(reg,selected_territory,key) else "Thiếu điều kiện"))
 				b.disabled=not q.ready
 				b.tooltip_text=str(reg.buildings[q.building].name_vi)+" cấp "+str(q.level)+" và nhân lực"
 
@@ -2507,9 +2576,93 @@ func mission_detail(ninja: String,message: String="") -> void:
 			var trial=button(rows,text_value+" • đấu thử thách • hồi "+str(cooldown)+"s",func():mission_detail(ninja,"Đã thắng" if store.resource_trial(reg,ninja,resource) else "Chưa thắng / chưa đủ điều kiện"))
 			trial.disabled=not store.resource_trial_ready(reg,ninja,resource)
 
+func beast_detail(id: String,message: String="") -> void:
+	var rows=activity_rows("VĨ THÚ • "+str(reg.beasts[id].name),message,func():beast_screen())
+	var def=reg.beasts[id]
+	var req=def.capture_requires
+	var beast=store.state.beasts.get(id,{})
+	label(rows,"Trạng thái • "+("Đã thu phục" if not beast.is_empty() else "Chưa thu phục")+(" • Đã liên kết với "+str(reg.ninjas.get(str(beast.get("host","")),{}).get("name_vi","")) if not str(beast.get("host","")).is_empty() else (" • Chưa liên kết" if not beast.is_empty() else "")),18)
+	label(rows,"Thu phục: cảnh %d • %d %s • công trình %s" % [int(req.realm),int(req.seal_qty),reg.resources[req.seal_resource].name_vi,reg.buildings["BLD-027"].name_vi],17)
+	label(rows,"Trận thu phục tiêu %d ấn dù thắng hay thua. Liên kết thành công cần thêm %d ấn." % [int(req.seal_qty),int(req.seal_qty)],15)
+	button(rows,"Nguồn ấn thu phục",func():resource_detail(str(req.seal_resource)))
+	button(rows,"Điện Vĩ Thú",func():building_screen("BLD-027"))
+	var preferred=[]
+	for host in def.compatibility.preferred_host_ids:
+		var host_id=str(host)
+		preferred.append(host_id)
+		if not store.state.owned.has(host_id):
+			button(rows,"Chiêu mộ chủ thể phù hợp • "+str(reg.ninjas[host_id].name_vi),func():fragment_recruit_target(host_id))
+	if not beast.is_empty():
+		label(rows,"Cấp %d • XP %d/%d • Chủ thể %s" % [int(beast.level),int(beast.xp),ceili(100*pow(float(beast.level),1.6)),str(beast.host)],17)
+		button(rows,"Tu luyện • 1 "+str(reg.resources[def.training_resource].name_vi),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id) else "Thiếu tài nguyên"))
+		var qty=mini(100,int(store.state.inventory.get(def.training_resource,0)))
+		var bulk=button(rows,"Tu luyện ×"+str(qty),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id,qty) else "Thiếu tài nguyên"))
+		bulk.disabled=qty<=0
+		button(rows,"Nguồn tinh hoa",func():resource_detail(str(def.training_resource)))
+		if str(beast.get("host","" )).is_empty():
+			var bindable=[]
+			for host_id in preferred:
+				if store.state.owned.has(host_id) and str(store.state.owned[host_id].get("beast_id","" )).is_empty():bindable.append(host_id)
+			if bindable.is_empty():
+				label(rows,"Chưa có chủ thể tương thích tự do. Các chủ thể phù hợp hiển thị phía trên.",16)
+			else:
+				var host_picker=OptionButton.new()
+				host_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+				for host_id in bindable:
+					host_picker.add_item("%s • cảnh %d" % [reg.ninjas[host_id].name_vi,int(store.state.owned[host_id].realm)])
+					host_picker.set_item_metadata(host_picker.item_count-1,host_id)
+				var bind_index=bindable.find(str(beast_bind_host_id))
+				if bind_index<0:bind_index=0
+				host_picker.select(bind_index)
+				rows.add_child(host_picker)
+				var host_id=str(host_picker.get_selected_metadata())
+				var bind=button(rows,"LIÊN KẾT VỚI "+str(reg.ninjas[host_id].name_vi),func():beast_detail(id,"Đã liên kết" if store.bind_beast(reg,host_id,id) else store.beast_bind_reason(reg,host_id,id)))
+				bind.disabled=not store.beast_bind_ready(reg,host_id,id)
+				bind.tooltip_text=store.beast_bind_reason(reg,host_id,id)
+				host_picker.item_selected.connect(func(index):beast_bind_host_id=str(host_picker.get_item_metadata(index));beast_detail(id))
+	else:
+		var candidates=[]
+		for ninja in store.state.owned:
+			if store.beast_capture_ready(reg,str(ninja),id):candidates.append(str(ninja))
+		candidates.sort_custom(func(a,b):
+			var pa=store.state.owned[a]
+			var pb=store.state.owned[b]
+			if int(pa.realm)!=int(pb.realm):return int(pa.realm)>int(pb.realm)
+			if int(pa.level)!=int(pb.level):return int(pa.level)>int(pb.level)
+			return a<b)
+		if candidates.is_empty():
+			var reason="Chưa sở hữu ninja"
+			if not store.state.owned.is_empty():
+				var best=str(store.state.owned.keys()[0])
+				for ninja in store.state.owned:
+					if int(store.state.owned[ninja].realm)>int(store.state.owned[best].realm):best=str(ninja)
+				reason=store.beast_capture_reason(reg,best,id)
+			label(rows,"Chưa thể vào trận thu phục • "+reason,17)
+		else:
+			label(rows,"Ninja đủ điều kiện: %d • Chọn người tham chiến." % candidates.size(),16)
+			var capture_picker=OptionButton.new()
+			capture_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			for ninja in candidates:
+				capture_picker.add_item("%s • cấp %d • cảnh %d" % [reg.ninjas[ninja].name_vi,int(store.state.owned[ninja].level),int(store.state.owned[ninja].realm)])
+				capture_picker.set_item_metadata(capture_picker.item_count-1,ninja)
+			var candidate_index=candidates.find(str(beast_capture_candidate_id))
+			if candidate_index<0:candidate_index=0
+			capture_picker.select(candidate_index)
+			rows.add_child(capture_picker)
+			var ninja=str(capture_picker.get_selected_metadata())
+			var capture=button(rows,"BẮT ĐẦU TRẬN THU PHỤC",func():beast_detail(id,"Đã thu phục" if store.capture_beast(reg,ninja,id) else "Trận thu phục thất bại • ấn đã tiêu"))
+			capture.custom_minimum_size.y=52
+			capture_picker.item_selected.connect(func(index):beast_capture_candidate_id=str(capture_picker.get_item_metadata(index));beast_detail(id))
+
 func beast_screen(message: String="") -> void:
-	var rows=activity_rows("VĨ THÚ • 9",message,activities_screen)
+	var captured=store.state.beasts.size()
+	var rows=activity_rows("CỬU VĨ • "+str(captured)+" / 9 đã thu phục",message,activities_screen)
 	screen_id="beasts"
+	var linked=0
+	for id in store.state.beasts:
+		if not str(store.state.beasts[id].get("host","" )).is_empty():linked+=1
+	label(rows,"Liên kết "+str(linked)+" / 9 • Mỗi vĩ thú có chủ thể phù hợp riêng.",17)
+	label(rows,"Rèn đủ ấn, đưa ninja đạt cảnh giới yêu cầu vào trận thu phục, rồi phong ấn vào chủ thể tương thích.",16).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	button(rows,"Thông linh thú",contract_screen)
 	button(rows,"Huyết kế",bloodline_screen)
 	var grid=GridContainer.new()
@@ -2517,41 +2670,14 @@ func beast_screen(message: String="") -> void:
 	rows.add_child(grid)
 	for id in reg.beasts:
 		var b=store.state.beasts.get(id,{})
-		var tile=button(grid,"%s • %s\n%s" % [str(id).right(1)+" VĨ",reg.beasts[id].name,"Chưa thu phục" if b.is_empty() else "Cấp "+str(b.level)+" | "+str(b.host)],func():beast_detail(id))
+		var state_text="Chưa thu phục" if b.is_empty() else "Chưa liên kết" if str(b.get("host","" )).is_empty() else "Đã liên kết • "+str(reg.ninjas.get(str(b.host),{}).get("name_vi",""))
+		var tile=button(grid,"%s\n%s" % [reg.beasts[id].name,state_text],func():beast_detail(id))
 		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		tile.custom_minimum_size.y=105
+		tile.icon=art.texture("environment/buildings/BLD-027.png")
+		tile.expand_icon=true
+		tile.add_theme_constant_override("icon_max_width",72)
 		tile.add_theme_stylebox_override("normal",combat_panel(Color("#293632"),Color("#b69a64") if not b.is_empty() else Color("#5c6b5d"),9))
-
-func beast_detail(id: String,message: String="") -> void:
-	var rows=activity_rows("VĨ THÚ • "+str(reg.beasts[id].name),message,func():beast_screen())
-	var def=reg.beasts[id]
-	var req=def.capture_requires
-	label(rows,"Thu phục: cảnh %d • %d %s • công trình %s" % [int(req.realm),int(req.seal_qty),reg.resources[req.seal_resource].name_vi,reg.buildings["BLD-027"].name_vi],17)
-	label(rows,"Thử thu phục tiêu ấn kể cả khi thất bại. Chỉ phong ấn vào chủ thể tương thích đã duyệt.",15)
-	button(rows,"Nguồn ấn thu phục",func():resource_detail(str(req.seal_resource)))
-	button(rows,"Điện Vĩ Thú",func():building_screen("BLD-027"))
-	if store.state.beasts.has(id):
-		var beast=store.state.beasts[id]
-		label(rows,"Cấp %d • XP %d/%d • Chủ thể %s" % [int(beast.level),int(beast.xp),ceili(100*pow(float(beast.level),1.6)),str(beast.host)],17)
-		button(rows,"Tu luyện • 1 "+str(reg.resources[def.training_resource].name_vi),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id) else "Thiếu tài nguyên"))
-		var qty=mini(100,int(store.state.inventory.get(def.training_resource,0)))
-		var bulk=button(rows,"Tu luyện ×"+str(qty),func():beast_detail(id,"Đã tu luyện" if store.train_beast(reg,id,qty) else "Thiếu tài nguyên"))
-		bulk.disabled=qty<=0
-		button(rows,"Nguồn tinh hoa",func():resource_detail(str(def.training_resource)))
-		for host in def.compatibility.preferred_host_ids:
-			var reason=store.beast_bind_reason(reg,str(host),id)
-			label(rows,"Chủ thể tương thích: "+str(reg.ninjas[host].name_vi)+" • "+("Sẵn sàng" if reason=="" else reason),16)
-			if not store.state.owned.has(host):button(rows,"Mở chiêu mộ",recruit_screen)
-	for ninja in store.state.owned:
-		if store.state.beasts.has(id):
-			if not ninja in def.compatibility.preferred_host_ids:continue
-			var bind=button(rows,"Phong ấn vào "+str(reg.ninjas[ninja].name_vi),func():beast_detail(id,"Đã phong ấn" if store.bind_beast(reg,ninja,id) else "Không tương thích / thiếu ấn"))
-			bind.disabled=not store.beast_bind_ready(reg,ninja,id)
-			bind.tooltip_text=store.beast_bind_reason(reg,ninja,id)
-		else:
-			var capture=button(rows,"Thử thu phục với "+str(reg.ninjas[ninja].name_vi)+" • cảnh "+str(store.state.owned[ninja].realm),func():beast_detail(id,"Đã thu phục" if store.capture_beast(reg,ninja,id) else "Không thắng / thiếu điều kiện"))
-			capture.disabled=not store.beast_capture_ready(reg,ninja,id)
-			capture.tooltip_text=store.beast_capture_reason(reg,ninja,id)
 
 func contract_screen(message: String="") -> void:
 	var rows=activity_rows("THÔNG LINH THÚ • 11",message,activities_screen)
@@ -2564,16 +2690,43 @@ func contract_detail(id: String,message: String="") -> void:
 	var def=reg.contracts[id]
 	if not store.state.summon_contracts.has(id):
 		label(rows,"Cần %d %s • %s" % [int(def.contract_qty),reg.resources[def.contract_resource].name_vi,reg.buildings["BLD-026"].name_vi],17)
-		button(rows,"Ký khế ước",func():contract_detail(id,"Đã ký" if store.make_contract(reg,id) else "Thiếu vật liệu / công trình"))
-		return
-	var contract=store.state.summon_contracts[id]
-	label(rows,"Cấp %d • Chủ: %s" % [int(contract.level),str(contract.owner)],17)
-	if str(contract.owner)!="":button(rows,"Thu hồi khế ước",func():contract_detail(id,"Đã thu hồi" if store.unassign_contract(id) else "Không thể thu hồi"))
-	button(rows,"Tăng cấp • %d Ryo" % store.contract_training_cost(id),func():contract_detail(id,"Đã tăng cấp" if store.train_contract(id) else "Thiếu Ryo"))
-	button(rows,"+5 cấp • %d Ryo" % store.contract_training_cost(id,5),func():contract_detail(id,"Đã tăng cấp" if store.train_contract(id,5) else "Thiếu Ryo"))
+	else:
+		var contract=store.state.summon_contracts[id]
+		label(rows,"Cấp %d • Chủ: %s" % [int(contract.level),str(contract.owner)],17)
+		if str(contract.owner)!="":
+			button(rows,"Thu hồi chủ thể",func():contract_detail(id,"Đã thu hồi" if store.unassign_contract(id) else "Không thể thu hồi"))
+		var training=button(rows,"Tăng cấp • %d Ryo" % store.contract_training_cost(id),func():contract_detail(id,"Đã tăng cấp" if store.train_contract(id) else "Thiếu Ryo"))
+		training.disabled=str(contract.owner)==""
+		var bulk=button(rows,"Tăng 5 cấp • %d Ryo" % store.contract_training_cost(id,5),func():contract_detail(id,"Đã tăng cấp" if store.train_contract(id,5) else "Thiếu Ryo"))
+		bulk.disabled=str(contract.owner)==""
+	var eligible=[]
 	for ninja in store.state.owned:
-		var assign_button=button(rows,"Gán "+str(reg.ninjas[ninja].name_vi),func():contract_detail(id,"Đã gán" if store.assign_contract(id,ninja) else "Đã có chủ / đã có khế ước"))
-		assign_button.disabled=str(contract.owner)!="" or str(store.state.owned[ninja].summon_contract)!=""
+		if str(store.state.owned[ninja].get("summon_contract",""))!="":continue
+		eligible.append(str(ninja))
+	if eligible.is_empty():
+		label(rows,"Chưa có ninja khả dụng để làm chủ khế ước.",17)
+		button(rows,"Chiêu mộ ninja",recruit_screen)
+	else:
+		var picker=OptionButton.new()
+		picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		for ninja in eligible:
+			picker.add_item("%s • cấp %d" % [reg.ninjas[ninja].name_vi,int(store.state.owned[ninja].level)])
+			picker.set_item_metadata(picker.item_count-1,ninja)
+		var selected=eligible.find(contract_owner_selected_id)
+		if selected<0:selected=0
+		picker.select(selected)
+		rows.add_child(picker)
+		var owner_id=str(picker.get_selected_metadata())
+		var assign=button(rows,"GÁN VÀO "+str(reg.ninjas[owner_id].name_vi),func():
+			if store.state.summon_contracts.has(id):
+				contract_detail(id,"Đã gán" if store.assign_contract(id,owner_id) else "Đã có chủ / đã gán khế ước")
+			else:
+				var made=store.make_contract(reg,id)
+				var assigned=made and store.assign_contract(id,owner_id)
+				contract_detail(id,"Đã ký và gán" if assigned else "Thiếu vật liệu / công trình hoặc chủ thể đã có khế ước")
+		)
+		assign.disabled=not store.state.summon_contracts.has(id) and (Village.level(store.state,"BLD-026")==0 or int(store.state.inventory.get(str(def.contract_resource),0))<int(def.contract_qty))
+		picker.item_selected.connect(func(index):contract_owner_selected_id=str(picker.get_item_metadata(index));contract_detail(id))
 
 func bloodline_screen(message: String="") -> void:
 	var rows=activity_rows("HUYẾT KẾ VÀ ĐỒNG THUẬT",message,activities_screen)
@@ -2683,22 +2836,34 @@ func squad_menu(message: String="") -> void:
 	button(rows,"Đội phòng thủ • "+str(store.state.home_defense.size())+"/6",func():squad_detail("defense"))
 	for key in store.state.world_squads:
 		var squad=store.state.world_squads[key]
-		button(rows,"%s • %s • %d/6" % [key,reg.territories[squad.location].name_vi,squad.team.size()],func():squad_detail(key))
+		button(rows,"%s • %s • %d/6" % [squad_display_name(key),reg.territories[squad.location].name_vi,squad.team.size()],func():squad_detail(key))
 	for id in store.state.faction_states:
 		if id=="FAC-009":continue
 		var npc=store.state.faction_states[id]
 		label(rows,"%s • Sản xuất %d | Phòng thủ %d | Huấn luyện %d" % [reg.factions[id].name_vi,int(npc.infrastructure.production),int(npc.infrastructure.defense),int(npc.infrastructure.training)],17)
 
 func squad_detail(key: String,message: String="") -> void:
-	var rows=activity_rows("ĐỘI "+key,message,func():squad_menu())
+	var rows=activity_rows(squad_display_name(key),message,func():squad_menu())
 	var roster=store.state.home_defense if key=="defense" else store.state.world_squads[key].team
-	button(rows,"Bố trận 3×3 • "+key,func():squad_formation_screen(key))
+	button(rows,"Bố trận 3×3",func():squad_formation_screen(key))
+	var filter=HBoxContainer.new()
+	rows.add_child(filter)
+	var search=LineEdit.new()
+	search.placeholder_text="Tìm ninja cho đội"
+	search.text=squad_filter_query
+	search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	filter.add_child(search)
+	button(filter,"Tìm",func():squad_filter_query=search.text;squad_detail(key))
+	var found=0
 	for id in store.state.owned:
+		if not squad_filter_query.is_empty() and not str(reg.ninjas[id].name_vi).to_lower().contains(squad_filter_query.to_lower()):continue
+		found+=1
 		button(rows,("✓ " if id in roster else "+ ")+str(reg.ninjas[id].name_vi),func():
 			var next=roster.duplicate()
 			if id in next:next.erase(id)
 			elif next.size()<6:next.append(id)
 			squad_detail(key,"Đã lưu đội" if store.set_world_squad(key,next) else "Ninja đã ở đội khác hoặc đội đang triển khai"))
+	if found==0:label(rows,"Không tìm thấy ninja theo tên này.",16)
 	if key=="defense":return
 	var squad=store.state.world_squads[key]
 	if not squad.travel.is_empty():
@@ -2773,14 +2938,14 @@ func open_screen(id: String) -> void:
 	header.visible=id!="battle"
 	navigation.visible=id=="home"
 	scene_back.visible=id!="battle" and id!="home"
-	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png"}
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
-	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","skill_tree":"Nhẫn thuật","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
+	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","awakening":"Thức tỉnh","skill_tree":"Nhẫn thuật","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
 	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
-	section.merge({"skill":"Ninja","passive":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu"},false)
+	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu"},false)
 	if is_instance_valid(e4_section_caption):e4_section_caption.text=str(section.get(id,"Nhẫn giới")).to_upper()
 	for item in navigation.get_children():
 		if item is Button:
@@ -2814,39 +2979,20 @@ func home_screen(message: String="") -> void:
 	open_screen("home")
 	var title_row=HBoxContainer.new()
 	root.add_child(title_row)
-	var village_title=label(title_row,"LÀNG LÁ  /  Tổng bộ cấp "+str(Village.level(store.state,"BLD-001")),25)
+	var village_title=label(title_row,"LÀNG LÁ  •  Tổng bộ cấp "+str(Village.level(store.state,"BLD-001")),25)
 	village_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var built=0
 	for state_row in store.state.building_states.values():
 		if int(state_row.level)>0:built+=1
-	label(title_row,"Đã xây "+str(built)+"/30  •  Vàng: nâng cấp  •  Mờ: chưa xây",14)
+	label(title_row,str(built)+" công trình đã dựng",15)
 	var controls=HBoxContainer.new()
 	root.add_child(controls)
-	var notice=label(controls,message if not message.is_empty() else "Chọn công trình để tương tác",15)
+	var notice=label(controls,message if not message.is_empty() else "Chọn một khu vực trong làng để vào công trình.",15)
 	notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	button(controls,"Việc tiếp theo",journey_screen)
+	button(controls,"Tổng bộ",func():building_screen("BLD-001"))
 	button(controls,"Quản lý làng",village_hub)
-	var grid=GridContainer.new()
-	grid.columns=6
-	grid.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	root.add_child(grid)
-	for id in reg.buildings:
-		var b=store.state.building_states[id]
-		var detail="Cấp "+str(int(b.level)) if int(b.level)>0 else "Chưa xây • HQ "+str(int(reg.buildings[id].unlock_hq))
-		if not b.upgrade.is_empty():detail="Xây: "+str(int(b.upgrade.remaining))+"s"
-		var tile=button(grid,str(reg.buildings[id].name_vi)+"\n"+detail,func():building_screen(id))
-		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		tile.size_flags_vertical=Control.SIZE_EXPAND_FILL
-		tile.custom_minimum_size.y=56
-		var icon=art.texture("environment/buildings/"+id+".png")
-		if icon!=null:
-			tile.icon=icon
-			tile.expand_icon=true
-			tile.add_theme_constant_override("icon_max_width",58)
-		if int(b.level)==0:tile.modulate=Color("#a4b2ba")
-	# R11 review pack is optional; original grid remains if a marker is unavailable.
-	var mapped=village_map.apply(self)
-	if not mapped:label(root,"Bản đồ đang dùng danh sách dự phòng.",13)
+	village_map.apply_hub(self)
 
 func hub_grid(title_text:String,subtitle:String,id:String) -> GridContainer:
 	open_screen(id)
@@ -2859,31 +3005,142 @@ func hub_grid(title_text:String,subtitle:String,id:String) -> GridContainer:
 	return grid
 
 func ninja_hub() -> void:
-	var grid=hub_grid("NINJA","Quản lý và phát triển đội ninja.","ninja_hub")
-	grid.columns=3
-	activity_tile(grid,"Danh sách ninja","Xem ninja, chỉ số, kỹ năng và trang bị.",growth_screen, "portraits/NIN-001.png")
-	activity_tile(grid,"Bố trận","Sắp xếp đội hình 3 × 3.",roster, "environment/buildings/BLD-003.png")
-	activity_tile(grid,"Chiêu mộ","Tìm kiếm đồng đội mới.",recruit_screen, "environment/buildings/BLD-010.png")
-	activity_tile(grid,"Vĩ Thú","Thu phục và phát triển vĩ thú.",beast_screen, "environment/buildings/BLD-027.png")
-	activity_tile(grid,"Huyết kế và đồng thuật","Phát triển sức mạnh đặc trưng.",bloodline_screen, "environment/buildings/BLD-008.png")
-	activity_tile(grid,"Thông linh thú","Quản lý khế ước thông linh.",contract_screen, "environment/buildings/BLD-026.png")
+	open_screen("ninja_hub")
+	label(root,"ĐỒNG ĐỘI CỦA BẠN",27)
+	var content=HBoxContainer.new()
+	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation",16)
+	root.add_child(content)
+	var featured=PanelContainer.new()
+	featured.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.32,245,380)
+	featured.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	featured.add_theme_stylebox_override("panel",combat_panel(Color(0.06,0.10,0.14,0.78),Color("#c5a56c"),12))
+	content.add_child(featured)
+	var hero=VBoxContainer.new()
+	hero.alignment=BoxContainer.ALIGNMENT_CENTER
+	hero.add_theme_constant_override("separation",6)
+	featured.add_child(hero)
+	var lead=str(store.state.team[0]) if not store.state.team.is_empty() else "NIN-001"
+	var portrait=TextureRect.new()
+	portrait.texture=art.texture("portraits/"+lead+".png")
+	if portrait.texture==null:portrait.texture=art.texture("characters/"+lead+".png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.custom_minimum_size.y=240
+	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	hero.add_child(portrait)
+	var lead_name=label(hero,str(reg.ninjas[lead].name_vi),24)
+	lead_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	lead_name.modulate=quality_color(int(store.state.owned[lead].quality))
+	var status_line=label(hero,"%d / 144 đồng đội  •  Đội hình %d / 6" % [store.state.owned.size(),store.state.team.size()],15)
+	status_line.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var primary=button(hero,"Danh sách ninja",growth_screen)
+	primary.custom_minimum_size.y=52
+	primary.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	primary.add_theme_font_size_override("font_size",20)
+	button(hero,"Bố trận",roster).size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var locations=GridContainer.new()
+	locations.columns=2
+	locations.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	locations.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	locations.add_theme_constant_override("h_separation",10)
+	locations.add_theme_constant_override("v_separation",10)
+	content.add_child(locations)
+	activity_tile(locations,"Chiêu mộ","Tìm kiếm đồng đội mới.",recruit_screen,"environment/buildings/BLD-010.png")
+	activity_tile(locations,"Vĩ Thú","Thu phục và phát triển chín vĩ thú.",beast_screen,"environment/buildings/BLD-027.png")
+	activity_tile(locations,"Huyết kế","Phát triển sức mạnh đặc trưng.",bloodline_screen,"environment/buildings/BLD-008.png")
+	activity_tile(locations,"Thông linh thú","Quản lý các khế ước triệu hồi.",contract_screen,"environment/buildings/BLD-026.png")
 
 func adventure_hub() -> void:
-	var grid=hub_grid("PHIÊU LƯU","Chọn một hành trình.","adventure_hub")
-	grid.columns=2
-	activity_tile(grid,"Cốt truyện","Tiến vào các ải chính.",campaign, "portraits/NIN-002.png")
-	activity_tile(grid,"Nhiệm vụ","Mục tiêu và phần thưởng.",quest_screen, "environment/buildings/BLD-022.png")
-	activity_tile(grid,"Hoạt động","Phó bản, tháp và thử thách.",activities_screen, "environment/buildings/BLD-024.png")
-	activity_tile(grid,"Nhiệm vụ tuần","Theo dõi các mốc trong tuần.",weekly_screen, "environment/buildings/BLD-023.png")
+	open_screen("adventure_hub")
+	label(root,"HÀNH TRÌNH NHẪN GIẢ",27)
+	var content=HBoxContainer.new()
+	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation",16)
+	root.add_child(content)
+	var story=PanelContainer.new()
+	story.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	story.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	story.add_theme_stylebox_override("panel",combat_panel(Color(0.06,0.10,0.14,0.78),Color("#c5a56c"),12))
+	content.add_child(story)
+	var feature=HBoxContainer.new()
+	feature.add_theme_constant_override("separation",12)
+	story.add_child(feature)
+	var portrait=TextureRect.new()
+	portrait.texture=art.texture("portraits/NIN-002.png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.18,135,230)
+	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	feature.add_child(portrait)
+	var story_info=VBoxContainer.new()
+	story_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	story_info.alignment=BoxContainer.ALIGNMENT_CENTER
+	feature.add_child(story_info)
+	label(story_info,"CỐT TRUYỆN",16).modulate=Color("#e9c477")
+	label(story_info,"Tiến về phía trước",27)
+	label(story_info,"Chọn ải, đưa đội hình ra trận và nhận thưởng lần đầu.",17).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var story_button=button(story_info,"Cốt truyện",campaign)
+	story_button.custom_minimum_size.y=54
+	story_button.add_theme_font_size_override("font_size",20)
+	var side=VBoxContainer.new()
+	side.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.27,230,340)
+	side.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation",8)
+	content.add_child(side)
+	activity_tile(side,"Hoạt động","Phó bản, tháp và thử thách.",activities_screen,"environment/buildings/BLD-024.png")
+	activity_tile(side,"Nhiệm vụ","Mục tiêu và phần thưởng.",quest_screen,"environment/buildings/BLD-022.png")
+	activity_tile(side,"Nhiệm vụ tuần","Theo dõi phần thưởng tuần.",weekly_screen,"environment/buildings/BLD-023.png")
+
+func village_district(index:int) -> void:
+	village_district_index=clampi(index,0,VillageMap.DISTRICTS.size()-1)
+	village_hub()
 
 func village_hub(message:String="") -> void:
-	var grid=hub_grid("QUẢN LÝ LÀNG",message if not message.is_empty() else "Điều phối phát triển làng Lá.","village_hub")
-	grid.columns=3
-	activity_tile(grid,"Sản xuất","Điều phối nhân lực và hàng đợi.",production_center, "environment/buildings/BLD-017.png")
-	activity_tile(grid,"Chế tạo","Xem và thực hiện công thức.",craft_screen, "environment/buildings/BLD-019.png")
-	activity_tile(grid,"Nhận thưởng chờ","Nhận tài nguyên đang chờ trong hộp thưởng.",reward_inbox_screen, "environment/buildings/BLD-020.png")
-	activity_tile(grid,"Làm mới","Cập nhật bản đồ làng.",menu, "environment/buildings/BLD-001.png")
-	if store.state.jobs.is_empty():activity_tile(grid,"Phân công khởi đầu","Thiết lập nhân lực sản xuất ban đầu.",func():village_hub("Đã phân công" if store.setup_starter_jobs(reg) else "Lỗi lưu"))
+	open_screen("village_hub")
+	var districts=VillageMap.DISTRICTS
+	var district=districts[village_district_index]
+	var title_row=HBoxContainer.new()
+	root.add_child(title_row)
+	var heading=label(title_row,str(district[0]).to_upper(),27)
+	heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	label(title_row,"Khu vực làng Lá",15)
+	if not message.is_empty():label(root,message,16)
+	var districts_row=HBoxContainer.new()
+	districts_row.add_theme_constant_override("separation",5)
+	root.add_child(districts_row)
+	for i in range(districts.size()):
+		var tab=button(districts_row,str(districts[i][0]),func():village_district(i))
+		tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		tab.disabled=i==village_district_index
+	var place_grid=GridContainer.new()
+	place_grid.columns=3
+	place_grid.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	place_grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	place_grid.add_theme_constant_override("h_separation",10)
+	place_grid.add_theme_constant_override("v_separation",10)
+	root.add_child(place_grid)
+	for id in district[1]:
+		var state_row=store.state.building_states[id]
+		var place_state="Cấp "+str(int(state_row.level)) if int(state_row.level)>0 else "Chưa dựng • Tổng bộ "+str(int(reg.buildings[id].unlock_hq))
+		if not state_row.upgrade.is_empty():place_state="Đang thi công"
+		var place=button(place_grid,str(reg.buildings[id].name_vi)+"\n"+place_state,func():building_screen(id))
+		place.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		place.size_flags_vertical=Control.SIZE_EXPAND_FILL
+		place.custom_minimum_size.y=112
+		place.icon=art.texture("environment/buildings/"+id+".png")
+		place.expand_icon=true
+		place.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
+		place.add_theme_constant_override("icon_max_width",82)
+		place.add_theme_font_size_override("font_size",16)
+		place.add_theme_stylebox_override("normal",combat_panel(Color("#263832"),Color("#b69a64"),9))
+	var actions=HBoxContainer.new()
+	actions.add_theme_constant_override("separation",6)
+	root.add_child(actions)
+	button(actions,"Sản xuất",production_center)
+	button(actions,"Chế tạo",craft_screen)
+	button(actions,"Thưởng chờ · "+str(store.state.reward_inbox.size()),reward_inbox_screen)
+	if store.state.jobs.is_empty():button(actions,"Phân công khởi đầu",func():village_hub("Đã phân công" if store.setup_starter_jobs(reg) else "Chưa đủ nhân lực"))
 
 
 func quality_color(q: int) -> Color:
@@ -3000,43 +3257,107 @@ func recruit_rates_screen() -> void:
 
 var fragment_query=""
 var fragment_filter=0
+var fragment_selected_id=""
+func fragment_recruit_target(id:String) -> void:
+	fragment_query=""
+	fragment_filter=0
+	fragment_selected_id=id
+	fragment_recruit_screen()
+
 func fragment_recruit_screen(message:String="") -> void:
 	open_screen("recruit")
-	label(root,"THU THẬP MẢNH NINJA",26)
-	label(root,"Đổi mảnh sao + Ryo lấy mảnh mục tiêu • Tổng bộ 5 + Điện thức tỉnh • Tỷ lệ đổi thử nghiệm",15)
+	var collected=store.state.owned.size()
+	label(root,"TÌM ĐỒNG ĐỘI",28)
+	label(root,"Chọn một ninja còn thiếu để xem tiến độ chiêu mộ mục tiêu • "+str(collected)+" / 144 đã sở hữu",16)
 	if not message.is_empty():label(root,message,16)
 	var filter=HBoxContainer.new()
 	root.add_child(filter)
 	var query=LineEdit.new()
-	query.placeholder_text="Tìm ninja chưa sở hữu"
+	query.placeholder_text="Tìm tên ninja"
 	query.text=fragment_query
 	query.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	filter.add_child(query)
 	var tiers=OptionButton.new()
-	tiers.add_item("Mọi phẩm")
-	for q in range(1,9):tiers.add_item(str(reg.recruit.pool[q-1].label))
+	tiers.add_item("Mọi phẩm chất")
+	for q in range(1,9):tiers.add_item("Phẩm "+str(reg.recruit.pool[q-1].label))
 	tiers.select(fragment_filter)
 	filter.add_child(tiers)
-	button(filter,"Lọc",func():fragment_query=query.text;fragment_filter=tiers.selected;fragment_recruit_screen())
-	var rows=scroll_rows(root)
+	var options=OptionButton.new()
+	options.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	filter.add_child(options)
+	var candidates=[]
 	for id in reg.ninjas:
 		if store.state.owned.has(id):continue
 		var n=reg.ninjas[id]
 		if fragment_filter>0 and int(n.initial_quality)!=fragment_filter:continue
 		if not fragment_query.is_empty() and not str(n.name_vi).to_lower().contains(fragment_query.to_lower()):continue
-		var q=store.fragment_unlock_quote(reg,id)
-		var row=ui_card_row(rows,quality_color(int(q.quality)).darkened(0.25))
-		var title=label(row,"%s • %d/%d mảnh"%[n.name_vi,int(q.stock),int(q.need)],16)
-		title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		if q.ready:
-			button(row,"Chiêu mộ bằng mảnh",func():fragment_recruit_screen("Đã chiêu mộ" if store.unlock_by_fragments(reg,id) else "Lỗi lưu"))
-		else:
-			var qty=mini(20,int(q.need)-int(q.stock))
-			var cost={}
-			for k in q.cost:cost[k]=int(q.cost[k])*qty
-			var buy=button(row,"Đổi %d mảnh • %d sao / %d Ryo"%[qty,int(cost["RES-134"]),int(cost["RES-001"])],func():fragment_recruit_screen("Đã đổi mảnh" if store.buy_target_fragments(reg,id,qty) else "Chưa đủ điều kiện"))
-			buy.disabled=not q.gate or not store.has_cost(cost)
-	button(root,"Trở về",recruit_screen)
+		candidates.append(id)
+		var index=options.item_count
+		options.add_item(str(n.name_vi)+" • "+str(reg.recruit.pool[int(n.initial_quality)-1].label))
+		options.set_item_metadata(index,id)
+	if candidates.is_empty():
+		label(root,"Không còn ninja phù hợp với bộ lọc này.",19)
+		button(root,"Chiêu mộ",recruit_screen)
+		return
+	if not fragment_selected_id in candidates:fragment_selected_id=str(candidates[0])
+	options.select(candidates.find(fragment_selected_id))
+	query.text_submitted.connect(func(value):fragment_query=value;fragment_filter=tiers.selected;fragment_recruit_screen())
+	button(filter,"Lọc",func():fragment_query=query.text;fragment_filter=tiers.selected;fragment_selected_id="";fragment_recruit_screen())
+	options.item_selected.connect(func(index):fragment_selected_id=str(options.get_item_metadata(index));fragment_recruit_screen())
+	var detail=HBoxContainer.new()
+	detail.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	detail.add_theme_constant_override("separation",16)
+	root.add_child(detail)
+	var portrait_stage=PanelContainer.new()
+	portrait_stage.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.31,240,390)
+	portrait_stage.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	portrait_stage.add_theme_stylebox_override("panel",combat_panel(Color(0.06,0.10,0.14,0.78),Color("#bd9d64"),12))
+	detail.add_child(portrait_stage)
+	var hero=VBoxContainer.new()
+	hero.alignment=BoxContainer.ALIGNMENT_CENTER
+	hero.add_theme_constant_override("separation",8)
+	portrait_stage.add_child(hero)
+	var portrait=TextureRect.new()
+	portrait.texture=art.texture("portraits/"+fragment_selected_id+".png")
+	if portrait.texture==null:portrait.texture=art.texture("characters/"+fragment_selected_id+".png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.custom_minimum_size.y=300
+	portrait.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	hero.add_child(portrait)
+	var ninja=reg.ninjas[fragment_selected_id]
+	var quote=store.fragment_unlock_quote(reg,fragment_selected_id)
+	var name_label=label(hero,str(ninja.name_vi),24)
+	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	name_label.modulate=quality_color(int(quote.quality))
+	var shards=ProgressBar.new()
+	shards.max_value=int(quote.need)
+	shards.value=int(quote.stock)
+	shards.show_percentage=false
+	hero.add_child(shards)
+	label(hero,"Mảnh mục tiêu %d / %d" % [int(quote.stock),int(quote.need)],16).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var actions=VBoxContainer.new()
+	actions.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	actions.alignment=BoxContainer.ALIGNMENT_CENTER
+	detail.add_child(actions)
+	if quote.ready:
+		var unlock=button(actions,"CHIÊU MỘ %s" % str(ninja.name_vi),func():fragment_recruit_screen("Đã chiêu mộ" if store.unlock_by_fragments(reg,fragment_selected_id) else "Chưa đủ điều kiện"))
+		unlock.custom_minimum_size.y=56
+		unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	else:
+		var qty=mini(20,int(quote.need)-int(quote.stock))
+		var cost={}
+		for key in quote.cost:cost[key]=int(quote.cost[key])*qty
+		var ryo=button(actions,"ĐỔI MẢNH • %d SAO • %d RYO" % [int(cost["RES-134"]),int(cost["RES-001"])],func():fragment_recruit_screen("Đã đổi mảnh" if store.buy_target_fragments(reg,fragment_selected_id,qty) else "Chưa đủ điều kiện"))
+		ryo.custom_minimum_size.y=56
+		ryo.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		ryo.disabled=not quote.gate or not store.has_cost(cost)
+		if not quote.gate:label(actions,"Cần Tổng bộ cấp 5 và Điện thức tỉnh.",16)
+		else:journey_shortages(actions,Journey.missing(store.state,cost))
+		button(actions,"Nguồn mảnh sao",func():resource_detail("RES-134"))
+		label(actions,"Mỗi ninja cần %d mảnh để gia nhập. Thưởng ải, thí luyện và nhiệm vụ cung cấp nguyên liệu." % int(quote.need),17).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button(actions,"Chiêu mộ thông thường",recruit_screen)
+	button(actions,"Trở về danh sách ninja",growth_screen)
 
 func recruit_screen(message: String="") -> void:
 	open_screen("recruit")
@@ -3071,7 +3392,7 @@ func recruit_screen(message: String="") -> void:
 		var title=label(tile,str(reg.ninjas[id].name_vi),14)
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		title.modulate=quality_color(int(reg.ninjas[id].initial_quality))
-	label(content,"CHIÊU MỘ NHẪN GIỚI • Một quỹ 144 ninja",22).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	label(content,"BỘ SƯU TẬP • %d / 144 ninja" % store.state.owned.size(),22).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	label(content,"Ngọc: %d • Tổng lượt: %d • Lượt kế tiếp tối thiểu %s"%[int(store.state.inventory.get("RES-002",0)),int(store.state.draws),reg.recruit.pool[store.next_draw_floor()-1].label],18).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var pity=HBoxContainer.new()
 	content.add_child(pity)
@@ -3149,12 +3470,13 @@ func resource_detail(id: String,message: String="") -> void:
 		sell.disabled=qty<=0
 	var order=store.merchant_quote(reg,id)
 	if not order.is_empty():
-		var order_button=button(rows,"Đơn thương hội DEV: %d vật phẩm → %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
+		var order_button=button(rows,"Lệnh thương hội: %d vật phẩm → %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
 		order_button.disabled=not order.ready
 		order_button.tooltip_text="Chỉ bán phần vượt 80% kho; tối đa 10% sức chứa mỗi đơn."
 	for source in reg.supply:
 		if source.resource_id==id:
-			label(rows,"Nguồn: "+str(source.source_type)+" • HQ "+str(source.source_min_hq)+" • "+str(source.base_yield)+" / "+str(source.period_seconds)+"s",17)
+			var source_names={"trial":"Thí luyện cá nhân","bloodline_trial":"Thử thách huyết kế","mission":"Nhiệm vụ ninja","mission_or_library":"Nhiệm vụ hoặc Thư viện","territory":"Sản xuất tại lãnh địa","boss_or_contract":"Boss hoặc khế ước","recipe":"Chế tạo"}
+			label(rows,"Nguồn: "+str(source_names.get(str(source.source_type),"Hoạt động"))+" • Tổng bộ cấp "+str(source.source_min_hq)+" • "+str(source.base_yield)+" mỗi "+str(source.period_seconds)+" giây",17)
 			button(rows,"Mở "+str(reg.buildings[source.building_id].name_vi),func():building_screen(source.building_id))
 			if source.source_type in ["mission","mission_or_library","trial","bloodline_trial"]:
 				button(rows,"Chọn ninja thực hiện",mission_screen)
@@ -3178,7 +3500,7 @@ func resource_detail(id: String,message: String="") -> void:
 							button(rows,str(territory.name_vi)+(" • Đang kiểm soát" if own else " • Chưa kiểm soát"),func():selected_territory=territory_id;world_screen())
 				button(rows,"Mở nhẫn giới",func():world_screen())
 			if source.source_type=="boss_or_contract":
-				if id=="RES-148":label(rows,"DEV: thưởng boss khi có Khu thông linh hoặc Điện Vĩ Thú.",16)
+				if id=="RES-148":label(rows,"Thưởng từ Boss khi đã mở Khu Thông Linh hoặc Điện Vĩ Thú.",16)
 				button(rows,"Mở chiến dịch",campaign)
 				for stage_id in reg.stages:
 					if reg.stages[stage_id].boss_id!=null and store.state.cleared.has(stage_id):
@@ -3189,7 +3511,7 @@ func resource_detail(id: String,message: String="") -> void:
 		var q=World.harvest_quote(reg,store.state,str(territory.id),id)
 		if q.is_empty():continue
 		var target=str(territory.id)
-		button(rows,"DEV khai thác "+str(territory.name_vi)+" • "+("Sẵn sàng" if q.ready else "Cần xưởng / nhân lực / hồi"),func():selected_territory=target;world_screen())
+		button(rows,"Khai thác "+str(territory.name_vi)+" • "+("Sẵn sàng" if q.ready else "Cần xưởng / nhân lực / hồi"),func():selected_territory=target;world_screen())
 	for seller in ResourceGuide.sellers(reg,store.state,id):
 		var faction=str(seller.faction)
 		button(rows,"%s • kho %d • %d Ryo • %s" % [reg.factions[faction].name_vi,int(seller.stock),int(seller.price),"Có thể mua" if seller.accessible else "Cần giao thương"],func():faction_screen(faction))
@@ -3198,7 +3520,9 @@ func resource_detail(id: String,message: String="") -> void:
 		button(rows,"Phó bản: "+str(expedition.name)+" • thưởng thêm "+str(expedition.qty),func():expedition_detail(expedition_id))
 	var stage_ids=ResourceGuide.stage_sources(reg,id)
 	if not stage_ids.is_empty():
-		label(rows,"Phần thưởng ải: "+", ".join(PackedStringArray(stage_ids.slice(0,8)))+(" …" if stage_ids.size()>8 else ""),16)
+		var stage_names=[]
+		for stage_id in stage_ids.slice(0,8):stage_names.append(str(reg.stages[stage_id].name_vi))
+		label(rows,"Phần thưởng ải: "+", ".join(PackedStringArray(stage_names))+(" …" if stage_ids.size()>8 else ""),16)
 		for stage_id in stage_ids.slice(0,12):
 			var stage=reg.stages[stage_id]
 			var replay=button(rows,str(stage.name_vi)+" • "+stage_id,func():start_battle(stage))
@@ -3258,7 +3582,7 @@ func wiki_name(id:String,row:Dictionary) -> String:
 func wiki_screen() -> void:
 	open_screen("wiki")
 	label(root,"BÁCH KHOA NHẪN GIỚI",28)
-	label(root,"Dữ liệu game hiện tại • thông số thiết kế DEV, không phải canon.",16)
+	label(root,"Tra cứu Ninja, nhẫn thuật, trang bị và cách phát triển đội hình.",16)
 	var help_row=HBoxContainer.new()
 	root.add_child(help_row)
 	button(help_row,"Hướng dẫn chơi",player_guide_screen)
@@ -3273,7 +3597,7 @@ func wiki_screen() -> void:
 	category.select(wiki_category)
 	controls.add_child(category)
 	var query=LineEdit.new()
-	query.placeholder_text="Tìm theo tên hoặc mã"
+	query.placeholder_text="Tìm theo tên"
 	query.text=wiki_query
 	query.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	controls.add_child(query)
@@ -3300,7 +3624,7 @@ func wiki_screen() -> void:
 		rows.add_child(panel)
 		var line=HBoxContainer.new()
 		panel.add_child(line)
-		var name_label=label(line,wiki_name(key,db[key])+" • "+str(key),17)
+		var name_label=label(line,wiki_name(key,db[key]),17)
 		name_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		button(line,"Xem",func():wiki_detail(str(key)))
@@ -3335,7 +3659,7 @@ func wiki_detail(id:String) -> void:
 	if not db.has(id):wiki_screen();return
 	var row=db[id]
 	open_screen("wiki")
-	label(root,wiki_name(id,row)+" • "+id,26)
+	label(root,wiki_name(id,row),26)
 	var rows=scroll_rows(root)
 	match wiki_category:
 		0:
@@ -3351,17 +3675,23 @@ func wiki_detail(id:String) -> void:
 		1:
 			var skill=reg.p2_skills.get(id,reg.skills.get(id,{}))
 			if not skill.is_empty():
-				label(rows,"Thông số gốc trước tăng giai/cấp và nhánh tiến hóa",17)
-				label(rows,"Loại "+str(skill.get("kind",""))+" • Nguyên tố "+str(skill.get("element",""))+" • "+str(skill.get("shape","")),16)
+				var kind_names={"basic":"Đánh thường","auto":"Nhẫn thuật","ultimate":"Tuyệt kỹ"}
+				var element_names={"neutral":"Không thuộc tính","fire":"Hỏa","water":"Thủy","earth":"Thổ","wind":"Phong","lightning":"Lôi","wood":"Mộc","ice":"Băng","poison":"Độc","yin":"Âm","yang":"Dương","space":"Không gian","lava":"Dung độn","gravity":"Trọng lực","bone":"Cốt độn","explosion":"Bộc độn","sage":"Hiền nhân","boil":"Thủy độn","magnet":"Từ độn","dust":"Trần độn"}
+				label(rows,str(kind_names.get(str(skill.get("kind","")),"Nhẫn thuật"))+" • "+str(element_names.get(str(skill.get("element","")),"Nhẫn thuật")),16)
 				label(rows,"Chakra "+str(skill.get("chakra",0))+" • Hồi chiêu "+str(skill.get("cooldown_s",0))+"s • Tầm "+str(skill.get("range_m",0))+"m",16)
 				for effect in skill.get("effects",[]):
-					label(rows,str(effect.get("type",""))+" • "+str(effect.get("coefficient",""))+" • "+str(effect.get("status","")),16)
-				label(rows,"Adapter: "+("P2" if reg.p2_skills.has(id) else "D4 fallback • "+str(reg.p2_fallback.get(id,""))),15)
+					var effect_names={"damage":"Gây sát thương","apply_status":"Gây hiệu ứng","shield":"Tạo lá chắn","summon":"Thông linh","activate_form":"Kích hoạt hình thái","heal":"Hồi máu","cleanse":"Giải hiệu ứng","temporary_stance":"Tư thế chiến đấu","chakra_restore":"Hồi chakra","dash":"Lao tới","counter":"Phản đòn"}
+					var effect_text=str(effect_names.get(str(effect.get("type","")),"Hiệu ứng"))
+					if effect.has("coefficient"):effect_text+=" • hệ số "+str(effect.coefficient)
+					var status_id=str(effect.get("status",""))
+					if not status_id.is_empty():effect_text+=" • "+str(reg.status_catalog.get(status_id,{}).get("name_vi","Hiệu ứng"))
+					label(rows,effect_text,16)
 		2:
-			label(rows,"Nội tại P1 tham chiếu",18)
-			label(rows,"Kích hoạt: "+str(row.trigger.event)+" • Đối tượng: "+str(row.target.scope),16)
-			label(rows,"Hiệu ứng: "+str(row.effect.key)+" • Mở tại cảnh "+str(row.unlock.realm),16)
-			label(rows,"Nội tại đang hoàn thiện; xem cấu hình hiện tại trong Cài đặt.",16)
+			label(rows,"Nội tại • "+str(row.name_vi),18)
+			if str(row.effect.type) in ["stat_relative_bonus","stat_relative_penalty"]:
+				label(rows,"Tác dụng: "+("Tăng " if row.effect.type=="stat_relative_bonus" else "Giảm ")+stat_title(str(row.effect.key))+" %.1f%%" % (float(row.effect.base)*100.0),16)
+			else:label(rows,"Tác dụng phát huy theo điều kiện chiến đấu.",16)
+			label(rows,"Mở từ cảnh "+str(row.unlock.realm),16)
 		3:
 			label(rows,"Giai "+str(row.quality)+" • Vị trí "+str(row.slot_id)+" • "+str(row.base_stat)+" +"+str(row.base_value),18)
 			label(rows,"Nhóm thuộc tính phụ: "+str(row.affix_pool)+" • Ô khảm "+str(row.socket_count),16)
@@ -3371,8 +3701,7 @@ func wiki_detail(id:String) -> void:
 			label(rows,"Kho "+str(store.state.inventory.get(id,0))+" • Giá cơ sở "+str(row.base_price_ryo)+" Ryo",18)
 			button(rows,"Nguồn thu thập và công dụng",func():resource_detail(id))
 		5:
-			label(rows,"Tổng bộ yêu cầu "+str(row.unlock_hq)+" • Cấp tối đa "+str(row.max_level)+" • Hiện tại "+str(Village.level(store.state,id)),18)
-			label(rows,"Chức năng: "+str(row.function),16)
+			label(rows,"Tổng bộ yêu cầu cấp "+str(row.unlock_hq)+" • Cấp tối đa "+str(row.max_level)+" • Hiện tại "+str(Village.level(store.state,id)),18)
 			for recipe_id in row.recipe_ids:button(rows,str(reg.resources[reg.recipes[recipe_id].output.resource_id].name_vi),func():wiki_category=6;wiki_detail(recipe_id))
 			button(rows,"Quản lý công trình",func():building_screen(id))
 		6:
@@ -3380,7 +3709,8 @@ func wiki_detail(id:String) -> void:
 			wiki_cost(rows,row.inputs,"Nguyên liệu gốc (chưa tính tiết kiệm nghề)")
 			button(rows,"Mở xưởng",func():building_screen(row.building_id))
 		7:
-			label(rows,"Thể lực "+str(row.stamina_cost)+" • Tiền đề "+str(row.requires)+" • "+("Đã vượt" if store.state.cleared.has(id) else "Chưa vượt"),18)
+			var prerequisite="Bắt đầu hành trình" if row.requires==null else str(reg.stages.get(str(row.requires),{}).get("name_vi","Ải trước"))
+			label(rows,"Thể lực "+str(row.stamina_cost)+" • Mở sau "+prerequisite+" • "+("Đã vượt" if store.state.cleared.has(id) else "Chưa vượt"),18)
 			for npc_id in row.enemy_ids:
 				var npc=reg.npcs[npc_id]
 				label(rows,str(reg.ninjas[npc.template_ninja_id].name_vi)+" • Cấp "+str(npc.level),16)
@@ -3398,13 +3728,7 @@ func wiki_detail(id:String) -> void:
 			var rule=reg.stat_rules.get(id,{})
 			label(rows,"Nhóm "+str(row.get("group",""))+" • Đơn vị "+str(row.get("unit","")),18)
 			if rule.has("formula"):label(rows,str(rule.formula),16).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-			for key in ["base","weights","per_level","effect_cap_or_max_bonus"]:
-				if rule.has(key):label(rows,str(key)+": "+str(rule[key]),16).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-			if rule.get("effect_cap_or_max_bonus")!=null:
-				var sample={}
-				sample[id]=100
-				label(rows,"Hiệu quả = giới hạn × rating / (100 + rating). Ví dụ rating 100: "+str(Stats.effect(reg,sample,id))+" (đơn vị hiệu quả gốc).",16).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-			else:label(rows,"Chỉ số phẳng hoặc chưa có cap trong công thức hiện tại.",16)
+			label(rows,"Thuộc tính ảnh hưởng đến sức mạnh, phòng thủ hoặc khả năng hỗ trợ của ninja.",16)
 		10:
 			var form=reg.p2_forms.get(id,{})
 			label(rows,str(reg.ninjas[row.ninja_id].name_vi)+" • Mở cảnh "+str(row.unlock_realm),18)
@@ -3412,8 +3736,7 @@ func wiki_detail(id:String) -> void:
 			if not form.is_empty():
 				var activation=form.activation
 				label(rows,"Chakra "+str(activation.manual_chakra)+" • Thời gian "+str(activation.duration_s)+"s • Hồi "+str(activation.cooldown_s)+"s",16)
-				for key in form.effect.get("stat",{}):label(rows,str(key)+" ×"+str(form.effect.stat[key]),16)
-				label(rows,"Hợp đồng P2 tham chiếu; hiệu lực phụ thuộc điều kiện runtime.",15)
+				for key in form.effect.get("stat",{}):label(rows,stat_title(str(key))+" ×"+str(form.effect.stat[key]),16)
 		11:
 			var combo=reg.p2_combos.get(id,row)
 			label(rows,"Thành viên",18)
@@ -3430,8 +3753,11 @@ func settings_screen(message: String="") -> void:
 	label(root,message,16)
 	var tabs=HBoxContainer.new()
 	root.add_child(tabs)
-	for i in range(3):
-		var tab=button(tabs,["Chung","Lưu & hướng dẫn","Thử nghiệm"][i],func():settings_tab=i;settings_screen())
+	if not internal_tools and settings_tab>1:settings_tab=0
+	var tab_names=["Chung","Lưu & hướng dẫn"]
+	if internal_tools:tab_names.append("Thử nghiệm")
+	for i in range(tab_names.size()):
+		var tab=button(tabs,tab_names[i],func():settings_tab=i;settings_screen())
 		tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		tab.disabled=settings_tab==i
 	var rows=scroll_rows(root)
@@ -3442,12 +3768,12 @@ func settings_screen(message: String="") -> void:
 		rows.add_child(sound)
 		sound.toggled.connect(func(on):change_setting("sound",on))
 		var cutin=CheckButton.new()
-		cutin.text="Hiệu ứng chiêu / cut-in (chuẩn bị tích hợp mỹ thuật)"
+		cutin.text="Hiệu ứng chiêu thức"
 		cutin.button_pressed=bool(store.state.get("settings",{}).get("cutin",true))
 		rows.add_child(cutin)
 		cutin.toggled.connect(func(on):change_setting("cutin",on))
 		var effect=CheckButton.new()
-		effect.text="Hiển thị đường đạn DEV"
+		effect.text="Hiệu ứng đường đạn"
 		effect.button_pressed=bool(store.state.get("settings",{}).get("projectiles",true))
 		rows.add_child(effect)
 		effect.toggled.connect(func(on):change_setting("projectiles",on))
@@ -3690,8 +4016,12 @@ func reward_inbox_screen(message: String="") -> void:
 		var qty=int(store.state.reward_inbox[id])
 		button(rows,"%s ×%d • Nhận phần còn chỗ" % [reg.resources[id].name_vi,qty],func():reward_inbox_screen("Đã nhận" if store.collect_reward_inbox(id) else "Kho đầy"))
 
+func squad_display_name(key:String) -> String:
+	if key=="defense":return "Đội phòng thủ"
+	return "Đội viễn chinh "+key.trim_prefix("SQUAD-")
+
 func squad_formation_screen(key: String,message: String="") -> void:
-	var rows=activity_rows("TRẬN PHÁP • "+key,message,func():squad_detail(key))
+	var rows=activity_rows("BỐ TRẬN • "+squad_display_name(key),message,func():squad_detail(key))
 	var roster=store.state.home_defense if key=="defense" else store.state.world_squads[key].team
 	var config=store.state.get("squad_formations",{}).get(key,{"formation_id":"FRM-01","slots":{}})
 	var slots=preload("res://game/formation_service.gd").normalize_slots(roster,config.slots)
@@ -3720,42 +4050,44 @@ func passive_screen(id: String,message: String="") -> void:
 	open_screen("skill_tree")
 	var p=store.state.owned[id]
 	var svc=preload("res://game/passive_service.gd")
-	label(root,"NỘI TẠI P1–P6 • "+str(reg.ninjas[id].name_vi),24)
+	label(root,"NỘI TẠI • "+str(reg.ninjas[id].name_vi),24)
 	button(root,"Trở về nhẫn thuật",func():skill_screen(id))
-	label(root,"DEV • Sao %d • Cảnh %d • %s" % [int(p.stars),int(p.realm),"Bật thử trong Cài đặt" if not store.state.get("settings",{}).get("passives_dev",false) else "Đang bật"],17)
+	label(root,"Nội tại phát huy theo điều kiện trong trận và cảnh giới.",16)
 	label(root,message,15)
 	var rows=scroll_rows(root)
 	var pilot_on=store.state.get("settings",{}).get("passive_pilot_dev",false) and store.state.get("settings",{}).get("passives_dev",false)
 	var pilot_rows=reg.passive_pilot_rows.get(id,[]) if reg.passive_pilot_ninjas.has(id) else []
 	var mixed_on=pilot_on and bool(store.state.get("settings",{}).get("passive_mixed_dev",true))
 	var pilot_isolated=pilot_on and pilot_rows.is_empty() and not mixed_on
-	if mixed_on and pilot_rows.is_empty():label(rows,"P2 hỗn hợp DEV • nội tại P1 đang hoạt động cho ninja ngoài pilot.",15)
-	if pilot_isolated:label(rows,"Ninja chưa thuộc 12 mẫu pilot P2. Nội tại P1 bên dưới chỉ xem; tắt pilot để sử dụng cấu hình P1.",15)
 	for data in (pilot_rows if pilot_on and not pilot_rows.is_empty() else reg.passives_by_ninja.get(id,[])):
 		var key=str(data.id)
 		var sk=svc.progress(p,key)
 		var box=VBoxContainer.new()
 		rows.add_child(box)
 		var value=svc.potency(data,p,int(p.stars))
-		var heading=label(box,"P%d • %s | G%d L%d • %.2f%%" % [int(data.slot),str(data.name_vi),int(sk.grade),int(sk.level),value*100],18)
-		heading.tooltip_text=str(data.trigger.condition)+" | "+str(data.counterplay)+" | "+str(reg.passive_ledger[key])
-		var link=reg.synergy_links.get(key,{})
-		if not link.is_empty():
-			var explicit_ids=PackedStringArray(link.explicit_skill_ids)
-			var predicted_ids=PackedStringArray(link.event_candidates)
-			if not explicit_ids.is_empty():heading.tooltip_text+=" | Liên kết thiết kế: "+", ".join(explicit_ids)
-			if not predicted_ids.is_empty():heading.tooltip_text+=" | Ứng viên sự kiện: "+", ".join(predicted_ids)
-		if reg.passive_pilot.has(key):heading.tooltip_text+=" | P2 pilot DEV "+("đang thử" if pilot_on else "chưa bật")
-		if reg.synergy_gaps.has(key):heading.tooltip_text+=" | REVIEW: "+str(reg.synergy_gaps[key])
-		label(box,"%s • %s • %s • Cảnh %d • Thành thạo %d • %s" % [str(data.trigger.event),str(data.target.scope),str(data.effect.key),int(data.unlock.realm),int(sk.mastery),str(reg.passive_ledger[key])],14)
+		var heading=label(box,"Nội tại %d • %s | Bậc %d • Cấp %d" % [int(data.slot),str(data.name_vi),int(sk.grade),int(sk.level)],18)
+		var effect_text="Gia tăng hiệu quả chiến đấu %.1f%%" % (value*100.0)
+		match str(data.effect.type):
+			"stat_relative_bonus":effect_text="Tăng "+stat_title(str(data.effect.key))+" %.1f%%" % (value*100.0)
+			"stat_relative_penalty":effect_text="Làm suy yếu "+stat_title(str(data.effect.key))+" của đối thủ %.1f%%" % (value*100.0)
+			"incoming_damage_reduction":effect_text="Giảm sát thương nhận vào %.1f%%" % (value*100.0)
+			"received_heal_bonus":effect_text="Tăng hiệu quả hồi phục %.1f%%" % (value*100.0)
+			"skill_cp_discount":effect_text="Giảm chakra tiêu hao %.1f%%" % (value*100.0)
+			"skill_effect_bonus":effect_text="Tăng sức mạnh nhẫn thuật liên kết %.1f%%" % (value*100.0)
+			"form_skill_coefficient_bonus":effect_text="Tăng sức mạnh nhẫn thuật trong hình thái %.1f%%" % (value*100.0)
+			"combo_payload_bonus":effect_text="Tăng sức mạnh phối hợp %.1f%%" % (value*100.0)
+			"skill_status_duration_bonus":effect_text="Kéo dài hiệu ứng khống chế %.1f%%" % (value*100.0)
+			"summon_hp_fraction_bonus":effect_text="Tăng sức chịu đựng của thông linh thú %.1f%%" % (value*100.0)
+		label(box,effect_text,15)
+		label(box,"Mở tại cảnh %d • Thành thạo %d" % [int(data.unlock.realm),int(sk.mastery)],14)
 		if pilot_isolated:
-			label(box,"P1 tham khảo • không chạy trong pilot P2",15)
+			label(box,"Nội tại này hiện chưa được kích hoạt.",15)
 			continue
 		if not store.passive_allowed(reg,id,key):
-			label(box,"Chưa mở khóa",15)
+			label(box,"Chưa đạt cảnh giới mở khóa.",15)
 			continue
 		if reg.passive_ledger[key]!="DEV_CANDIDATE" or reg.synergy_gaps.get(key,"")=="FORM_ZERO_PAYLOAD_REVIEW":
-			label(box,"HOLD • chưa cho tiêu sách/tiến giai",15)
+			label(box,"Điều kiện nâng cấp chưa mở.",15)
 			continue
 		var nav=HBoxContainer.new()
 		box.add_child(nav)
@@ -3823,16 +4155,16 @@ func update_battle_inspector() -> void:
 		var cd=float(a.cooldowns.get(id,0))
 		labels.append(sim.skill_name(id)+"  •  "+("CD %.1fs" % cd if cd>0 else "%.1f CP" % float(s.chakra)))
 	var states=[]
-	for st in a.statuses.values():states.append(str(st.id)+" %.1fs" % float(st.remaining))
+	for st in a.statuses.values():states.append(str(reg.status_catalog.get(str(st.id),{}).get("name_vi","Hiệu ứng"))+" %.1fs" % float(st.remaining))
 	for key in a.get("passive_mods",{}):
 		var value=float(a.passive_mods[key])
-		if absf(value)>0.00001:states.append(str(key)+" %+.1f%%" % (value*100.0))
+		if absf(value)>0.00001:states.append(stat_title(str(key))+" %+.1f%%" % (value*100.0))
 	if not a.active_form.is_empty():
-		states.append(str(a.active_form.id)+" %.1fs" % float(a.active_form.remaining))
+		states.append(str(reg.forms.get(str(a.active_form.id),{}).get("name_vi","Hình thái"))+" %.1fs" % float(a.active_form.remaining))
 		for stat in reg.p2_forms.get(a.active_form.id,{}).get("effect",{}).get("stat",{}):
-			states.append(str(stat)+" ×%.2f" % sim.form_multiplier(a,stat))
+			states.append(stat_title(str(stat))+" ×%.2f" % sim.form_multiplier(a,stat))
 	if sim.ultimate_requests.has(a.uid):states.append("Chờ tuyệt kỹ: "+sim.skill_name(str(sim.ultimate_requests[a.uid])))
-	var head=str(reg.ninjas.get(a.id,{}).get("name_vi",a.id))+" • "+str(reg.ninjas.get(a.id,{}).get("role_hint","Triệu hồi"))
+	var head=str(reg.ninjas.get(a.id,{}).get("name_vi","Thông linh thú"))+" • "+str(reg.ninjas.get(a.id,{}).get("role_hint","Triệu hồi"))
 	battle_selected_portrait.texture=art.texture("portraits/"+str(a.id)+".png")
 	battle_selected_portrait.visible=battle_selected_portrait.texture!=null
 	battle_inspector.text=head+"\nHP %d/%d\nCP %.1f/%.1f" % [int(a.hp),int(a.max_hp),a.chakra,a.max_chakra]

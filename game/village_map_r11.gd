@@ -22,6 +22,62 @@ func style(bg:Color,border:Color=Color("#677d83"),radius:int=8) -> StyleBoxFlat:
  return s
 func forward(id:String) -> void:
  if buttons.has(id) and is_instance_valid(buttons[id]) and not buttons[id].disabled:buttons[id].pressed.emit()
+
+# A small number of recognizable village districts form the main hub. Each
+# hotspot leads to its own building selection screen; this avoids turning the
+# first playable screen into a 30-button management board.
+func apply_hub(g) -> bool:
+ game=g
+ var map=Control.new()
+ map.name="NaruVillageHubMap"
+ map.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ map.size_flags_vertical=Control.SIZE_EXPAND_FILL
+ map.custom_minimum_size.y=300
+ map.clip_contents=true
+ game.root.add_child(map)
+ var ground=game.art.texture("environment/village_ground_p3.png")
+ if ground==null:ground=game.art.texture("environment/village_plate.png")
+ if ground!=null:
+  var bg=TextureRect.new()
+  bg.texture=ground
+  bg.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+  bg.stretch_mode=TextureRect.STRETCH_SCALE
+  bg.mouse_filter=Control.MOUSE_FILTER_IGNORE
+  bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+  map.add_child(bg)
+ var sample=[1,3,9,11,17,24]
+ for i in range(DISTRICTS.size()):
+  var district=DISTRICTS[i]
+  var col=i%3
+  var row=i/3
+  var built=0
+  for id in district[1]:
+   if int(game.store.state.building_states[id].level)>0:built+=1
+  var hotspot=Button.new()
+  hotspot.name="District%02d"%i
+  hotspot.text=str(district[0])+"\n"+str(built)+" / "+str(district[1].size())+" công trình"
+  hotspot.alignment=HORIZONTAL_ALIGNMENT_CENTER
+  hotspot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
+  hotspot.expand_icon=true
+  hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i])
+  hotspot.add_theme_constant_override("icon_max_width",72)
+  hotspot.add_theme_font_size_override("font_size",17)
+  hotspot.tooltip_text="Mở khu vực "+str(district[0])
+  hotspot.anchor_left=0.025+float(col)*0.325
+  hotspot.anchor_right=0.325+float(col)*0.325
+  hotspot.anchor_top=0.035+float(row)*0.485
+  hotspot.anchor_bottom=0.455+float(row)*0.485
+  hotspot.offset_left=9
+  hotspot.offset_right=-9
+  hotspot.offset_top=8
+  hotspot.offset_bottom=-8
+  hotspot.add_theme_stylebox_override("normal",style(Color(0.08,0.12,0.10,0.58),Color(0.75,0.68,0.48,0.72),10))
+  hotspot.add_theme_stylebox_override("hover",style(Color(0.16,0.21,0.15,0.85),Color("#f2d08d"),10))
+  hotspot.add_theme_stylebox_override("pressed",style(Color(0.20,0.25,0.18,0.92),Color("#f2d08d"),10))
+  hotspot.pressed.connect(Callable(game,"village_district").bind(i))
+  map.add_child(hotspot)
+ return true
+
 func apply(g) -> bool:
  game=g;buttons.clear();markers.clear()
  var old:GridContainer=null

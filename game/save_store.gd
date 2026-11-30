@@ -18,7 +18,7 @@ var load_notice=""
 
 func new_game(reg) -> void:
 	rng.randomize()
-	state = {"schema_version":1,"inventory":reg.initial.account_currency.duplicate(true),"owned":{},"team":reg.initial.starter_team.duplicate(),"cleared":{},"stamina":reg.initial.initial_stamina,"pity4":0,"pity5":0,"draws":0,"battle_seq":0,"ledger":{},"rng_seed":str(rng.seed),"rng_state":str(rng.state)}
+	state = {"schema_version":1,"inventory":reg.initial.account_currency.duplicate(true),"owned":{},"team":reg.initial.starter_team.duplicate(),"cleared":{},"stamina":reg.initial.initial_stamina,"pity4":0,"pity5":0,"draws":0,"battle_seq":0,"ledger":{},"settings":{"passives_dev":true},"rng_seed":str(rng.seed),"rng_state":str(rng.state)}
 	ensure_account(reg)
 	for id in reg.initial.ninja_ids:
 		grant(reg,id)
@@ -487,6 +487,8 @@ func raise_star(reg,id: String) -> bool:
 	return commit_change(prior,rng.state)
 
 func ensure_account(reg) -> void:
+	if not state.has("settings"):state.settings={}
+	if not state.settings.has("passives_dev"):state.settings.passives_dev=true
 	if not state.has("recruit_history"):state.recruit_history=[]
 	if not state.has("recruit_fragments"):state.recruit_fragments={}
 	Formation.ensure(reg,state)
