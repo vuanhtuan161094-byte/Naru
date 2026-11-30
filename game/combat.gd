@@ -380,12 +380,12 @@ func apply_status(a: Dictionary,b: Dictionary,e: Dictionary) -> bool:
 	if rule.hard_control and (b.immune>0 or has_status(b,"control_immunity")):
 		art_event("immune",b.pos,0.0,id)
 		art_event("resist",b.pos,0.0,id)
-		log.append(str(b.id)+" miễn nhiễm "+str(rule.get("name_vi",id)))
+		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" miễn nhiễm "+str(rule.get("name_vi","hiệu ứng")))
 		return false
 	var chance=Formula.status_chance(registry,a,b,id,rule,e)
 	if rng.randf()>=chance:
 		art_event("seal_resist" if id=="chakra_lock" or bool(rule.get("seal",false)) else "resist",b.pos,0.0,id)
-		log.append(str(b.id)+(" kháng phong ấn" if id=="chakra_lock" or bool(rule.get("seal",false)) else " kháng ")+str(rule.get("name_vi",id)))
+		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+(" kháng phong ấn" if id=="chakra_lock" or bool(rule.get("seal",false)) else " kháng ")+str(rule.get("name_vi","hiệu ứng")))
 		return false
 	var chain_count=int(b.get("cc_chain_count",0)) if float(b.get("cc_chain_remaining",0.0))>0.0 else 0
 	var duration=Formula.status_duration(registry,a,b,id,rule,e,chain_count)
@@ -422,7 +422,7 @@ func apply_status(a: Dictionary,b: Dictionary,e: Dictionary) -> bool:
 	art_event("status_applied",b.pos,0,id)
 	if id=="chakra_lock":
 		art_event("seal",b.pos,mag,id)
-		log.append(str(b.id)+" bị phong tỏa chakra")
+		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" bị phong tỏa chakra")
 	return true
 
 func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_skill: Dictionary={}) -> void:
@@ -443,14 +443,14 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 			var response=b.counter
 			b.counter={}
 			art_event("counter",b.pos,0.0,str(response.get("skill_id","")))
-			log.append(str(b.id)+" phản kích")
+			log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" phản kích")
 			hit(b,a,float(b.patk)*float(response.coefficient)*100.0/(100.0+float(a.armor)),false)
 		return
 	if allow_counter and a.side!=b.side and rng.randf()<Formula.block_chance(registry,a,b):
 		var reduction=Formula.block_reduction(registry,a,b)
 		dmg*=1.0-reduction
 		art_event("block",b.pos,dmg*reduction)
-		log.append(str(b.id)+" đỡ đòn")
+		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" đỡ đòn")
 	dmg*=1.0-Formula.damage_reduction(registry,a,b)
 	if use_passives:dmg*=1.0-clampf(float(b.get("passive_mods",{}).get("damage_reduction",0)),0,0.10)
 	var shield_break=Formula.shield_break(registry,a)
@@ -459,7 +459,7 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 	if shield_damage>0:
 		credit(b,"absorbed",shield_damage)
 		art_event("shield_absorb",b.pos,shield_damage)
-		log.append(str(b.id)+" khiên hấp thụ %.0f" % shield_damage)
+		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" khiên hấp thụ %.0f" % shield_damage)
 	var remaining=shield_damage
 	for key in b.shield_sources.keys():
 		var layer=b.shield_sources[key]
@@ -501,13 +501,13 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 			var counter=b.counter
 			b.counter={}
 			art_event("counter",b.pos,0.0,str(counter.get("parent_skill",{}).get("skill_id","")))
-			log.append(str(b.id)+" phản kích")
+			log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" phản kích")
 			var before_counter_hp=float(a.hp)
 			hit(b,a,float(b.patk)*float(counter.coefficient)*100.0/(100.0+float(a.armor)),false)
 			if before_counter_hp>float(a.hp) and counter.has("parent_skill"):Passive.queue(self,b,a,counter.parent_skill,"counter_triggered")
 		elif a.pos.distance_to(b.pos)<=1.8 and rng.randf()<rating(b,"counter")*0.25:
 			art_event("counter",b.pos,0.0)
-			log.append(str(b.id)+" phản kích")
+			log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" phản kích")
 			hit(b,a,float(b.patk)*0.25*100.0/(100.0+float(a.armor)),false)
 
 func reaction(a: Dictionary,b: Dictionary,element: String) -> float:
@@ -625,7 +625,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 							var taken=-cp_adjust(target,-drain,"hostile_drain")
 							if taken>0.01:
 								art_event("chakra_absorb",target.pos,taken,str(s.skill_id))
-								log.append(str(target.id)+" mất %.1f chakra" % taken)
+								log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" mất %.1f chakra" % taken)
 							if use_depth:refund_parent_cp(a,s,taken*rating(a,"chakra_conversion"),"conversion")
 							else:cp_adjust(a,taken*rating(a,"chakra_conversion"),"conversion")
 						var before_hp=float(target.hp)
@@ -651,7 +651,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 								Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
 						else:
 							art_event("evasion",target.pos,0.0,str(s.skill_id))
-							log.append(str(target.id)+" né tránh "+skill_name(s.skill_id))
+							log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" né tránh "+skill_name(s.skill_id))
 				"heal":
 					var before_hp=float(target.hp)
 					target.hp=minf(float(target.max_hp),float(target.hp)+float(a.natk)*form_multiplier(a,"natk")*float(e.coefficient)*Formula.healing_multiplier(registry,a,target,magnitude(target,"antiheal")))
@@ -662,7 +662,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 						record_typed_passives(a,s,"coefficient","heal")
 						credit(a,"heal",float(target.hp)-before_hp)
 						art_event("heal",target.pos,float(target.hp)-before_hp)
-						log.append(str(target.id)+" hồi %.0f HP" % (float(target.hp)-before_hp))
+						log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" hồi %.0f HP" % (float(target.hp)-before_hp))
 						Passive.queue(self,a,target,s,"heal_confirmed")
 						Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
 				"shield":
@@ -700,8 +700,8 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 						art_event("cleanse",target.pos,float(count),str(s.skill_id))
 						if unsealed:
 							art_event("unseal",target.pos,0.0,str(s.skill_id))
-							log.append(str(target.id)+" giải phong tỏa chakra")
-						log.append(str(target.id)+" giải %d hiệu ứng" % count)
+							log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" giải phong tỏa chakra")
+						log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" giải %d hiệu ứng" % count)
 						combo_record(a,s,"cleanse_effective",target,target.pos)
 						Passive.queue(self,a,target,s,"cleanse_effective")
 						Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
@@ -733,7 +733,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 	if not use_p2 and not a.summon and not a.get("beast",false) and registry.ninjas.has(a.id) and registry.ninjas[a.id].unique_talent_design.skill_id==s.skill_id:
 		signature_ticks[str(a.side)+":"+str(a.id)]=ticks
 		try_combo(a)
-	log.append(str(a.id)+" · "+skill_name(s.skill_id))
+	log.append(actor_name(str(a.id),bool(a.get("summon",false)))+" · "+skill_name(s.skill_id))
 	if log.size()>6:log.pop_front()
 
 func ultimate(index: int) -> bool:
@@ -1188,7 +1188,13 @@ func skill_definition(id: String) -> Dictionary:
 func skill_name(id: String) -> String:
 	if encounter_names.has(id):return str(encounter_names[id])
 	if use_p2 and registry.p2_skills.has(id):return str(registry.p2_design[id].name_vi)
-	return str(registry.names[id].name_vi)
+	return str(registry.names.get(id,{}).get("name_vi","Kỹ năng"))
+
+func actor_name(id: String,is_summon:bool=false) -> String:
+	if registry.ninjas.has(id):return str(registry.ninjas[id].name_vi)
+	if registry.beasts.has(id):return str(registry.beasts[id].name)
+	if registry.contracts.has(id):return str(registry.contracts[id].name)
+	return "Thông linh thú" if is_summon else "Ninja"
 
 func add_beast(beast_id: String,level: int) -> void:
 	var def=registry.beasts[beast_id]
@@ -1972,7 +1978,7 @@ func p2_confirm(a: Dictionary,s: Dictionary,point: Vector2,event: String,target_
 		else:
 			p2_events[str(a.side)+":"+str(s.skill_id)]={"tick":ticks,"uid":a.uid,"event":event,"target_uid":target_uid,"point":point}
 			p2_combo(a,point,target_uid)
-	log.append(str(a.id)+" · "+skill_name(s.skill_id))
+	log.append(actor_name(str(a.id),bool(a.get("summon",false)))+" · "+skill_name(s.skill_id))
 	if log.size()>6:log.pop_front()
 
 func p2_combo(a: Dictionary,point: Vector2,target_uid: int) -> void:

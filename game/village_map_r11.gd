@@ -32,7 +32,9 @@ func apply_hub(g) -> bool:
  map.name="NaruVillageHubMap"
  map.size_flags_horizontal=Control.SIZE_EXPAND_FILL
  map.size_flags_vertical=Control.SIZE_EXPAND_FILL
- map.custom_minimum_size.y=300
+ var viewport_size=game.get_viewport_rect().size
+ var compact=viewport_size.y<620.0
+ map.custom_minimum_size.y=clampf(viewport_size.y*0.43,156.0,280.0)
  map.clip_contents=true
  game.root.add_child(map)
  var ground=game.art.texture("environment/village_ground_p3.png")
@@ -59,9 +61,9 @@ func apply_hub(g) -> bool:
   hotspot.alignment=HORIZONTAL_ALIGNMENT_CENTER
   hotspot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
   hotspot.expand_icon=true
-  hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i])
+  hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i]) if not compact else null
   hotspot.add_theme_constant_override("icon_max_width",72)
-  hotspot.add_theme_font_size_override("font_size",17)
+  hotspot.add_theme_font_size_override("font_size",15 if compact else 17)
   hotspot.tooltip_text="Mở khu vực "+str(district[0])
   hotspot.anchor_left=0.025+float(col)*0.325
   hotspot.anchor_right=0.325+float(col)*0.325

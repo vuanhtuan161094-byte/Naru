@@ -146,6 +146,8 @@ func batch_checks(reg) -> void:
 	check(store.begin_stage(reg.stages["STG-001"])=="","P3 no concurrent battle")
 	var snapshot=store.export_save()
 	check(store.import_save(reg,snapshot),"P3 interrupted import")
+	var before_invalid=store.export_save()
+	check(not store.import_save(reg,"{invalid") and store.export_save()==before_invalid,"P3 malformed import is rejected without mutating progress")
 	check(store.state.ledger[event].status=="interrupted","P3 interrupted ledger settled")
 	var stamina=int(store.state.stamina)
 	check(not store.recover_interrupted(reg) and int(store.state.stamina)==stamina,"P3 refund not repeated")

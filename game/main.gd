@@ -173,6 +173,7 @@ func _ready() -> void:
 	root.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation",8)
 	shell.add_child(root)
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	shell.move_child(navigation,shell.get_child_count()-1)
 	# Owner-approved public build includes the exact verified pack in the PCK.
 	var pack_path="res://assets/public/naru-art.json"
@@ -2173,7 +2174,7 @@ func territory_tax_screen(id:String,message:String="") -> void:
 	button(root,"Nhẫn giới",world_screen)
 
 func diplomacy_screen(message: String="") -> void:
-	var rows=activity_rows("NGOẠI GIAO • 9 thế lực",message,func():world_screen())
+	var rows=activity_rows("NGOẠI GIAO • 9 thế lực",message,func():world_screen(),"diplomacy","Ngoại giao","Nhẫn giới")
 	screen_id="diplomacy"
 	button(rows,"Lệnh thương mại tự động",trade_orders_screen)
 	for id in reg.factions:
@@ -2254,9 +2255,10 @@ func faction_screen(id: String,message: String="") -> void:
 		var sell_bulk=button(line,"Bán 10 (%d)" % bulk_sell_value,func():faction_screen(id,"Đã bán" if store.trade_resource(reg,id,resource,10,false) else "Thiếu điều kiện giao thương"))
 		sell_bulk.disabled=int(store.state.inventory.get(resource,0))<10
 
-func activity_rows(title: String,message: String,back: Callable) -> VBoxContainer:
-	open_screen("subscreen")
-	scene_title.text="Nhẫn giới"
+func activity_rows(title: String,message: String,back: Callable,screen_key:String="subscreen",page_title:String="Hoạt động",section_title:String="Phiêu lưu") -> VBoxContainer:
+	open_screen(screen_key)
+	scene_title.text=page_title
+	e4_section_caption.text=section_title.to_upper()
 	label(root,title,28)
 	if not message.is_empty():label(root,message,18)
 	var local_nav=HBoxContainer.new()
@@ -2554,12 +2556,12 @@ func quest_screen(message: String="") -> void:
 		b.tooltip_text="Thưởng: "+cost_text(q.reward)
 
 func mission_screen(message: String="") -> void:
-	var rows=activity_rows("NHIỆM VỤ VÀ THỬ THÁCH TÀI NGUYÊN",message,activities_screen)
+	var rows=activity_rows("NHIỆM VỤ VÀ THỬ THÁCH TÀI NGUYÊN",message,activities_screen,"mission","Nhiệm vụ ninja","Phiêu lưu")
 	for ninja in store.state.owned:
 		button(rows,str(reg.ninjas[ninja].name_vi),func():mission_detail(ninja))
 
 func mission_detail(ninja: String,message: String="") -> void:
-	var rows=activity_rows("PHÁI ĐI • "+str(reg.ninjas[ninja].name_vi),message,func():mission_screen())
+	var rows=activity_rows("PHÁI ĐI • "+str(reg.ninjas[ninja].name_vi),message,func():mission_screen(),"mission_detail","Phái ninja","Phiêu lưu")
 	var job=store.state.missions.get(ninja,{})
 	if not job.is_empty():
 		label(rows,"Đang làm nhiệm vụ "+str(job.resource)+" • còn "+str(job.remaining)+"s",18)
@@ -2577,7 +2579,7 @@ func mission_detail(ninja: String,message: String="") -> void:
 			trial.disabled=not store.resource_trial_ready(reg,ninja,resource)
 
 func beast_detail(id: String,message: String="") -> void:
-	var rows=activity_rows("VĨ THÚ • "+str(reg.beasts[id].name),message,func():beast_screen())
+	var rows=activity_rows("VĨ THÚ • "+str(reg.beasts[id].name),message,func():beast_screen(),"beast_detail","Vĩ thú","Ninja")
 	var def=reg.beasts[id]
 	var req=def.capture_requires
 	var beast=store.state.beasts.get(id,{})
@@ -2656,7 +2658,7 @@ func beast_detail(id: String,message: String="") -> void:
 
 func beast_screen(message: String="") -> void:
 	var captured=store.state.beasts.size()
-	var rows=activity_rows("CỬU VĨ • "+str(captured)+" / 9 đã thu phục",message,activities_screen)
+	var rows=activity_rows("CỬU VĨ • "+str(captured)+" / 9 đã thu phục",message,activities_screen,"beasts","Vĩ thú","Ninja")
 	screen_id="beasts"
 	var linked=0
 	for id in store.state.beasts:
@@ -2680,13 +2682,13 @@ func beast_screen(message: String="") -> void:
 		tile.add_theme_stylebox_override("normal",combat_panel(Color("#293632"),Color("#b69a64") if not b.is_empty() else Color("#5c6b5d"),9))
 
 func contract_screen(message: String="") -> void:
-	var rows=activity_rows("THÔNG LINH THÚ • 11",message,activities_screen)
+	var rows=activity_rows("THÔNG LINH THÚ • 11",message,activities_screen,"contracts","Thông linh thú","Ninja")
 	for id in reg.contracts:
 		var c=store.state.summon_contracts.get(id,{})
 		button(rows,"%s | %s" % [reg.contracts[id].name,"Chưa ký" if c.is_empty() else "Cấp "+str(c.level)],func():contract_detail(id))
 
 func contract_detail(id: String,message: String="") -> void:
-	var rows=activity_rows(str(reg.contracts[id].name),message,func():contract_screen())
+	var rows=activity_rows(str(reg.contracts[id].name),message,func():contract_screen(),"contract_detail","Khế ước","Ninja")
 	var def=reg.contracts[id]
 	if not store.state.summon_contracts.has(id):
 		label(rows,"Cần %d %s • %s" % [int(def.contract_qty),reg.resources[def.contract_resource].name_vi,reg.buildings["BLD-026"].name_vi],17)
@@ -2729,7 +2731,7 @@ func contract_detail(id: String,message: String="") -> void:
 		picker.item_selected.connect(func(index):contract_owner_selected_id=str(picker.get_item_metadata(index));contract_detail(id))
 
 func bloodline_screen(message: String="") -> void:
-	var rows=activity_rows("HUYẾT KẾ VÀ ĐỒNG THUẬT",message,activities_screen)
+	var rows=activity_rows("HUYẾT KẾ VÀ ĐỒNG THUẬT",message,activities_screen,"bloodline","Huyết kế","Ninja")
 	for ninja in store.state.owned:
 		for id in reg.bloodlines:
 			var def=reg.bloodlines[id]
@@ -2744,21 +2746,35 @@ func bloodline_screen(message: String="") -> void:
 
 func save_screen(message: String="") -> void:
 	open_screen("settings")
-	label(root,"LƯU / KHÔI PHỤC GAME",28)
-	label(root,message,18)
+	label(root,"SAO LƯU TIẾN TRÌNH",28)
+	label(root,"Bản sao lưu giữ nguyên đội hình, tài nguyên và tiến trình của bạn.",16)
+	var notice=label(root,message,16)
+	var exported=store.export_save()
 	var edit=TextEdit.new()
+	edit.placeholder_text="Dán tệp sao lưu vào đây"
 	edit.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	edit.text=store.export_save()
+	edit.custom_minimum_size.y=240
+	edit.visible=false
 	root.add_child(edit)
 	var row=HBoxContainer.new()
 	root.add_child(row)
-	button(row,"Sao chép",func():DisplayServer.clipboard_set(edit.text))
-	if OS.has_feature("web"):button(row,"Tải JSON",func():JavaScriptBridge.download_buffer(edit.text.to_utf8_buffer(),"naru-save.json","application/json"))
-	button(row,"Nhập JSON trong ô",func():save_screen("Đã nhập" if store.import_save(reg,edit.text) else "Save không hợp lệ hoặc cũ hơn mốc thời gian hiện tại"))
+	button(row,"Sao chép bản sao lưu",func():DisplayServer.clipboard_set(exported))
+	if OS.has_feature("web"):button(row,"Tải tệp sao lưu",func():JavaScriptBridge.download_buffer(exported.to_utf8_buffer(),"naru-save.json","application/json"))
+	var import_button:Button
+	import_button=button(row,"Khôi phục",func():
+		if store.import_save(reg,edit.text):
+			notice.text="Đã khôi phục tiến trình."
+			edit.hide()
+			import_button.hide()
+		else:
+			notice.text="Tệp không hợp lệ hoặc cũ hơn thời điểm lưu hiện tại."
+	)
+	import_button.hide()
+	button(row,"Dán bản sao lưu",func():edit.show();edit.grab_focus();import_button.show())
 	button(row,"Trở về",func():menu())
 
 func affix_screen(id: String,message: String="") -> void:
-	var rows=activity_rows("THUỘC TÍNH TRANG BỊ",message,func():gear_detail(id))
+	var rows=activity_rows("THUỘC TÍNH TRANG BỊ",message,func():gear_detail(id),"gear_affix","Trang bị","Kho")
 	var item=store.state.gear_instances[id]
 	var pending=item.get("pending_affix",{})
 	if not pending.is_empty():
@@ -2807,7 +2823,7 @@ func web_probe() -> void:
 	print("NARU_WEB_PROBE_"+("PASS" if ok else "FAIL"))
 
 func profession_screen(ninja: String,building_id: String,message: String="") -> void:
-	var rows=activity_rows("THIÊN PHÚ NGHỀ • "+str(reg.ninjas[ninja].name_vi),message,func():building_screen(building_id))
+	var rows=activity_rows("THIÊN PHÚ NGHỀ • "+str(reg.ninjas[ninja].name_vi),message,func():building_screen(building_id),"profession","Nghề nghiệp","Làng")
 	var job=store.state.jobs[ninja]
 	var study=Village.profession_training_quote(store.state,ninja)
 	var train_job=button(rows,"Học nghề đang phân công +"+str(study.xp)+" XP • 100 Ryo + 1 giấy",func():profession_screen(ninja,building_id,"Đã học" if store.train_profession(reg,ninja) else "Chưa đủ điều kiện"))
@@ -2828,7 +2844,7 @@ func profession_screen(ninja: String,building_id: String,message: String="") -> 
 			talent_button.disabled=spent>=Village.talent_points(int(career.level))
 
 func squad_menu(message: String="") -> void:
-	var rows=activity_rows("ĐỘI VIỄN CHINH / PHÒNG THỦ",message,func():world_screen())
+	var rows=activity_rows("ĐỘI VIỄN CHINH / PHÒNG THỦ",message,func():world_screen(),"squad","Đội ngũ","Ninja")
 	label(rows,"Mỗi đội tối đa 6 ninja, không dùng chung thành viên.",17)
 	button(rows,"Tạo đội mới",func():
 		var id=store.create_world_squad()
@@ -2843,7 +2859,7 @@ func squad_menu(message: String="") -> void:
 		label(rows,"%s • Sản xuất %d | Phòng thủ %d | Huấn luyện %d" % [reg.factions[id].name_vi,int(npc.infrastructure.production),int(npc.infrastructure.defense),int(npc.infrastructure.training)],17)
 
 func squad_detail(key: String,message: String="") -> void:
-	var rows=activity_rows(squad_display_name(key),message,func():squad_menu())
+	var rows=activity_rows(squad_display_name(key),message,func():squad_menu(),"squad_detail",squad_display_name(key),"Ninja")
 	var roster=store.state.home_defense if key=="defense" else store.state.world_squads[key].team
 	button(rows,"Bố trận 3×3",func():squad_formation_screen(key))
 	var filter=HBoxContainer.new()
@@ -2938,7 +2954,7 @@ func open_screen(id: String) -> void:
 	header.visible=id!="battle"
 	navigation.visible=id=="home"
 	scene_back.visible=id!="battle" and id!="home"
-	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png"}
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
@@ -2955,6 +2971,9 @@ func open_screen(id: String) -> void:
 			item.add_theme_color_override("font_color",Color("#ffe4ac") if active else Color("#e4e9df"))
 	clear()
 	update_resources()
+
+func _on_viewport_size_changed() -> void:
+	if screen_id=="home":call_deferred("home_screen")
 
 func update_resources() -> void:
 	if resource_bar==null or store.state.is_empty():return
@@ -3435,7 +3454,7 @@ func cost_text(inputs: Array) -> String:
 	return " · ".join(parts)
 
 func craft_screen(message: String="") -> void:
-	var rows=activity_rows("CHẾ TẠO • 63 công thức",message,func():home_screen())
+	var rows=activity_rows("CHẾ TẠO • 63 công thức",message,func():home_screen(),"craft","Chế tạo","Làng")
 	screen_id="craft"
 	button(rows,str(reg.gear_templates.size())+" mẫu trang bị",gear_craft_screen)
 	for id in reg.recipes:
@@ -3456,7 +3475,7 @@ func craft_screen(message: String="") -> void:
 		queued.disabled=int(store.state.building_states[recipe.building_id].get("waiting_orders",[]).size())>=5 or int(quote.level)<int(quote.required_level)
 
 func resource_detail(id: String,message: String="") -> void:
-	var rows=activity_rows(str(reg.resources[id].name_vi),"Trong kho: "+str(store.state.inventory.get(id,0))+((" • "+message) if message!="" else ""),inventory_screen)
+	var rows=activity_rows(str(reg.resources[id].name_vi),"Trong kho: "+str(store.state.inventory.get(id,0))+((" • "+message) if message!="" else ""),inventory_screen,"resource_detail","Kho đồ","Kho")
 	screen_id="inventory"
 	var food=Activities.food_quote(store.state,id)
 	if not food.is_empty():
@@ -3853,7 +3872,7 @@ func publish_ui_probe() -> void:
 	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
 
 func training_screen(id: String,message: String="") -> void:
-	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id))
+	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
 	screen_id="ninja_detail"
 	var p=store.state.owned[id]
 	label(rows,"Cấp %d/%d | XP %d" % [int(p.level),(int(p.realm)+1)*20,int(p.xp)],18)
@@ -4009,7 +4028,7 @@ func resource_trade_result(id: String,ok: bool) -> void:
 	label(root,"Đã bán" if ok else "Cần HQ2 và ít nhất 100 tài nguyên",16)
 
 func reward_inbox_screen(message: String="") -> void:
-	var rows=activity_rows("THƯỞNG CHỜ NHẬN",message,inventory_screen)
+	var rows=activity_rows("THƯỞNG CHỜ NHẬN",message,inventory_screen,"reward_inbox","Thư thưởng","Kho")
 	screen_id="inventory"
 	if store.state.reward_inbox.is_empty():label(rows,"Không có thưởng chờ.",18)
 	for id in store.state.reward_inbox:
@@ -4021,7 +4040,7 @@ func squad_display_name(key:String) -> String:
 	return "Đội viễn chinh "+key.trim_prefix("SQUAD-")
 
 func squad_formation_screen(key: String,message: String="") -> void:
-	var rows=activity_rows("BỐ TRẬN • "+squad_display_name(key),message,func():squad_detail(key))
+	var rows=activity_rows("BỐ TRẬN • "+squad_display_name(key),message,func():squad_detail(key),"squad_formation","Bố trận","Ninja")
 	var roster=store.state.home_defense if key=="defense" else store.state.world_squads[key].team
 	var config=store.state.get("squad_formations",{}).get(key,{"formation_id":"FRM-01","slots":{}})
 	var slots=preload("res://game/formation_service.gd").normalize_slots(roster,config.slots)
@@ -4227,7 +4246,7 @@ func world_intelligence_screen() -> void:
 	button(root,"Nhẫn giới",world_screen)
 
 func frontier_screen() -> void:
-	var rows=activity_rows("BIÊN GIỚI NHẪN GIỚI","Lãnh địa giáp vùng sở hữu, có đường đi hiện tại.",func():world_screen())
+	var rows=activity_rows("BIÊN GIỚI NHẪN GIỚI","Lãnh địa giáp vùng sở hữu, có đường đi hiện tại.",func():world_screen(),"frontier","Biên giới","Nhẫn giới")
 	for entry in World.frontier(reg,store.state,store.state.world_location):
 		var id=str(entry.id)
 		var owner="Trung lập" if entry.owner==null else str(reg.factions[entry.owner].name_vi)
@@ -4237,7 +4256,7 @@ func frontier_screen() -> void:
 
 func gear_material_screen(id: String,message:String="") -> void:
 	var def=reg.gear_templates[id]
-	var rows=activity_rows("NGUYÊN LIỆU • "+str(def.name_vi),"Chuỗi tham khảo theo công thức; chỉ đặt mẻ khi bấm. "+message,gear_craft_screen)
+	var rows=activity_rows("NGUYÊN LIỆU • "+str(def.name_vi),"Chuỗi tham khảo theo công thức; chỉ đặt mẻ khi bấm. "+message,gear_craft_screen,"gear_material","Xưởng rèn","Kho")
 	button(rows,"Mở "+str(reg.buildings[def.craft.building_id].name_vi),func():building_screen(def.craft.building_id))
 	var needs={}
 	for item in def.craft.inputs:

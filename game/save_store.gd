@@ -1138,7 +1138,9 @@ func recover_interrupted(reg) -> bool:
 
 func import_save(reg,raw: String) -> bool:
 	if raw.length()>8000000:return false
-	var data=JSON.parse_string(raw)
+	var parser=JSON.new()
+	if parser.parse(raw)!=OK:return false
+	var data=parser.data
 	if not SaveGuard.valid(reg,data):return false
 	# Import cannot move the high-water clock backwards.
 	if int(data.get("high_water_timestamp",0))<int(state.get("high_water_timestamp",0)):return false
