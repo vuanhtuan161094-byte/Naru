@@ -350,6 +350,24 @@ func p6_checks(reg) -> void:
 	var store=Store.new()
 	store.save_path="user://world_p6_ci.json"
 	store.new_game(reg)
+	var recovery=Store.new()
+	recovery.save_path="user://world_p6_recovery_ci.json"
+	for suffix in ["",".bak",".tmp"]:
+		if FileAccess.file_exists(recovery.save_path+suffix):DirAccess.remove_absolute(recovery.save_path+suffix)
+	recovery.new_game(reg)
+	recovery.state.inventory["RES-001"]=1234
+	check(recovery.save_now(),"P6 recovery source save")
+	var recovery_json=FileAccess.get_file_as_string(recovery.save_path)
+	var backup=FileAccess.open(recovery.save_path+".bak",FileAccess.WRITE)
+	backup.store_string(recovery_json)
+	backup.close()
+	var broken=FileAccess.open(recovery.save_path,FileAccess.WRITE)
+	broken.store_string("{invalid")
+	broken.close()
+	var restored=Store.new()
+	restored.save_path=recovery.save_path
+	restored.load_or_new(reg)
+	check(restored.load_notice=="Đã phục hồi từ bản dự phòng." and int(restored.state.inventory["RES-001"])==1234 and Guard.valid(reg,restored.state),"P6 malformed primary restores valid backup without losing progress")
 	var guide=preload("res://game/resource_guide.gd")
 	var plan=guide.plan(reg,{"RES-110":1,"RES-111":1},{})
 	check(int(plan.orders.get("RCP-051",0))==2,"P6 shared intermediate exact requirement")

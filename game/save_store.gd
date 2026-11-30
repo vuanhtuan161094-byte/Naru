@@ -28,7 +28,9 @@ func load_or_new(reg) -> void:
 	load_notice=""
 	for p in [save_path,save_path+".bak",save_path+".tmp"]:
 		if FileAccess.file_exists(p):
-			var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+			var parser=JSON.new()
+			if parser.parse(FileAccess.get_file_as_string(p))!=OK:continue
+			var d=parser.data
 			if SaveGuard.valid(reg,d):
 				if p!=save_path:
 					load_notice="Đã phục hồi từ bản dự phòng."
