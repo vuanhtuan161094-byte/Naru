@@ -697,7 +697,7 @@ func growth_detail(id: String,message: String="") -> void:
 		var units=mini(100,floori(float(reserve.surplus)/5.0))
 		var recycle=button(rows,"Đổi %d mảnh dư • nhận %d mảnh sao"%[units*5,units],func():growth_detail(id,"Đã đổi mảnh dư" if store.recycle_surplus(reg,id,units) else "Không đủ mảnh dư"))
 		recycle.disabled=units<1
-		label(rows,"Thiên phú: "+str(p.get("talent",""))+" • "+str(reg.ninjas[id].fixed_talent),17)
+		label(rows,"Thiên phú: "+talent_display_name(str(p.get("talent","")))+" • "+str(reg.ninjas[id].fixed_talent),17)
 		label(rows,"XP lên cấp: %d/%d | Đột phá: %d %s • %.0f%% • bảo hiểm %d/5" % [int(p.xp),WorldQuotes.xp_need(int(p.level),int(p.realm)),realm_cost,reg.resources["RES-128"].name_vi,100*WorldQuotes.realm_chance(int(p.realm_failures)),int(p.realm_failures)],16)
 		if int(p.stars)<15:
 			var star_rule=reg.growth.stars[int(p.stars)-1]
@@ -1932,7 +1932,7 @@ func salvage_confirm_screen(id:String) -> void:
 func awakening_screen(id: String,message: String="") -> void:
 	open_screen("awakening")
 	var p=store.state.owned[id]
-	var layout=ninja_feature_layout(id,"THỨC TỈNH","Thành thạo %d • Thiên phú %s" % [store.total_mastery(p),p.get("talent","")])
+	var layout=ninja_feature_layout(id,"THỨC TỈNH","Thành thạo %d • Thiên phú %s" % [store.total_mastery(p),talent_display_name(str(p.get("talent","")))])
 	var content:VBoxContainer=layout.content
 	var nav=HBoxContainer.new()
 	content.add_child(nav)
@@ -3515,6 +3515,12 @@ func village_hub(message:String="") -> void:
 	if store.state.jobs.is_empty():button(actions,"Phân công khởi đầu",func():village_hub("Đã phân công" if store.setup_starter_jobs(reg) else "Chưa đủ nhân lực"))
 
 
+func talent_display_name(id:String) -> String:
+	if id.is_empty():return "Chưa khai mở"
+	for row in reg.growth.get("talents",[]):
+		if str(row.get("id",""))==id:return str(row.get("name_vi",row.get("name","Thiên phú")))
+	return "Thiên phú riêng"
+
 func quality_color(q: int) -> Color:
 	return [Color("#c9d1d2"),Color("#99d7ae"),Color("#9fc9ef"),Color("#d0afea"),Color("#efc479"),Color("#eaa495"),Color("#f2dc8e"),Color("#ffdbb5")][clampi(q,1,8)-1]
 
@@ -4269,10 +4275,23 @@ func probe_buttons(node: Node,out: Array) -> void:
 			out.append({"text":node.text,"x":clipped.get_center().x,"y":clipped.get_center().y,"w":clipped.size.x,"h":clipped.size.y,"disabled":node.disabled})
 	for child in node.get_children():probe_buttons(child,out)
 
+func probe_visible_text(node:Node,out:Array) -> void:
+	if node is Label and node.is_visible_in_tree():
+		var value=str(node.text).strip_edges()
+		if not value.is_empty():out.append(value)
+	elif node is Button and node.is_visible_in_tree():
+		var value=str(node.text).strip_edges()
+		if not value.is_empty():out.append(value)
+	elif node is LineEdit and node.is_visible_in_tree() and not node.placeholder_text.is_empty():
+		out.append(str(node.placeholder_text))
+	for child in node.get_children():probe_visible_text(child,out)
+
 func publish_ui_probe() -> void:
 	var controls=[]
+	var visible_text=[]
 	probe_buttons(shell,controls)
-	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
+	probe_visible_text(shell,visible_text)
+	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
 
 func training_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
