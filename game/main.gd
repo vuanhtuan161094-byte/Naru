@@ -2394,13 +2394,15 @@ func world_screen(message: String="") -> void:
 	var content=HBoxContainer.new()
 	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_child(content)
+	var compact_world_map=get_viewport_rect().size.x<1040
 	var map=Control.new()
-	map.custom_minimum_size.x=620
+	map.custom_minimum_size.x=500 if compact_world_map else 620
+	map.custom_minimum_size.y=220 if compact_world_map else 320
 	map.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	map.clip_contents=true
 	content.add_child(map)
 	var side_shell=ScrollContainer.new()
-	side_shell.custom_minimum_size.x=360
+	side_shell.custom_minimum_size.x=280 if compact_world_map else 360
 	side_shell.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	content.add_child(side_shell)
 	var side=VBoxContainer.new()
@@ -2413,6 +2415,7 @@ func world_screen(message: String="") -> void:
 			var b=world_point(map,route.to)
 			var known=store.state.territory_states[route.from].discovered and store.state.territory_states[route.to].discovered
 			map.draw_line(a,b,Color("#c4a679") if known else Color("#43555b"),2.0 if known else 0.8,true)
+		var map_labels:Array[String]=[]
 		for id in reg.territories:
 			var point=world_point(map,id)
 			var t=store.state.territory_states[id]
@@ -2420,10 +2423,39 @@ func world_screen(message: String="") -> void:
 			map.draw_circle(point,8 if id==selected_territory else 5,color)
 			if id==store.state.world_location:map.draw_arc(point,12,0,TAU,32,Color.WHITE,2)
 			if id==selected_territory:map.draw_arc(point,15,0,TAU,32,Color("#f6ca77"),2)
-			if t.discovered:
-				var name_text=str(reg.territories[id].name_vi)
-				var text_x=clampf(point.x+9,0,maxf(0,map.size.x-150))
-				map.draw_string(ThemeDB.fallback_font,Vector2(text_x,point.y-8),name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("#f5e7c8"))
+			var territory=reg.territories[id]
+			if t.discovered and (id==selected_territory or id==store.state.world_location or str(territory.kind)=="village"):
+				map_labels.append(id)
+		map_labels.sort_custom(func(a:String,b:String)->bool:
+			var a_priority=0 if a==store.state.world_location else 1 if a==selected_territory else 2
+			var b_priority=0 if b==store.state.world_location else 1 if b==selected_territory else 2
+			if a_priority!=b_priority:return a_priority<b_priority
+			return a<b
+		)
+		var occupied_label_rects:Array[Rect2]=[]
+		var label_size=11 if compact_world_map else 14
+		for id in map_labels:
+			var point=world_point(map,id)
+			var name_text=str(reg.territories[id].name_vi)
+			var label_width=ThemeDB.fallback_font.get_string_size(name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
+			var baselines:Array[Vector2]=[
+				Vector2(point.x+9,point.y-7),
+				Vector2(point.x-label_width-9,point.y-7),
+				Vector2(point.x+9,point.y+label_size+9),
+				Vector2(point.x-label_width-9,point.y+label_size+9),
+				Vector2(point.x-label_width*0.5,point.y-label_size-10),
+				Vector2(point.x-label_width*0.5,point.y+label_size+10)
+			]
+			for baseline in baselines:
+				var rect=Rect2(Vector2(baseline.x,baseline.y-label_size),Vector2(label_width+4,label_size+4))
+				if rect.position.x<4 or rect.end.x>map.size.x-4 or rect.position.y<4 or rect.end.y>map.size.y-4:continue
+				var overlaps=false
+				for occupied in occupied_label_rects:
+					if occupied.intersects(rect):overlaps=true;break
+				if overlaps:continue
+				occupied_label_rects.append(rect)
+				map.draw_string(ThemeDB.fallback_font,baseline,name_text,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,Color("#f5e7c8"))
+				break
 	map.draw.connect(draw_map)
 	map.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
