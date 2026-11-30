@@ -240,8 +240,9 @@ func _ready() -> void:
 		return
 	store.advance_clock(reg,int(Time.get_unix_time_from_system()))
 	apply_settings()
-	if web_qa:menu(store.load_notice)
-	else:journey_screen(store.load_notice)
+	# The village is the playable navigation center on every platform; the
+	# journey board remains one tap away from its "Việc tiếp theo" action.
+	menu(store.load_notice)
 	if "--e4-capture" in OS.get_cmdline_user_args():
 		call_deferred("e4_capture_screens")
 		return
@@ -3264,7 +3265,10 @@ func village_hub(message:String="") -> void:
 	root.add_child(title_row)
 	var heading=label(title_row,str(district[0]).to_upper(),27)
 	heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	label(title_row,"Khu vực làng Lá",15)
+	var built=0
+	for id in district[1]:
+		if int(store.state.building_states[id].level)>0:built+=1
+	label(title_row,str(built)+" / "+str(district[1].size())+" công trình",15)
 	if not message.is_empty():label(root,message,16)
 	var districts_row=HBoxContainer.new()
 	districts_row.add_theme_constant_override("separation",5)
@@ -3272,28 +3276,55 @@ func village_hub(message:String="") -> void:
 	for i in range(districts.size()):
 		var tab=button(districts_row,str(districts[i][0]),func():village_district(i))
 		tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		tab.custom_minimum_size.y=36
+		tab.add_theme_font_size_override("font_size",14)
 		tab.disabled=i==village_district_index
-	var place_grid=GridContainer.new()
-	place_grid.columns=3
-	place_grid.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	place_grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	place_grid.add_theme_constant_override("h_separation",10)
-	place_grid.add_theme_constant_override("v_separation",10)
-	root.add_child(place_grid)
-	for id in district[1]:
+	var scene=Control.new()
+	scene.name="VillageDistrictScene"
+	scene.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scene.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	var viewport_size=get_viewport_rect().size
+	var compact=viewport_size.y<620.0
+	scene.custom_minimum_size.y=clampf(viewport_size.y*0.38,138.0,250.0)
+	scene.clip_contents=true
+	root.add_child(scene)
+	var ground=TextureRect.new()
+	ground.texture=art.texture("environment/village_ground_p3.png")
+	if ground.texture==null:ground.texture=art.texture("environment/village_plate.png")
+	ground.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	ground.stretch_mode=TextureRect.STRETCH_SCALE
+	ground.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	ground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene.add_child(ground)
+	# Building entrances sit on the village scene as individual destinations; the
+	# building screen owns all production, upgrade, and staffing actions.
+	var slots=[Vector2(0.015,0.16),Vector2(0.211,0.04),Vector2(0.407,0.16),Vector2(0.603,0.04),Vector2(0.799,0.16)]
+	for index in range(district[1].size()):
+		var id=str(district[1][index])
 		var state_row=store.state.building_states[id]
 		var place_state="Cấp "+str(int(state_row.level)) if int(state_row.level)>0 else "Chưa dựng • Tổng bộ "+str(int(reg.buildings[id].unlock_hq))
 		if not state_row.upgrade.is_empty():place_state="Đang thi công"
-		var place=button(place_grid,str(reg.buildings[id].name_vi)+"\n"+place_state,func():building_screen(id))
-		place.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		place.size_flags_vertical=Control.SIZE_EXPAND_FILL
-		place.custom_minimum_size.y=112
+		var place=button(scene,str(reg.buildings[id].name_vi)+"\n"+place_state,func():building_screen(id))
+		place.name="BuildingEntrance_"+id
+		place.anchor_left=slots[index].x
+		place.anchor_right=slots[index].x+0.185
+		place.anchor_top=slots[index].y
+		place.anchor_bottom=0.91
+		place.offset_left=2
+		place.offset_right=-2
+		place.offset_top=1
+		place.offset_bottom=-1
 		place.icon=art.texture("environment/buildings/"+id+".png")
 		place.expand_icon=true
 		place.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
-		place.add_theme_constant_override("icon_max_width",82)
-		place.add_theme_font_size_override("font_size",16)
-		place.add_theme_stylebox_override("normal",combat_panel(Color("#263832"),Color("#b69a64"),9))
+		place.add_theme_constant_override("icon_max_width",50 if compact else 68)
+		place.add_theme_font_size_override("font_size",12 if compact else 15)
+		var locked=int(state_row.level)==0
+		place.self_modulate=Color(0.82,0.84,0.78,0.96) if locked else Color.WHITE
+		place.add_theme_stylebox_override("normal",combat_panel(Color(0.055,0.075,0.065,0.38),Color(0.82,0.72,0.52,0.48),14))
+		place.add_theme_stylebox_override("hover",combat_panel(Color(0.10,0.15,0.10,0.82),Color("#f2d08d"),14))
+		place.add_theme_stylebox_override("pressed",combat_panel(Color(0.16,0.20,0.12,0.92),Color("#f2d08d"),14))
+		place.tooltip_text=str(reg.buildings[id].name_vi)+" • "+place_state
 	var actions=HBoxContainer.new()
 	actions.add_theme_constant_override("separation",6)
 	root.add_child(actions)

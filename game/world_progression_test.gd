@@ -294,6 +294,8 @@ func full_recipe_fixture(reg) -> void:
 func beast_capture_fixture(reg) -> void:
 	var store=Store.new()
 	store.save_path="user://world_beast_full_p5.json"
+	for suffix in ["",".bak",".tmp"]:
+		if FileAccess.file_exists(store.save_path+suffix):DirAccess.remove_absolute(store.save_path+suffix)
 	store.new_game(reg)
 	store.state.building_states["BLD-001"].level=15
 	store.state.building_states["BLD-027"].level=1
@@ -305,21 +307,40 @@ func beast_capture_fixture(reg) -> void:
 	var captured=0
 	var bound=0
 	for beast_id in reg.beasts:
-		var won=store.capture_beast(reg,"NIN-001",beast_id)
-		check(won,"P5 capture "+str(beast_id))
+		var req=reg.beasts[beast_id].capture_requires
+		var event_id=store.begin_beast_capture(reg,"NIN-001",beast_id)
+		check(not event_id.is_empty(),"P9 reserve capture seals "+str(beast_id))
+		if event_id.is_empty():continue
+		var encounter=store.state.duplicate(true)
+		encounter.team=["NIN-001"]
+		var stage={"id":"CAPTURE-"+str(beast_id),"name_vi":"Thu phục • "+str(reg.beasts[beast_id].name),"enemy_ids":[],"beast_id":beast_id,"beast_level":int(req.realm)*20+10,"map_profile":str(reg.combat_v3.default_map)}
+		var sim=preload("res://game/combat.gd").new()
+		sim.setup(reg,encounter,stage,4100+captured)
+		for tick in range(24000):
+			sim.tick(0.05)
+			if not sim.outcome.is_empty():break
+		var won=sim.outcome=="win"
+		check(won,"P9 shared combat capture "+str(beast_id))
+		check(store.finish_beast_capture(reg,event_id,won),"P9 capture result commits "+str(beast_id))
 		if not won:continue
 		captured+=1
-		check(not store.capture_beast(reg,"NIN-001",beast_id),"P5 capture unique "+str(beast_id))
+		check(store.begin_beast_capture(reg,"NIN-001",beast_id).is_empty(),"P9 captured beast cannot be recaptured "+str(beast_id))
 		for host in reg.beasts[beast_id].compatibility.preferred_host_ids:
 			if not store.state.owned.has(host):store.grant(reg,host)
 			if store.bind_beast(reg,host,beast_id):
 				bound+=1
 				break
-		check(str(store.state.beasts[beast_id].host)!="","P5 compatible bind "+str(beast_id))
-		check(store.train_beast(reg,beast_id),"P5 train captured "+str(beast_id))
-	check(captured==9 and bound==9,"P5 capture and bind all fixture")
-	check(Guard.valid(reg,store.state),"P5 beast fixture save")
-	print("NARU_WORLD_P5_BEAST_FIXTURE captured=",captured," bound=",bound)
+		check(str(store.state.beasts[beast_id].host)!="","P9 compatible bind "+str(beast_id))
+		check(store.train_beast(reg,beast_id),"P9 train captured "+str(beast_id))
+	check(captured==9 and bound==9,"P9 capture and bind all fixture")
+	check(Guard.valid(reg,store.state),"P9 beast fixture save")
+	var loaded=Store.new()
+	loaded.save_path=store.save_path
+	loaded.load_or_new(reg)
+	check(loaded.state.beasts.size()==9,"P9 all nine captured beasts survive reload")
+	for beast_id in reg.beasts:
+		check(not str(loaded.state.beasts.get(beast_id,{}).get("host","" )).is_empty(),"P9 linked beast survives reload "+str(beast_id))
+	print("NARU_WORLD_P9_CAPTURE_ROSTER battles=",captured," captured=",captured," bound=",bound," reload=",loaded.state.beasts.size())
 
 func beast_capture_battle_fixture(reg) -> void:
 	var store=Store.new()

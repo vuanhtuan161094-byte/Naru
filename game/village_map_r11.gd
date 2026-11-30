@@ -34,7 +34,7 @@ func apply_hub(g) -> bool:
  map.size_flags_vertical=Control.SIZE_EXPAND_FILL
  var viewport_size=game.get_viewport_rect().size
  var compact=viewport_size.y<620.0
- map.custom_minimum_size.y=clampf(viewport_size.y*0.43,156.0,280.0)
+ map.custom_minimum_size.y=clampf(viewport_size.y*0.52,184.0,340.0)
  map.clip_contents=true
  game.root.add_child(map)
  var ground=game.art.texture("environment/village_ground_p3.png")
@@ -57,25 +57,27 @@ func apply_hub(g) -> bool:
    if int(game.store.state.building_states[id].level)>0:built+=1
   var hotspot=Button.new()
   hotspot.name="District%02d"%i
-  hotspot.text=str(district[0])+"\n"+str(built)+" / "+str(district[1].size())+" công trình"
+  hotspot.text=str(district[0])+"\n"+str(built)+" / "+str(district[1].size())+" đã mở"
   hotspot.alignment=HORIZONTAL_ALIGNMENT_CENTER
   hotspot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
   hotspot.expand_icon=true
   hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i]) if not compact else null
-  hotspot.add_theme_constant_override("icon_max_width",72)
-  hotspot.add_theme_font_size_override("font_size",15 if compact else 17)
-  hotspot.tooltip_text="Mở khu vực "+str(district[0])
+  hotspot.add_theme_constant_override("icon_max_width",58 if compact else 78)
+  hotspot.add_theme_font_size_override("font_size",14 if compact else 17)
+  hotspot.tooltip_text="Mở khu vực "+str(district[0])+" • "+", ".join(PackedStringArray(district[1].map(func(id):return str(game.reg.buildings[id].name_vi))))
   hotspot.anchor_left=0.025+float(col)*0.325
   hotspot.anchor_right=0.325+float(col)*0.325
-  hotspot.anchor_top=0.035+float(row)*0.485
-  hotspot.anchor_bottom=0.455+float(row)*0.485
-  hotspot.offset_left=9
-  hotspot.offset_right=-9
-  hotspot.offset_top=8
-  hotspot.offset_bottom=-8
-  hotspot.add_theme_stylebox_override("normal",style(Color(0.08,0.12,0.10,0.58),Color(0.75,0.68,0.48,0.72),10))
-  hotspot.add_theme_stylebox_override("hover",style(Color(0.16,0.21,0.15,0.85),Color("#f2d08d"),10))
-  hotspot.add_theme_stylebox_override("pressed",style(Color(0.20,0.25,0.18,0.92),Color("#f2d08d"),10))
+  hotspot.anchor_top=0.025+float(row)*0.485
+  hotspot.anchor_bottom=0.475+float(row)*0.485
+  hotspot.offset_left=4
+  hotspot.offset_right=-4
+  hotspot.offset_top=3
+  hotspot.offset_bottom=-3
+  # The map remains the focal point; each district is a small signpost rather than a management card.
+  hotspot.add_theme_stylebox_override("normal",style(Color(0.055,0.085,0.07,0.28),Color(0.78,0.69,0.48,0.28),16))
+  hotspot.add_theme_stylebox_override("hover",style(Color(0.09,0.14,0.09,0.72),Color("#f2d08d"),16))
+  hotspot.add_theme_stylebox_override("pressed",style(Color(0.12,0.16,0.10,0.86),Color("#f2d08d"),16))
+  hotspot.add_theme_stylebox_override("focus",style(Color(0.10,0.13,0.09,0.68),Color("#f2d08d"),16))
   hotspot.pressed.connect(Callable(game,"village_district").bind(i))
   map.add_child(hotspot)
  return true
