@@ -47,5 +47,20 @@ func _initialize()->void:
 	loaded.save_path=s.save_path
 	loaded.load_or_new(reg)
 	check(loaded.state.recruit_history.size()==10 and loaded.state.owned.has(target),"reload")
+	var roster=Store.new()
+	roster.save_path="user://naru_roster_reachability_test.json"
+	roster.new_game(reg)
+	roster.state.building_states["BLD-001"].level=5
+	roster.state.building_states["BLD-009"].level=1
+	for ninja_id in reg.ninjas:
+		if roster.state.owned.has(ninja_id):continue
+		var quote=roster.fragment_unlock_quote(reg,ninja_id)
+		if quote.is_empty() or not bool(quote.gate):
+			check(false,"roster target quote "+str(ninja_id))
+			continue
+		roster.state.recruit_fragments[ninja_id]=int(quote.need)
+		check(roster.unlock_by_fragments(reg,ninja_id),"roster target unlock "+str(ninja_id))
+	check(roster.state.owned.size()==144 and Guard.valid(reg,roster.state),"all 144 templates have a valid targeted fragment unlock path")
+	print("NARU_RECRUIT_ROSTER_REACHABILITY_FIXTURE ",roster.state.owned.size(),"/144; fragment stock is a controlled input, not organic acquisition evidence")
 	if failures==0:print("NARU_E1_RECRUIT_PASS")
 	quit(0 if failures==0 else 1)
