@@ -1671,7 +1671,7 @@ func finish(won: bool) -> void:
 	open_screen("results")
 	var result_title="KẾT QUẢ CHƯA LƯU" if capture_battle and not ok else "THU PHỤC THÀNH CÔNG" if capture_battle and won else "PHONG ẤN THẤT BẠI" if capture_battle else "CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI"
 	var banner=PanelContainer.new()
-	banner.custom_minimum_size.y=126
+	banner.custom_minimum_size.y=106
 	banner.add_theme_stylebox_override("panel",combat_panel(Color(0.025,0.055,0.075,0.86),Color("#d8b46d") if won else Color("#b87878"),12))
 	root.add_child(banner)
 	var banner_row=HBoxContainer.new()
@@ -1688,7 +1688,7 @@ func finish(won: bool) -> void:
 	label(outcome,"%.1f giây  •  %s" % [elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],16)
 	e4_metric_grid(banner_row,[["Thời gian","%.1fs"%elapsed],["Combo",combos.size()],["Hình thái",forms.size()]],3)
 	var team_strip=PanelContainer.new()
-	team_strip.custom_minimum_size.y=108
+	team_strip.custom_minimum_size.y=84
 	team_strip.add_theme_stylebox_override("panel",combat_panel(Color(0.04,0.075,0.09,0.74),Color("#687e7b"),10))
 	root.add_child(team_strip)
 	var team_row=HBoxContainer.new()
@@ -1705,7 +1705,7 @@ func finish(won: bool) -> void:
 		if portrait.texture==null:portrait.texture=art.texture("characters/"+str(id)+".png")
 		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		portrait.custom_minimum_size=Vector2(54,66)
+		portrait.custom_minimum_size=Vector2(54,50)
 		portrait.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		member.add_child(portrait)
 		var short_name=str(reg.ninjas[id].name_vi).split(" (")[0]
@@ -1723,11 +1723,12 @@ func finish(won: bool) -> void:
 		result_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(result_row,"ST %.0f • Hồi %.0f • Nhận %.0f • Chặn %.0f • CC %.1fs" % [entry.damage,entry.heal,entry.taken,entry.absorbed,entry.control_applied_s],16)
 	if won and ok:
-		label(rows,"Phần thưởng đã nhận",22)
-		for reward in last_reward:label(rows,"%s +%d" % [reg.resources[reward.resource_id].name_vi,int(reward.qty)],18)
+		var reward_lines=[]
+		for reward in last_reward:reward_lines.append("%s +%d" % [reg.resources[reward.resource_id].name_vi,int(reward.qty)])
+		label(rows,"Phần thưởng • "+(", ".join(reward_lines) if not reward_lines.is_empty() else "Đã nhận"),18)
 		if not store.state.reward_inbox.is_empty():label(rows,"Tài nguyên vượt sức chứa được giữ trong Kho. Nhận tại Thưởng chờ.",16)
 	if won and ok and not capture_battle:
-		label(rows,"Tăng trưởng ninja",22)
+		label(rows,"Tăng trưởng ninja",19)
 		for id in last_growth:
 			var gains=[]
 			for stat in store.state.owned[id].permanent:
