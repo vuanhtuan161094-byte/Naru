@@ -3634,20 +3634,21 @@ func fragment_recruit_screen(message:String="") -> void:
 	actions.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	actions.alignment=BoxContainer.ALIGNMENT_CENTER
 	detail.add_child(actions)
-	if quote.ready:
+	if quote.ready and quote.gate:
 		var unlock=button(actions,"CHIÊU MỘ %s" % str(ninja.name_vi),func():fragment_recruit_screen("Đã chiêu mộ" if store.unlock_by_fragments(reg,fragment_selected_id) else "Chưa đủ điều kiện"))
 		unlock.custom_minimum_size.y=56
 		unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	else:
-		var qty=mini(20,int(quote.need)-int(quote.stock))
-		var cost={}
-		for key in quote.cost:cost[key]=int(quote.cost[key])*qty
-		var ryo=button(actions,"ĐỔI MẢNH • %d SAO • %d RYO" % [int(cost["RES-134"]),int(cost["RES-001"])],func():fragment_recruit_screen("Đã đổi mảnh" if store.buy_target_fragments(reg,fragment_selected_id,qty) else "Chưa đủ điều kiện"))
+		var purchase=store.target_fragment_purchase_quote(reg,fragment_selected_id)
+		var qty=int(purchase.get("quantity",0))
+		var cost:Dictionary=purchase.get("cost",{})
+		var ryo=button(actions,"ĐỔI %d MẢNH • %d SAO • %d RYO" % [qty,int(cost.get("RES-134",0)),int(cost.get("RES-001",0))],func():fragment_recruit_screen("Đã đổi %d mảnh" % qty if store.buy_target_fragments(reg,fragment_selected_id,qty) else "Chưa đủ điều kiện"))
 		ryo.custom_minimum_size.y=56
 		ryo.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		ryo.disabled=not quote.gate or not store.has_cost(cost)
+		ryo.disabled=not bool(purchase.get("ready",false))
 		if not quote.gate:label(actions,"Cần Tổng bộ cấp 5 và Điện thức tỉnh.",16)
-		else:journey_shortages(actions,Journey.missing(store.state,cost))
+		elif qty==0:journey_shortages(actions,Journey.missing(store.state,quote.cost))
+		else:label(actions,"Đổi %d / %d mảnh còn thiếu trong một giao dịch." % [qty,int(purchase.remaining)],16).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		button(actions,"Nguồn mảnh sao",func():resource_detail("RES-134"))
 		label(actions,"Mỗi ninja cần %d mảnh để gia nhập. Thưởng ải, thí luyện và nhiệm vụ cung cấp nguyên liệu." % int(quote.need),17).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	button(actions,"Chiêu mộ thông thường",recruit_screen)

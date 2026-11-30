@@ -177,9 +177,21 @@ func fragment_unlock_quote(reg,id:String) -> Dictionary:
 	var gate=Village.level(state,"BLD-001")>=5 and Village.level(state,"BLD-009")>0
 	return {"need":need,"stock":stock,"gate":gate,"cost":{"RES-134":2*scale,"RES-001":200*scale},"quality":q,"ready":stock>=need}
 
+func target_fragment_purchase_quote(reg,id:String) -> Dictionary:
+	var q=fragment_unlock_quote(reg,id)
+	if q.is_empty():return {}
+	var remaining=clampi(int(q.need)-int(q.stock),0,150)
+	var quantity=remaining
+	for resource in q.cost:
+		var unit_cost=int(q.cost[resource])
+		if unit_cost>0:quantity=mini(quantity,floori(float(state.inventory.get(resource,0))/float(unit_cost)))
+	var cost={}
+	for resource in q.cost:cost[resource]=int(q.cost[resource])*quantity
+	return {"quantity":quantity,"remaining":remaining,"cost":cost,"ready":bool(q.gate) and quantity>0}
+
 func buy_target_fragments(reg,id:String,quantity:int) -> bool:
 	var q=fragment_unlock_quote(reg,id)
-	if q.is_empty() or not q.gate or quantity<1 or quantity>20 or quantity>int(q.need)-int(q.stock):return false
+	if q.is_empty() or not q.gate or quantity<1 or quantity>150 or quantity>int(q.need)-int(q.stock):return false
 	var cost={}
 	for k in q.cost:cost[k]=int(q.cost[k])*quantity
 	if not has_cost(cost):return false
@@ -190,7 +202,7 @@ func buy_target_fragments(reg,id:String,quantity:int) -> bool:
 
 func unlock_by_fragments(reg,id:String) -> bool:
 	var q=fragment_unlock_quote(reg,id)
-	if q.is_empty() or not q.ready:return false
+	if q.is_empty() or not q.gate or not q.ready:return false
 	var prior=state.duplicate(true)
 	var old_rng=rng.state
 	state.recruit_fragments[id]=int(q.stock)-int(q.need)

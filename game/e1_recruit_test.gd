@@ -35,14 +35,21 @@ func _initialize()->void:
 	s.state.building_states["BLD-009"].level=1
 	s.state.inventory["RES-134"]=100000
 	s.state.inventory["RES-001"]=1000000
-	while int(s.fragment_unlock_quote(reg,target).stock)<int(q.need):
-		var qty=mini(20,int(q.need)-int(s.fragment_unlock_quote(reg,target).stock))
-		if not s.buy_target_fragments(reg,target,qty):check(false,"fragment exchange");break
+	var purchase=s.target_fragment_purchase_quote(reg,target)
+	check(int(purchase.quantity)==int(q.need) and int(purchase.cost["RES-134"])==int(q.cost["RES-134"])*int(q.need),"target exchange quote batches exact remaining cost")
+	var stars_before=int(s.state.inventory["RES-134"])
+	check(s.buy_target_fragments(reg,target,int(purchase.quantity)),"bulk target fragment exchange")
+	check(stars_before-int(s.state.inventory["RES-134"])==int(purchase.cost["RES-134"]),"bulk exchange debits exact quoted stars")
 	var recruit_count_before=int(s.state.daily_counts.get("recruit",0))
 	check(s.unlock_by_fragments(reg,target) and s.state.owned.has(target),"fragment unlock")
 	check(int(s.state.daily_counts.get("recruit",0))==recruit_count_before+1 and int(s.state.lifetime_counts.get("recruit",0))==recruit_count_before+1,"fragment recruitment counts toward daily quest progress")
 	check(not s.unlock_by_fragments(reg,target),"no repeat unlock")
 	check(Guard.valid(reg,s.state),"valid save")
+	var blocked=Store.new()
+	blocked.new_game(reg)
+	var blocked_quote=blocked.fragment_unlock_quote(reg,target)
+	blocked.state.recruit_fragments[target]=int(blocked_quote.need)
+	check(not blocked_quote.gate and not blocked.unlock_by_fragments(reg,target) and not blocked.state.owned.has(target),"target unlock still requires the fragment shop progression gate")
 	var loaded=Store.new()
 	loaded.save_path=s.save_path
 	loaded.load_or_new(reg)
@@ -62,12 +69,11 @@ func _initialize()->void:
 		if quote.is_empty() or not bool(quote.gate):
 			check(false,"roster target quote "+str(ninja_id))
 			continue
-		while int(roster.fragment_unlock_quote(reg,ninja_id).stock)<int(quote.need):
-			var quantity=mini(20,int(quote.need)-int(roster.fragment_unlock_quote(reg,ninja_id).stock))
-			if not roster.buy_target_fragments(reg,ninja_id,quantity):
-				check(false,"roster fragment shop purchase "+str(ninja_id))
-				break
-			fragment_purchases+=1
+		var purchase_quote=roster.target_fragment_purchase_quote(reg,ninja_id)
+		check(int(purchase_quote.quantity)==int(quote.need)-int(quote.stock),"roster bulk quote "+str(ninja_id))
+		if not roster.buy_target_fragments(reg,ninja_id,int(purchase_quote.quantity)):
+			check(false,"roster fragment shop purchase "+str(ninja_id))
+		else:fragment_purchases+=1
 		check(roster.unlock_by_fragments(reg,ninja_id),"roster target unlock "+str(ninja_id))
 	check(roster.state.owned.size()==144 and Guard.valid(reg,roster.state),"all 144 templates have a valid targeted fragment unlock path")
 	print("NARU_RECRUIT_ROSTER_REACHABILITY_FIXTURE ",roster.state.owned.size(),"/144 purchases=",fragment_purchases," controlled_currency=true organic_acquisition=false")

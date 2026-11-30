@@ -16,14 +16,15 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 - The earned-only 90-day run cleared 120/120 stages, saw 150/150 resources, settled 63/63 recipes, owned 142/144 ninja, held 11 summons and 55 gear instances, and captured/bound 5/9 beasts. It recorded no progression stall or watchdog; strict reload reconciled 22 state fields. This is an observed play path, not proof that the unowned roster or four unobserved beasts are unreachable.
 - E1 verified a targeted fragment-shop path for all 144 ninja using controlled currency (`organic_acquisition=false`). The current player path still needs a natural endgame collection observation and a review of fragment-currency yield.
 - The branch's shared battle UI captures a beast through the common Combat screen; result-save retry and interrupted-seal refund are wired. The current working tree upgrades the focused fixture to run and reload all nine through shared combat with controlled seals and a high-power test ninja; this demonstrates mechanic coverage, not organic capture timing.
-- Current working UI changes start every platform in the Leaf Village and replace the village-management grid with interactive map entrances. Local Godot route smoke and the world-progression fixture pass; the changed UI has not yet received exact-SHA CI or visual review.
+- Player-facing UI changes now committed at `b255c9de` (Leaf Village center and interactive building entrances), `24ec4f18` (ninja growth screens centered on the selected character), and `78be1bc3` (single-pull character reveal). Visual review and exact-SHA CI for those changes are still pending; run `46352596205` remained queued at the last check.
+- Targeted fragment recruitment now quotes the full affordable quantity up to the configured maximum of 150, debits the same per-fragment cost in one transaction, and enforces the HQ/awakening gate both when buying and unlocking. The roster fixture exercises all 144 identities with controlled currency; this is reachability evidence, not organic acquisition.
 - Runtime combat evidence is scoped. The latest ledger observed 467/677 eligible passive IDs and 4/12 combos; seven forms were not activated in the focused fixture. Preserve all 186 source-gated passives, reflection/era holds, and explicit fallbacks. Do not infer missing effects or declare all catalog entries validated.
 - The owner-approved public art pack covers 12 character identities. [`ART_ASSET_BACKLOG.csv`](ART_ASSET_BACKLOG.csv) tracks 132 roster identities still needing approved assets. Art remains on hold; do not promote pending/private R16 work.
 
 ## Continue next
 
-1. Commit and push the current Leaf Village UI and all-nine shared-capture fixture. Run `godot-smoke.yml` on that exact branch SHA, then inspect its updated Web screenshots and native video before calling the UI complete.
-2. Trace and close the natural late-game gaps: two unowned ninja and four unobserved captures after 90 days. Keep the controlled 144-unlock fixture distinct from organic progression; do not grant unearned roster or seals in the actual game.
+1. Commit and push the bulk target-fragment purchase/UI change. Run `godot-smoke.yml` on that exact branch SHA, then inspect its updated Web screenshots and native video before calling the UI complete.
+2. Keep the natural 90-day observations separate from controlled reachability: the prior sample owned 142 ninja and captured/bound five beasts. Continue tracing endgame resource yield if a real player route stalls; do not grant unearned roster or seals in the actual game.
 3. Address remaining player-visible incomplete functions and connections among progression, combat, buildings, production, resources, and rewards. Keep One Game and existing services authoritative.
 4. Improve eligible passive/combo/form mechanics by confirmed contract and actual runtime effect. Do not test every skill repeatedly, change tests to force PASS, clear source holds, or claim full semantics from aggregate receipts.
 5. Finish dedicated-screen layout and touch flow where current captures show clipped primary actions or dashboard-like presentation. Use fallback art; no AI asset production is requested.
@@ -33,4 +34,5 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 
 - Godot 4.4.1 `world_progression_test.gd`: PASS, including all nine shared-combat capture transactions, nine compatible bindings, and reload of all nine.
 - Local route smoke: boot to village → open district → open building: PASS.
+- Local Godot 4.7.2 `e1_recruit_test.gd`: PASS, 144/144 targeted-fragment reachability in 141 controlled bulk purchases, with exact cost debit and progression gate checks. Local fragment-screen smoke bought the full affordable quantity, then recruited the selected ninja through the screen.
 - `git diff --check`: PASS. These local checks do not replace the pending exact-SHA CI or visual review.
