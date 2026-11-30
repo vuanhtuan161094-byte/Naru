@@ -50,6 +50,7 @@ var battle_selected_portrait: TextureRect
 var battle_skill_info: Label
 var battle_state_info: Label
 var battle_mini: HBoxContainer
+var battle_pause_button: Button
 var battle_observe_button: Button
 var battle_detail_button: Button
 var battle_grid_button: Button
@@ -933,6 +934,7 @@ func battle_view() -> void:
 	battle_grid=false
 	battle_action_groups.clear()
 	battle_speed_buttons.clear()
+	battle_pause_button=null
 	inspected_uid=0
 	hud_clock=1.0
 	form_actions.clear()
@@ -951,8 +953,7 @@ func battle_view() -> void:
 	status.add_theme_color_override("font_color",Color("#f4d39a"))
 	battle_team_status=label(toolbar,"6 VS 6",14)
 	battle_team_status.custom_minimum_size.x=105
-	var pause_button:Button
-	pause_button=combat_button(toolbar,"Tạm dừng",func():paused=not paused;pause_button.text="Tiếp tục" if paused else "Tạm dừng",88)
+	battle_pause_button=combat_button(toolbar,"Tạm dừng",func():toggle_battle_pause(),88)
 	for speed in [1.0,2.0,4.0]:
 		var b=combat_button(toolbar,str(int(speed))+"x",func():battle_speed=speed;refresh_battle_toggles(),38)
 		battle_speed_buttons[speed]=b
@@ -1144,6 +1145,10 @@ func combat_button(parent:Node,caption:String,action:Callable,w:float) -> Button
 	b.add_theme_stylebox_override("hover",combat_panel(Color("#3a3c43"),Color("#e7bf76")))
 	b.add_theme_stylebox_override("pressed",combat_panel(Color("#685031"),Color("#e7bf76")))
 	return b
+
+func toggle_battle_pause() -> void:
+	paused=not paused
+	if is_instance_valid(battle_pause_button):battle_pause_button.text="Tiếp tục" if paused else "Tạm dừng"
 
 func combat_meter(parent:Node,col:Color) -> ProgressBar:
 	var bar=ProgressBar.new()
