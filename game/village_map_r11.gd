@@ -47,7 +47,8 @@ func apply_hub(g) -> bool:
   bg.mouse_filter=Control.MOUSE_FILTER_IGNORE
   bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
   map.add_child(bg)
- var sample=[1,3,9,11,17,24]
+ # Scene composition uses real existing building images; the text button remains the district entrance.
+ var focal=[1,3,9,11,17,24]
  for i in range(DISTRICTS.size()):
   var district=DISTRICTS[i]
   var col=i%3
@@ -62,8 +63,28 @@ func apply_hub(g) -> bool:
   hotspot.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
   hotspot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
   hotspot.expand_icon=true
-  hotspot.icon=game.art.texture("environment/buildings/BLD-%03d.png"%sample[i]) if not compact else null
-  hotspot.add_theme_constant_override("icon_max_width",58 if compact else 78)
+  # Compose depth with three building sprites instead of a tiny isolated icon.
+  var group_ids:Array=[str(district[1][0]),"BLD-%03d"%focal[i],str(district[1][4])]
+  if group_ids[0]==group_ids[1]:group_ids[0]=str(district[1][1])
+  if group_ids[2]==group_ids[1]:group_ids[2]=str(district[1][3])
+  var bounds=Vector2(0.025+float(col)*0.325,0.025+float(row)*0.485)
+  for slot in [0,2,1]:
+   var id:String=group_ids[slot]
+   var sprite=TextureRect.new()
+   sprite.texture=game.art.texture("environment/buildings/"+id+".png")
+   if sprite.texture==null:continue
+   sprite.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+   sprite.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+   sprite.mouse_filter=Control.MOUSE_FILTER_IGNORE
+   var center_x=bounds.x+0.15+float(slot-1)*0.091
+   var width=0.164 if slot==1 else 0.115
+   sprite.anchor_left=center_x-width*0.5
+   sprite.anchor_right=center_x+width*0.5
+   sprite.anchor_top=bounds.y+(0.015 if slot==1 else 0.06)
+   sprite.anchor_bottom=bounds.y+(0.365 if slot==1 else 0.32)
+   if int(game.store.state.building_states[id].level)==0:sprite.modulate=Color(0.75,0.79,0.73,0.92)
+   map.add_child(sprite)
+  hotspot.icon=null
   hotspot.add_theme_font_size_override("font_size",14 if compact else 17)
   hotspot.add_theme_color_override("font_shadow_color",Color("#17231c"))
   hotspot.add_theme_constant_override("shadow_offset_x",1)
@@ -71,14 +92,14 @@ func apply_hub(g) -> bool:
   hotspot.tooltip_text="Mở khu vực "+str(district[0])+" • "+", ".join(PackedStringArray(district[1].map(func(id):return str(game.reg.buildings[id].name_vi))))
   hotspot.anchor_left=0.025+float(col)*0.325
   hotspot.anchor_right=0.325+float(col)*0.325
-  hotspot.anchor_top=0.025+float(row)*0.485
+  hotspot.anchor_top=0.365+float(row)*0.485
   hotspot.anchor_bottom=0.475+float(row)*0.485
   hotspot.offset_left=4
   hotspot.offset_right=-4
   hotspot.offset_top=3
   hotspot.offset_bottom=-3
   # Keep the map visible; labels and existing building marks act as scene hotspots.
-  hotspot.add_theme_stylebox_override("normal",style(Color(0,0,0,0),Color(0,0,0,0),16))
+  hotspot.add_theme_stylebox_override("normal",style(Color(0.10,0.14,0.10,0.75),Color(0.78,0.69,0.45,0.7),8))
   hotspot.add_theme_stylebox_override("hover",style(Color(0.09,0.14,0.09,0.22),Color(0.95,0.82,0.56,0.72),16))
   hotspot.add_theme_stylebox_override("pressed",style(Color(0.12,0.16,0.10,0.36),Color("#f2d08d"),16))
   hotspot.add_theme_stylebox_override("focus",style(Color(0.10,0.13,0.09,0.28),Color("#f2d08d"),16))
