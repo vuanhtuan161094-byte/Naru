@@ -1984,7 +1984,7 @@ func inventory_screen() -> void:
 	var visible_count=0
 	for r in resources:
 		var matches_category=inventory_group=="all" or str(r.category) in current_group.categories
-		var matches_query=inventory_query=="" or (str(r.name_vi)+" "+str(r.id)).to_lower().contains(inventory_query.to_lower())
+		var matches_query=inventory_query=="" or str(r.name_vi).to_lower().contains(inventory_query.to_lower())
 		if matches_category and matches_query:visible_count+=1
 	label(root,"KHO ĐỒ  •  %d vật phẩm" % visible_count,26)
 	var row=HBoxContainer.new()
@@ -2017,7 +2017,7 @@ func inventory_screen() -> void:
 	for r in resources:
 		var id=str(r.id)
 		if inventory_group!="all" and not str(r.category) in current_group.categories:continue
-		if inventory_query!="" and not (str(r.name_vi)+" "+id).to_lower().contains(inventory_query.to_lower()):continue
+		if inventory_query!="" and not str(r.name_vi).to_lower().contains(inventory_query.to_lower()):continue
 		var amount=int(store.state.inventory.get(id,0))
 		var cap=int(Village.capacity(store.state,id))
 		var quantity_text=str(amount)
@@ -2779,11 +2779,20 @@ func quest_screen(message: String="") -> void:
 		var progress=ProgressBar.new()
 		progress.max_value=maxi(1,int(q.objective.count))
 		progress.value=minf(float(count),progress.max_value)
-		progress.custom_minimum_size=Vector2(125,20)
+		progress.custom_minimum_size=Vector2(125,14)
 		progress.show_percentage=false
 		progress.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+		var progress_track=StyleBoxFlat.new()
+		progress_track.bg_color=Color("#45564e")
+		progress_track.set_corner_radius_all(4)
+		var progress_fill=StyleBoxFlat.new()
+		progress_fill.bg_color=Color("#e1b76b") if count>=int(q.objective.count) else Color("#79bd8c")
+		progress_fill.set_corner_radius_all(4)
+		progress.add_theme_stylebox_override("background",progress_track)
+		progress.add_theme_stylebox_override("fill",progress_fill)
 		card.add_child(progress)
-		label(card,"%d/%d" % [count,int(q.objective.count)],14)
+		var progress_label=label(card,"%d/%d" % [count,int(q.objective.count)],14)
+		progress_label.modulate=Color("#f2dfbd")
 		var b=button(card,"Đã nhận" if done else "Nhận thưởng" if count>=int(q.objective.count) else "Chưa đạt",func():quest_screen("Đã nhận" if store.claim_quest(reg,id) else "Chưa hoàn thành"))
 		b.disabled=done or count<int(q.objective.count)
 		b.tooltip_text="Thưởng: "+cost_text(q.reward)
@@ -3976,7 +3985,7 @@ func wiki_screen() -> void:
 	var db=wiki_database()
 	var ids=[]
 	for key in db:
-		if wiki_query.is_empty() or (wiki_name(key,db[key])+" "+str(key)).to_lower().contains(wiki_query.to_lower()):ids.append(key)
+		if wiki_query.is_empty() or wiki_name(key,db[key]).to_lower().contains(wiki_query.to_lower()):ids.append(key)
 	var last=maxi(0,ceili(float(ids.size())/20.0)-1)
 	wiki_page=clampi(wiki_page,0,last)
 	var pagination=HBoxContainer.new()
