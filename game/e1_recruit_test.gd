@@ -52,15 +52,24 @@ func _initialize()->void:
 	roster.new_game(reg)
 	roster.state.building_states["BLD-001"].level=5
 	roster.state.building_states["BLD-009"].level=1
+	# Controlled currency isolates the target-fragment shop route from long-run economy balance.
+	roster.state.inventory["RES-134"]=10000000
+	roster.state.inventory["RES-001"]=100000000
+	var fragment_purchases=0
 	for ninja_id in reg.ninjas:
 		if roster.state.owned.has(ninja_id):continue
 		var quote=roster.fragment_unlock_quote(reg,ninja_id)
 		if quote.is_empty() or not bool(quote.gate):
 			check(false,"roster target quote "+str(ninja_id))
 			continue
-		roster.state.recruit_fragments[ninja_id]=int(quote.need)
+		while int(roster.fragment_unlock_quote(reg,ninja_id).stock)<int(quote.need):
+			var quantity=mini(20,int(quote.need)-int(roster.fragment_unlock_quote(reg,ninja_id).stock))
+			if not roster.buy_target_fragments(reg,ninja_id,quantity):
+				check(false,"roster fragment shop purchase "+str(ninja_id))
+				break
+			fragment_purchases+=1
 		check(roster.unlock_by_fragments(reg,ninja_id),"roster target unlock "+str(ninja_id))
 	check(roster.state.owned.size()==144 and Guard.valid(reg,roster.state),"all 144 templates have a valid targeted fragment unlock path")
-	print("NARU_RECRUIT_ROSTER_REACHABILITY_FIXTURE ",roster.state.owned.size(),"/144; fragment stock is a controlled input, not organic acquisition evidence")
+	print("NARU_RECRUIT_ROSTER_REACHABILITY_FIXTURE ",roster.state.owned.size(),"/144 purchases=",fragment_purchases," controlled_currency=true organic_acquisition=false")
 	if failures==0:print("NARU_E1_RECRUIT_PASS")
 	quit(0 if failures==0 else 1)

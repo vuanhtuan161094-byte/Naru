@@ -951,8 +951,8 @@ func battle_view() -> void:
 	status.add_theme_color_override("font_color",Color("#f4d39a"))
 	battle_team_status=label(toolbar,"6 VS 6",14)
 	battle_team_status.custom_minimum_size.x=105
-	var pause_button=combat_button(toolbar,"Tạm dừng",func():pass,88)
-	pause_button.pressed.connect(func():paused=not paused;pause_button.text="Tiếp tục" if paused else "Tạm dừng")
+	var pause_button:Button
+	pause_button=combat_button(toolbar,"Tạm dừng",func():paused=not paused;pause_button.text="Tiếp tục" if paused else "Tạm dừng",88)
 	for speed in [1.0,2.0,4.0]:
 		var b=combat_button(toolbar,str(int(speed))+"x",func():battle_speed=speed;refresh_battle_toggles(),38)
 		battle_speed_buttons[speed]=b
