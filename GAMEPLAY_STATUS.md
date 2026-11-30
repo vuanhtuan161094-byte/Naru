@@ -143,3 +143,5 @@ Legal allied target prioritization, retained D4 manual_stance routes, combo sign
 
 ## Product UI follow-up — 2026-11-30
 Code SHA `1a021b0` fixes player-visible missing-glyph markers on formation, resource, reward, and trade actions, and restores distinct status colors on the nine-beast screen by removing the duplicate style override and generic building icon. Focused Godot 4.4.1 registry/startup smoke passes; Web runtime screenshots and exact-SHA CI are pending. The earlier exact-SHA CI on `86f61f2` remains in progress and does not validate this follow-up.
+
+Code SHA `b4a77e1` removes the opaque panels from the Leaf Village home map and centers its existing district marks; all six navigation callbacks remain intact. Godot 4.4.1 one-frame startup reaches the hub without a script error. Visual review awaits the exact-SHA browser capture.
