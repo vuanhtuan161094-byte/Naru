@@ -140,3 +140,6 @@ V10 exact a8830459 CI 45638173068 full success: 1146 timed P2, 31 DOT+3 drain fi
 
 ### V11 follow-up runtime tuning
 Legal allied target prioritization, retained D4 manual_stance routes, combo signature index, ninken tracking confirms actual in-range or forward movement (not spawn/selection), cached allied movement candidates, cumulative fractional hit schedule (resolution remains 50ms), valid grade/branch operation for passive potency, self-only B2 conditional secondary during matching committed active parent; combo secondary with no duration remains explicit review HOLD. No new source/reflection clearance. No claim of full 864 semantic validation.
+
+## Product UI follow-up — 2026-11-30
+Code SHA `1a021b0` fixes player-visible missing-glyph markers on formation, resource, reward, and trade actions, and restores distinct status colors on the nine-beast screen by removing the duplicate style override and generic building icon. Focused Godot 4.4.1 registry/startup smoke passes; Web runtime screenshots and exact-SHA CI are pending. The earlier exact-SHA CI on `86f61f2` remains in progress and does not validate this follow-up.

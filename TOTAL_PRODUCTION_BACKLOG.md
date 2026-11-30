@@ -44,4 +44,5 @@ Commit `b3b4293fdd76c3ce103c9a9cd963e3a21c463ec4`; [Godot DEV CI 46342773495](ht
 - Local Godot 4.4.1 beast UI smoke: PASS, all nine beast cards show the capture realm and seal requirement.
 - Browser smoke now asserts that all nine visible beast cards show the capture gate and no internal content IDs; its exact-SHA screenshot run is pending.
 - Local Web launcher smoke: PASS, server binds `127.0.0.1`, opens the packaged `index.html`, and shuts down cleanly.
+- Runtime review of the prior browser capture found unsupported arrow/triangle glyphs rendered as missing boxes, and the beast-card state styling was overwritten while all cards shared a building icon. Code SHA `1a021b0` replaces those labels with readable text, preserves state-specific card colors, and removes the misleading icon. Godot 4.4.1 registry/startup smoke and `git diff --check` pass on this code; exact-SHA Web screenshot and CI are still pending.
 - `git diff --check`: PASS. These local checks do not replace the pending exact-SHA CI or visual review.
