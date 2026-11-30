@@ -91,6 +91,7 @@ var quest_filter=0
 var gear_filter_quality=0
 var gear_filter_query=""
 var gear_filter_ready=false
+var gear_detail_return_ninja_id=""
 var expedition_filter=0
 var production_filter=0
 var expedition_query=""
@@ -1624,12 +1625,13 @@ func skill_screen(id: String,message: String="") -> void:
 					button(row,str(branch.name_vi),func():skill_screen(id,"Đã chọn nhánh" if store.choose_skill_branch(reg,id,skill_id,branch.id) else "Không thể chọn"))
 
 func gear_screen(message: String="") -> void:
-	open_screen("inventory")
+	gear_detail_return_ninja_id=""
+	open_screen("gear")
 	label(root,"TRANG BỊ • kho cá nhân",30)
 	label(root,message,18)
 	var nav=HBoxContainer.new()
 	root.add_child(nav)
-	button(nav,"Trở về",func():menu())
+	button(nav,"Trở về kho",inventory_screen)
 	button(nav,"Công thức chế tạo",gear_craft_screen)
 	var scroll=ScrollContainer.new()
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -1693,7 +1695,7 @@ func gear_craft_screen() -> void:
 			early.disabled=Village.level(store.state,"BLD-001")<2 or Village.level(store.state,"BLD-002")==0 or not store.has_cost(q)
 
 func gear_detail(id: String,message: String="") -> void:
-	open_screen("inventory")
+	open_screen("gear_detail")
 	var g=store.state.gear_instances[id]
 	var def=reg.gear_templates[g.template_id]
 	label(root,"%s +%d" % [def.name_vi,int(g.enhance)],30)
@@ -1715,7 +1717,8 @@ func gear_detail(id: String,message: String="") -> void:
 		var salvage_cost=[]
 		for resource in refunds:salvage_cost.append(str(reg.resources[resource].name_vi)+" ×"+str(refunds[resource]))
 		button(root,"Tháo dỡ (mất trang bị): "+", ".join(PackedStringArray(salvage_cost)),func():salvage_confirm_screen(id))
-	button(root,"Trở về",func():gear_screen())
+	var return_ninja=gear_detail_return_ninja_id if not gear_detail_return_ninja_id.is_empty() else str(g.owner)
+	button(root,"Trở về",func():ninja_gear_screen(return_ninja) if not return_ninja.is_empty() else gear_screen())
 	var scroll=ScrollContainer.new()
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	root.add_child(scroll)
@@ -1729,11 +1732,12 @@ func gear_detail(id: String,message: String="") -> void:
 		var resource=str(gem.resource_id)
 		var gems=HBoxContainer.new()
 		rows.add_child(gems)
-		button(gems,"Khảm "+resource+" ("+str(store.state.inventory.get(resource,0))+")",func():gear_detail(id,"Đã khảm" if store.socket_gear(reg,id,resource) else "Thiếu đá hoặc ô trống"))
-		if resource in g.gems:button(gems,"Tháo "+resource,func():gear_detail(id,"Đã tháo" if store.socket_gear(reg,id,resource,true) else "Lỗi"))
+		var resource_name=str(reg.resources[resource].name_vi)
+		button(gems,"Khảm "+resource_name+" ("+str(store.state.inventory.get(resource,0))+")",func():gear_detail(id,"Đã khảm" if store.socket_gear(reg,id,resource) else "Thiếu đá hoặc ô trống"))
+		if resource in g.gems:button(gems,"Tháo "+resource_name,func():gear_detail(id,"Đã tháo" if store.socket_gear(reg,id,resource,true) else "Lỗi"))
 
 func salvage_confirm_screen(id:String) -> void:
-	open_screen("inventory")
+	open_screen("gear_detail")
 	var refunds=Activities.salvage_quote(reg,store.state,id)
 	label(root,"THÁO DỠ TRANG BỊ",26)
 	if refunds.is_empty():label(root,"Trang bị không thể tháo dỡ.",18)
@@ -2834,8 +2838,12 @@ func affix_screen(id: String,message: String="") -> void:
 	for i in range(affixes.size()):
 		var a=affixes[i]
 		button(rows,"%s +%s • Tẩy luyện (5 vật liệu)" % [a.stat,a.value],func():affix_screen(id,"Đã tạo đề xuất" if store.reroll_affix(reg,id,i) else "Thiếu nguyên liệu / cần xử lý đề xuất"))
-	label(rows,"Bộ: "+str(item.get("set_id","")),18)
-	if str(item.get("set_id",""))=="":
+	var set_id=str(item.get("set_id",""))
+	var set_name="Chưa gắn bộ"
+	for rule in reg.gear_rules.sets:
+		if str(rule.id)==set_id:set_name=str(rule.name_vi);break
+	label(rows,"Bộ trang bị: "+set_name,18)
+	if set_id=="":
 		for rule in reg.gear_rules.sets:
 			if reg.gear_templates[item.template_id].slot_id in rule.eligible_slots:button(rows,"Gắn bộ "+str(rule.name_vi)+" (5 vật liệu)",func():affix_screen(id,"Đã gắn bộ" if store.set_gear_set(reg,id,rule.id) else "Thiếu điều kiện"))
 
@@ -3003,14 +3011,14 @@ func open_screen(id: String) -> void:
 	header.visible=id!="battle"
 	navigation.visible=id=="home"
 	scene_back.visible=id!="battle" and id!="home"
-	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","forms":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","passive":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
+	var landscape={"home":"environment/village_plate.png","building":"environment/village_plate.png","village_hub":"environment/village_plate.png","ninja_hub":"environment/arena_open_r3.png","ninja_roster":"environment/arena_open_r3.png","ninja_detail":"environment/arena_open_r3.png","ninja_gear":"environment/arena_open_r3.png","awakening":"environment/arena_open_r3.png","forms":"environment/arena_open_r3.png","skill_tree":"environment/arena_open_r3.png","passive":"environment/arena_open_r3.png","formation":"environment/arena_open_r3.png","recruit":"environment/village_plate.png","campaign":"environment/arena_open_r3.png","adventure_hub":"environment/arena_open_r3.png","activities":"environment/arena_open_r3.png","expeditions":"environment/arena_open_r3.png","beasts":"environment/arena_open_r3.png","beast_detail":"environment/arena_open_r3.png","contracts":"environment/arena_open_r3.png","contract_detail":"environment/arena_open_r3.png","bloodline":"environment/arena_open_r3.png","squad":"environment/arena_open_r3.png","squad_detail":"environment/arena_open_r3.png","squad_formation":"environment/arena_open_r3.png","training":"environment/arena_open_r3.png","mission":"environment/arena_open_r3.png","mission_detail":"environment/arena_open_r3.png","frontier":"environment/arena_open_r3.png","resource_detail":"environment/village_plate.png","gear":"environment/village_plate.png","gear_detail":"environment/village_plate.png","gear_affix":"environment/village_plate.png","gear_material":"environment/village_plate.png","profession":"environment/village_plate.png","reward_inbox":"environment/village_plate.png","craft":"environment/village_plate.png","diplomacy":"environment/arena_open_r3.png","save":"environment/village_plate.png"}
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
-	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
+	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","ninja_gear":"Trang bị ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","gear":"Trang bị","gear_detail":"Chi tiết trang bị","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
 	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
-	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
-	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","forms":"Ninja","gear":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu","save":"Cài đặt"},false)
+	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","ninja_gear":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
+	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","forms":"Ninja","gear":"Kho","gear_detail":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu","save":"Cài đặt"},false)
 	if is_instance_valid(e4_section_caption):e4_section_caption.text=str(section.get(id,"Nhẫn giới")).to_upper()
 	for item in navigation.get_children():
 		if item is Button:
@@ -3220,7 +3228,8 @@ func stat_title(key: String) -> String:
 	return str(titles.get(key,key))
 
 func ninja_gear_screen(id: String) -> void:
-	open_screen("ninja_detail")
+	gear_detail_return_ninja_id=id
+	open_screen("ninja_gear")
 	product_art_header(root,"portraits/"+id+".png","TRANG BỊ",str(reg.ninjas[id].name_vi),76)
 	var nav=HBoxContainer.new()
 	root.add_child(nav)
@@ -3232,15 +3241,17 @@ func ninja_gear_screen(id: String) -> void:
 	rows.add_child(grid)
 	for i in range(1,17):
 		var slot="EQ-%03d" % i
+		var slot_name=str(reg.gear_templates.get(slot+"-Q1",{}).get("name_vi","Trang bị"))
+		var slot_label="Ô "+str(i)+" • "+slot_name
 		var equipped=store.state.owned[id].gear.get(slot,"")
 		var panel=PanelContainer.new()
 		panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		grid.add_child(panel)
 		var cell=VBoxContainer.new()
 		panel.add_child(cell)
-		if equipped!="":button(cell,"%s • %s" % [slot,reg.gear_templates[store.state.gear_instances[equipped].template_id].name_vi],func():gear_detail(equipped))
+		if equipped!="":button(cell,slot_label+" • "+str(reg.gear_templates[store.state.gear_instances[equipped].template_id].name_vi),func():gear_detail(equipped))
 		else:
-			label(cell,slot+" • "+str(reg.gear_templates.get(slot+"-Q1",{}).get("name_vi","Trang bị"))+" • Trống",15)
+			label(cell,slot_label+" • Trống",15)
 		for gear_id in store.state.gear_instances:
 			var g=store.state.gear_instances[gear_id]
 			if g.owner=="" and reg.gear_templates[g.template_id].slot_id==slot:
