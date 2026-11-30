@@ -37,6 +37,14 @@ jobs:
           timeout 120 "$G" --headless --path . --script res://game/power_system_test.gd 2>&1 | tee /tmp/power-system.log
           grep NARU_POWER_SYSTEM_PASS /tmp/power-system.log
           ! grep -E 'Parse Error|SCRIPT ERROR|POWER_SYSTEM_FAIL' /tmp/power-system.log
+      - name: Full roster targeted-fragment recruitment path
+        run: |
+          set -o pipefail
+          G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          timeout 90 "$G" --headless --path . --script res://game/e1_recruit_test.gd 2>&1 | tee /tmp/e1-recruit.log
+          grep 'NARU_RECRUIT_ROSTER_REACHABILITY_FIXTURE 144/144' /tmp/e1-recruit.log
+          grep NARU_E1_RECRUIT_PASS /tmp/e1-recruit.log
+          ! grep -E 'Parse Error|SCRIPT ERROR|E1_FAIL' /tmp/e1-recruit.log
       - name: Validate generated power Wiki source ledger
         run: python3 tools/build_power_wiki.py --check
       - name: World content and stock-target transaction fixture
