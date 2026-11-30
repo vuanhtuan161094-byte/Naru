@@ -139,7 +139,7 @@ const crypto=require('crypto');
   if(intelligence.visible_text.some(text=>/\b(?:neutral|trade|allied|war)\b/.test(text)))throw Error('world intelligence exposes raw diplomacy states');
   await page.screenshot({path:'ui-shots/world-intelligence.png'});
   await menuClick('Nhẫn giới','world');
-  await click('Điều phối','world');
+  if(!(await state()).buttons.some(button=>button.text==='Ngoại giao'))await click('Điều phối','world');
   await click('Ngoại giao','diplomacy');
   const diplomacy=await state();
   if(diplomacy.visible_text.some(text=>/\b(?:neutral|trade|allied|war)\b/.test(text)))throw Error('diplomacy list exposes raw relation states');
