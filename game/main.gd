@@ -4005,7 +4005,8 @@ func wiki_database() -> Dictionary:
 func wiki_name(id:String,row:Dictionary) -> String:
 	if wiki_category==6:return str(reg.resources[row.output.resource_id].name_vi)
 	if wiki_category==1 and reg.p2_design.has(id) and reg.p2_skills.has(id):return str(reg.p2_design[id].name_vi)
-	return str(row.get("name_vi",id))
+	var display_name=str(row.get("name_vi",row.get("name",""))).strip_edges()
+	return display_name if not display_name.is_empty() else "Mục nội dung"
 
 func wiki_screen() -> void:
 	open_screen("wiki")
