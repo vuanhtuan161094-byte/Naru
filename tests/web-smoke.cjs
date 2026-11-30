@@ -153,7 +153,7 @@ const crypto=require('crypto');
   if((await state()).cleared<1)throw Error('starter real UI battle did not win');
   await click('Về làng','home');
   await page.screenshot({path:'web-menu.png'});
-  if(seen.size!==29)throw Error('expected 29 screen IDs including the player encyclopedia and separate ninja growth/training, fragment recruitment, gear, save, passive, form, awakening, and village hubs; got '+[...seen].join(','));
+  if(seen.size!==30||!seen.has('resource_detail'))throw Error('expected 30 screen IDs including the player encyclopedia, source quest return path, and separate ninja growth/training, fragment recruitment, gear, save, passive, form, awakening, and village hubs; got '+[...seen].join(','));
   await page.setViewportSize({width:844,height:390});
   await page.waitForTimeout(700);
   const compactHome=await state();
