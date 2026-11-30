@@ -510,7 +510,7 @@ func roster(message: String="") -> void:
 		var id=""
 		for ninja in store.state.formation_slots:
 			if int(store.state.formation_slots[ninja])==i:id=str(ninja);break
-		var b=button(slots,("▶ " if selected_slot==i else "")+str(i+1)+"\n"+(reg.ninjas[id].name_vi if id!="" else "Ô trống"),func():selected_slot=i;roster())
+		var b=button(slots,("● " if selected_slot==i else "")+str(i+1)+"\n"+(reg.ninjas[id].name_vi if id!="" else "Ô trống"),func():selected_slot=i;roster())
 		b.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -695,7 +695,7 @@ func growth_detail(id: String,message: String="") -> void:
 		var reserve=store.shard_reserve(reg,id)
 		label(rows,"Mảnh: %d • cần %d cho sao, %d cho phẩm • dư %d"%[int(reserve.stock),int(reserve.stars),int(reserve.quality),int(reserve.surplus)],16)
 		var units=mini(100,floori(float(reserve.surplus)/5.0))
-		var recycle=button(rows,"Đổi %d mảnh dư → %d mảnh sao"%[units*5,units],func():growth_detail(id,"Đã đổi mảnh dư" if store.recycle_surplus(reg,id,units) else "Không đủ mảnh dư"))
+		var recycle=button(rows,"Đổi %d mảnh dư • nhận %d mảnh sao"%[units*5,units],func():growth_detail(id,"Đã đổi mảnh dư" if store.recycle_surplus(reg,id,units) else "Không đủ mảnh dư"))
 		recycle.disabled=units<1
 		label(rows,"Thiên phú: "+str(p.get("talent",""))+" • "+str(reg.ninjas[id].fixed_talent),17)
 		label(rows,"XP lên cấp: %d/%d | Đột phá: %d %s • %.0f%% • bảo hiểm %d/5" % [int(p.xp),WorldQuotes.xp_need(int(p.level),int(p.realm)),realm_cost,reg.resources["RES-128"].name_vi,100*WorldQuotes.realm_chance(int(p.realm_failures)),int(p.realm_failures)],16)
@@ -791,7 +791,7 @@ func journey_shortages(parent:Node,missing:Dictionary)->void:
 		if not reg.resources.has(resource):continue
 		var id=str(resource)
 		var amount=int(missing[id])
-		var b=button(row,"Thiếu %d %s → Nguồn"%[amount,reg.resources[id].name_vi],func():resource_detail(id))
+		var b=button(row,"Thiếu %d %s • xem nguồn"%[amount,reg.resources[id].name_vi],func():resource_detail(id))
 		b.add_theme_font_size_override("font_size",12)
 		b.custom_minimum_size.y=32
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1685,7 +1685,7 @@ func finish(won: bool) -> void:
 	if won and ok:
 		label(rows,"Phần thưởng đã nhận",22)
 		for reward in last_reward:label(rows,"%s +%d" % [reg.resources[reward.resource_id].name_vi,int(reward.qty)],18)
-		if not store.state.reward_inbox.is_empty():label(rows,"Tài nguyên vượt sức chứa được giữ trong Kho → Thưởng chờ nhận.",16)
+		if not store.state.reward_inbox.is_empty():label(rows,"Tài nguyên vượt sức chứa được giữ trong Kho. Nhận tại Thưởng chờ.",16)
 	if won and ok and not capture_battle:
 		label(rows,"Tăng trưởng ninja",22)
 		for id in last_growth:
@@ -2401,7 +2401,7 @@ func territory_tax_screen(id:String,message:String="") -> void:
 		var active=Projects.source_region(reg,store.state,resource_id)
 		if active!=id:continue
 		var q=Projects.levy_quote(reg,store.state,id,resource_id,int(source.base_yield))
-		label(rows,str(reg.resources[resource_id].name_vi)+" • sản lượng nền "+str(source.base_yield)+" → "+str(q.qty)+" vật phẩm + "+str(q.ryo)+" Ryo",16)
+		label(rows,str(reg.resources[resource_id].name_vi)+" • sản lượng nền "+str(source.base_yield)+" • nhận "+str(q.qty)+" vật phẩm + "+str(q.ryo)+" Ryo",16)
 	label(rows,"Chỉ vùng có cấp phát triển cao nhất cung ứng mỗi loại tài nguyên. Số thực nhận phụ thuộc công trình và nhân lực; làm tròn thuế xuống.",15)
 	button(root,"Nhẫn giới",world_screen)
 
@@ -2929,10 +2929,6 @@ func beast_screen(message: String="") -> void:
 		tile.custom_minimum_size.y=112
 		tile.add_theme_stylebox_override("normal",combat_panel(Color("#2b4137") if is_linked else Color("#3b3325") if not b.is_empty() else Color("#26333b"),Color("#93c89b") if is_linked else Color("#d5ad66") if not b.is_empty() else Color("#61757e"),8))
 		tile.tooltip_text=state_text+" • Thu phục: cảnh "+str(req.realm)+" • "+str(req.seal_qty)+" "+str(reg.resources[req.seal_resource].name_vi)
-		tile.icon=art.texture("environment/buildings/BLD-027.png")
-		tile.expand_icon=true
-		tile.add_theme_constant_override("icon_max_width",72)
-		tile.add_theme_stylebox_override("normal",combat_panel(Color("#293632"),Color("#b69a64") if not b.is_empty() else Color("#5c6b5d"),9))
 
 func contract_screen(message: String="") -> void:
 	var rows=activity_rows("THÔNG LINH THÚ • 11",message,activities_screen,"contracts","Thông linh thú","Ninja")
@@ -3856,7 +3852,7 @@ func resource_detail(id: String,message: String="") -> void:
 		sell.disabled=qty<=0
 	var order=store.merchant_quote(reg,id)
 	if not order.is_empty():
-		var order_button=button(rows,"Lệnh thương hội: %d vật phẩm → %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
+		var order_button=button(rows,"Lệnh thương hội: %d vật phẩm • nhận %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
 		order_button.disabled=not order.ready
 		order_button.tooltip_text="Chỉ bán phần vượt 80% kho; tối đa 10% sức chứa mỗi đơn."
 	for source in reg.supply:
@@ -4425,10 +4421,10 @@ func squad_formation_screen(key: String,message: String="") -> void:
 		var id=""
 		for ninja in slots:
 			if int(slots[ninja])==i:id=ninja;break
-		var b=button(grid,("▶ " if selected_slot==i else "")+str(i+1)+" • "+(str(reg.ninjas[id].name_vi) if id!="" else "Ô trống"),func():selected_slot=i;squad_formation_screen(key))
+		var b=button(grid,("● " if selected_slot==i else "")+str(i+1)+" • "+(str(reg.ninjas[id].name_vi) if id!="" else "Ô trống"),func():selected_slot=i;squad_formation_screen(key))
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	for id in roster:
-		button(rows,str(reg.ninjas[id].name_vi)+" → ô "+str(selected_slot+1),func():squad_formation_screen(key,"Đã đổi ô" if store.set_squad_formation(reg,key,config.formation_id,selected_slot,id) else "Đội đang triển khai"))
+		button(rows,"Chọn "+str(reg.ninjas[id].name_vi)+" vào ô "+str(selected_slot+1),func():squad_formation_screen(key,"Đã đổi ô" if store.set_squad_formation(reg,key,config.formation_id,selected_slot,id) else "Đội đang triển khai"))
 	label(rows,"Cấp trận pháp dùng chung toàn tài khoản; bố trí từng đội độc lập.",16)
 
 func passive_screen(id: String,message: String="") -> void:
