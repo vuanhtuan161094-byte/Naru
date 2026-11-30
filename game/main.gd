@@ -102,6 +102,7 @@ const WorldCatalog=preload("res://game/world_content_catalog.gd")
 const Projects=preload("res://game/world_economy_projects.gd")
 const Activities=preload("res://game/world_activities.gd")
 var quest_filter=0
+var quest_focus_id=""
 var gear_filter_quality=0
 var gear_filter_query=""
 var gear_filter_ready=false
@@ -2827,7 +2828,9 @@ func weekly_screen(message:String="") -> void:
 	button(root,"Nhiệm vụ",quest_screen)
 	button(root,"Hoạt động",activities_screen)
 
-func quest_screen(message: String="") -> void:
+func quest_screen(message: String="",focus_id: String="",return_resource_id: String="") -> void:
+	quest_focus_id=focus_id
+	if not focus_id.is_empty():quest_filter=0
 	open_screen("quest")
 	label(root,"NHIỆM VỤ",26)
 	if not message.is_empty():label(root,message,16)
@@ -2836,15 +2839,17 @@ func quest_screen(message: String="") -> void:
 	button(quest_nav,"Hoạt động",activities_screen)
 	button(quest_nav,"Phái ninja / tài nguyên",mission_screen)
 	button(quest_nav,"Nhiệm vụ tuần",weekly_screen)
+	if not return_resource_id.is_empty():button(quest_nav,"Về nguồn tài nguyên",func():resource_detail(return_resource_id))
 	var filter=OptionButton.new()
 	for title_text in ["Tất cả","Có thể nhận","Chưa hoàn thành","Hằng ngày","Đã nhận"]:filter.add_item(title_text)
 	filter.select(quest_filter)
 	quest_nav.add_child(filter)
 	var rows=scroll_rows(root)
-	filter.item_selected.connect(func(index):quest_filter=index;quest_screen())
+	filter.item_selected.connect(func(index):quest_filter=index;quest_screen("","",return_resource_id))
 	preload("res://game/content_service.gd").sync_day(store.state)
 	for id in reg.quests:
 		var q=reg.quests[id]
+		if not quest_focus_id.is_empty() and str(id)!=quest_focus_id:continue
 		var count=preload("res://game/content_service.gd").objective(reg,store.state,q)
 		var done=store.state.quest_claimed.has(preload("res://game/content_service.gd").claim_key(store.state,q))
 		if quest_filter==1 and (done or count<int(q.objective.count)):continue
@@ -2871,7 +2876,7 @@ func quest_screen(message: String="") -> void:
 		card.add_child(progress)
 		var progress_label=label(card,"%d/%d" % [count,int(q.objective.count)],14)
 		progress_label.modulate=Color("#f2dfbd")
-		var b=button(card,"Đã nhận" if done else "Nhận thưởng" if count>=int(q.objective.count) else "Chưa đạt",func():quest_screen("Đã nhận" if store.claim_quest(reg,id) else "Chưa hoàn thành"))
+		var b=button(card,"Đã nhận" if done else "Nhận thưởng" if count>=int(q.objective.count) else "Chưa đạt",func():quest_screen("Đã nhận" if store.claim_quest(reg,id) else "Chưa hoàn thành",quest_focus_id,return_resource_id))
 		b.disabled=done or count<int(q.objective.count)
 		b.tooltip_text="Thưởng: "+cost_text(q.reward)
 
@@ -3993,10 +3998,14 @@ func resource_detail(id: String,message: String="") -> void:
 			var replay=button(rows,str(stage.name_vi),func():start_battle(stage))
 			replay.disabled=(stage.requires!=null and not store.state.cleared.has(str(stage.requires))) or int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
 		if stage_ids.size()>12:button(rows,"Xem các ải còn lại",campaign)
-	for quest in reg.quests.values():
+	for quest_id in reg.quests:
+		var quest=reg.quests[quest_id]
 		for reward in quest.reward:
 			if reward.resource_id==id:
 				label(rows,"Nhiệm vụ: "+str(quest.name_vi),16)
+				if id=="RES-134":
+					var source_quest_id=str(quest_id)
+					button(rows,"Mở nhiệm vụ nhận mảnh sao",func():quest_screen("",source_quest_id,id))
 				break
 	for recipe in reg.recipes.values():
 		if recipe.output.resource_id==id:
