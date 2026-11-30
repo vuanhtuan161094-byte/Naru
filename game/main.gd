@@ -25,6 +25,9 @@ var auto_art_callback: JavaScriptObject
 var save_file_callback: JavaScriptObject
 var review_mode=false
 var combat_video_mode=false
+var beast_capture_mode=false
+var beast_capture_id=""
+var beast_capture_ninja=""
 var internal_tools=false
 var private_backdrop: TextureRect
 var screen_id="home"
@@ -923,6 +926,9 @@ func start_battle(stage: Dictionary,expedition:String="",tower_floor:int=0) -> v
 		menu("Thiếu thể lực, đội hình hoặc điều kiện mở ải")
 		return
 	review_mode=false
+	beast_capture_mode=false
+	beast_capture_id=""
+	beast_capture_ninja=""
 	selected_stage=stage.id
 	battle_stage=Activities.tower_stage(reg,tower_floor) if tower_floor>0 else (stage if expedition.is_empty() else WorldCatalog.battle_stage(reg,expedition))
 	event_id=id
@@ -934,6 +940,29 @@ func start_battle(stage: Dictionary,expedition:String="",tower_floor:int=0) -> v
 	for ninja in store.state.team:last_growth[ninja]=store.state.owned[ninja].permanent.duplicate(true)
 	sim=Combat.new()
 	sim.setup(reg,store.state,battle_stage,int(store.state.battle_seq))
+	battle_view()
+
+func start_beast_capture_battle(beast_id:String,ninja_id:String) -> void:
+	var id=store.begin_beast_capture(reg,ninja_id,beast_id)
+	if id.is_empty():
+		var reason=store.beast_capture_reason(reg,ninja_id,beast_id)
+		beast_detail(beast_id,reason if not reason.is_empty() else "Một trận đấu khác đang diễn ra.")
+		return
+	var beast=reg.beasts[beast_id]
+	var req=beast.capture_requires
+	beast_capture_mode=true
+	beast_capture_id=beast_id
+	beast_capture_ninja=ninja_id
+	review_mode=false
+	selected_stage="CAPTURE-"+beast_id
+	event_id=id
+	battle_stage={"id":selected_stage,"name_vi":"Thu phục • "+str(beast.name),"enemy_ids":[],"beast_id":beast_id,"beast_level":int(req.realm)*20+10,"map_profile":str(reg.combat_v3.default_map)}
+	last_reward=beast.capture_reward.duplicate(true)
+	last_growth={}
+	sim=Combat.new()
+	var encounter_save=store.state.duplicate(true)
+	encounter_save.team=[ninja_id]
+	sim.setup(reg,encounter_save,battle_stage,int(store.state.battle_seq))
 	battle_view()
 
 func setup_combat_video_profile() -> bool:
@@ -986,7 +1015,7 @@ func battle_view() -> void:
 	status=label(toolbar,"CHIẾN ĐẤU • "+battle_display_name(),16)
 	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	status.add_theme_color_override("font_color",Color("#f4d39a"))
-	battle_team_status=label(toolbar,"6 VS 6",14)
+	battle_team_status=label(toolbar,"%d VS %d" % [sim.primary_alive(0).size(),sim.primary_alive(1).size()],14)
 	battle_team_status.custom_minimum_size.x=105
 	battle_pause_button=combat_button(toolbar,"Tạm dừng",func():toggle_battle_pause(),88)
 	for speed in [1.0,2.0,4.0]:
@@ -1568,20 +1597,26 @@ func finish(won: bool) -> void:
 		review_mode=false
 		settings_screen("Kết thúc trận review mỹ thuật • không lưu thưởng")
 		return
-	var ok=store.finish_stage(reg,battle_stage,event_id,won,sim.counts,sim.mastery_counts,sim.action_stats,sim.passive_mastery)
+	var capture_battle=beast_capture_mode
+	var capture_id=beast_capture_id
+	var capture_ninja=beast_capture_ninja
+	var ok=store.finish_beast_capture(reg,event_id,won) if capture_battle else store.finish_stage(reg,battle_stage,event_id,won,sim.counts,sim.mastery_counts,sim.action_stats,sim.passive_mastery)
 	var elapsed=sim.ticks*0.05
 	var contribution_rows=sim.contribution.duplicate(true)
-	var outcome_reason="Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui")
+	var outcome_reason=("Vĩ thú đã được thu phục" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui")) if capture_battle else ("Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui"))
 	var combos=sim.combo_receipts.duplicate()
 	var forms=sim.form_receipts.duplicate()
 	for a in sim.actors:
 		if not a.summon and a.side==0 and not contribution_rows.has(a.uid):contribution_rows[a.uid]={"id":a.id,"side":a.side,"damage":0,"heal":0,"taken":0,"absorbed":0,"control_applied_s":0}
 	sim=null
+	beast_capture_mode=false
 	open_screen("results")
-	label(root,"CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI",34).modulate=Color("#ffd28a") if won else Color("#e7a6a6")
+	var result_title="THU PHỤC THÀNH CÔNG" if capture_battle and won else "PHONG ẤN THẤT BẠI" if capture_battle else "CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI"
+	label(root,result_title,34).modulate=Color("#ffd28a") if won else Color("#e7a6a6")
 	label(root,"%s • %.1f giây • %s" % [battle_display_name(),elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],18)
 	var rows=scroll_rows(root)
 	label(rows,outcome_reason,18)
+	if capture_battle and not won:label(rows,"Ấn phong ấn đã tiêu cho trận này.",16)
 	e4_metric_grid(rows,[["Thời gian","%.1fs"%elapsed],["Combo",combos.size()],["Hình thái",forms.size()]],3)
 	label(rows,"Đóng góp chiến đấu • HP thực tế / thời lượng khống chế áp dụng",20)
 	for entry in contribution_rows.values():
@@ -1594,6 +1629,7 @@ func finish(won: bool) -> void:
 		label(rows,"Phần thưởng đã nhận",22)
 		for reward in last_reward:label(rows,"%s +%d" % [reg.resources[reward.resource_id].name_vi,int(reward.qty)],18)
 		if not store.state.reward_inbox.is_empty():label(rows,"Tài nguyên vượt sức chứa được giữ trong Kho → Thưởng chờ nhận.",16)
+	if won and ok and not capture_battle:
 		label(rows,"Tăng trưởng ninja",22)
 		for id in last_growth:
 			var gains=[]
@@ -1603,16 +1639,20 @@ func finish(won: bool) -> void:
 			label(rows,str(reg.ninjas[id].name_vi)+" • "+(" · ".join(gains) if not gains.is_empty() else "Không tăng chỉ số vĩnh viễn"),17)
 	var row=HBoxContainer.new()
 	root.add_child(row)
-	button(row,"Việc tiếp theo",journey_screen)
-	button(row,"Về làng",menu)
-	button(row,"Cốt truyện",campaign)
-	var expedition=str(store.state.ledger.get(event_id,{}).get("expedition",""))
-	var tower_floor=int(store.state.ledger.get(event_id,{}).get("tower_floor",0))
-	if tower_floor>0:button(row,"Về tháp",tower_screen)
-	elif expedition.is_empty():button(row,"Đánh lại",func():start_battle(reg.stages[battle_stage.id]))
-	else:button(row,"Về phó bản",expedition_screen)
-	var next_id="STG-%03d" % (int(battle_stage.id.right(3))+1)
-	if tower_floor==0 and expedition.is_empty() and won and ok and reg.stages.has(next_id):button(row,"Ải tiếp theo",func():start_battle(reg.stages[next_id]))
+	if capture_battle:
+		button(row,"Về vĩ thú",func():beast_detail(capture_id,"Thu phục thành công" if won and ok else "Trận thu phục kết thúc"))
+		if not won and store.beast_capture_reason(reg,capture_ninja,capture_id)=="":button(row,"Thử lại",func():start_beast_capture_battle(capture_id,capture_ninja))
+	else:
+		button(row,"Việc tiếp theo",journey_screen)
+		button(row,"Về làng",menu)
+		button(row,"Cốt truyện",campaign)
+		var expedition=str(store.state.ledger.get(event_id,{}).get("expedition",""))
+		var tower_floor=int(store.state.ledger.get(event_id,{}).get("tower_floor",0))
+		if tower_floor>0:button(row,"Về tháp",tower_screen)
+		elif expedition.is_empty():button(row,"Đánh lại",func():start_battle(reg.stages[battle_stage.id]))
+		else:button(row,"Về phó bản",expedition_screen)
+		var next_id="STG-%03d" % (int(battle_stage.id.right(3))+1)
+		if tower_floor==0 and expedition.is_empty() and won and ok and reg.stages.has(next_id):button(row,"Ải tiếp theo",func():start_battle(reg.stages[next_id]))
 
 func skill_screen(id: String,message: String="") -> void:
 	open_screen("skill_tree")
@@ -2716,7 +2756,7 @@ func beast_detail(id: String,message: String="") -> void:
 			capture_picker.select(candidate_index)
 			rows.add_child(capture_picker)
 			var ninja=str(capture_picker.get_selected_metadata())
-			var capture=button(rows,"BẮT ĐẦU TRẬN THU PHỤC",func():beast_detail(id,"Đã thu phục" if store.capture_beast(reg,ninja,id) else "Trận thu phục thất bại • ấn đã tiêu"))
+			var capture=button(rows,"BẮT ĐẦU TRẬN THU PHỤC",func():start_beast_capture_battle(id,ninja))
 			capture.custom_minimum_size.y=52
 			capture_picker.item_selected.connect(func(index):beast_capture_candidate_id=str(capture_picker.get_item_metadata(index));beast_detail(id))
 

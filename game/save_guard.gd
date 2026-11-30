@@ -15,6 +15,17 @@ static func valid(reg,s: Variant) -> bool:
 		if entry is Dictionary and entry.has("expedition"):
 			var row=preload("res://game/world_content_catalog.gd").find(str(entry.expedition))
 			if row.is_empty() or str(entry.get("stage_id",""))!=row.stage:return false
+	for entry in s.ledger.values():
+		if not entry is Dictionary:return false
+		if str(entry.get("kind",""))!="beast_capture":continue
+		var beast_id=str(entry.get("beast_id",""))
+		var ninja_id=str(entry.get("ninja_id",""))
+		if not reg.beasts.has(beast_id) or not s.owned.has(ninja_id):return false
+		var req=reg.beasts[beast_id].capture_requires
+		if str(entry.get("seal_resource",""))!=str(req.seal_resource) or int(entry.get("seal_qty",0))!=int(req.seal_qty):return false
+		if entry.get("team",[])!=[ninja_id] or not entry.get("status","") in ["started","win","loss","interrupted"]:return false
+		if entry.status=="started" and s.beasts.has(beast_id):return false
+		if entry.status=="win" and not s.beasts.has(beast_id):return false
 	if s.has("formation_id") and not reg.formations.has(s.formation_id):return false
 	if not s.get("formation_slots",{}) is Dictionary or not s.get("formation_levels",{}) is Dictionary:return false
 	var used_slots=[]

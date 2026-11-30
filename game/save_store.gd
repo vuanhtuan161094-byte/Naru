@@ -1007,6 +1007,38 @@ func beast_bind_ready(reg,id: String,beast_id: String) -> bool:
 	return beast_bind_reason(reg,id,beast_id)==""
 
 
+func begin_beast_capture(reg,id: String,beast_id: String) -> String:
+	if not beast_capture_ready(reg,id,beast_id):return ""
+	for event in state.ledger.values():
+		if event is Dictionary and event.get("status","")=="started":return ""
+	var req=reg.beasts[beast_id].capture_requires
+	var cost={str(req.seal_resource):int(req.seal_qty)}
+	if not has_cost(cost):return ""
+	var prior=state.duplicate(true)
+	var old_rng=rng.state
+	debit(cost)
+	state.battle_seq=int(state.battle_seq)+1
+	var event_id="battle-"+str(state.battle_seq)
+	state.ledger[event_id]={"status":"started","kind":"beast_capture","beast_id":beast_id,"ninja_id":id,"seal_resource":str(req.seal_resource),"seal_qty":int(req.seal_qty),"team":[id]}
+	if not commit_change(prior,old_rng):return ""
+	return event_id
+
+
+func finish_beast_capture(reg,event_id: String,won: bool) -> bool:
+	var entry=state.ledger.get(event_id,{})
+	if not entry is Dictionary or entry.get("status","")!="started" or entry.get("kind","")!="beast_capture":return false
+	var beast_id=str(entry.get("beast_id",""))
+	if not reg.beasts.has(beast_id) or state.beasts.has(beast_id) or not state.owned.has(str(entry.get("ninja_id",""))):return false
+	var prior=state.duplicate(true)
+	var old_rng=rng.state
+	state.ledger[event_id].status="win" if won else "loss"
+	if won:
+		state.beasts[beast_id]={"host":"","level":1,"xp":0}
+		for reward in reg.beasts[beast_id].capture_reward:
+			Rewards.deliver(state,str(reward.resource_id),int(reward.qty))
+	return commit_change(prior,old_rng)
+
+
 func capture_beast(reg,id: String,beast_id: String) -> bool:
 	if not beast_capture_ready(reg,id,beast_id):return false
 	var p=state.owned[id]
@@ -1135,6 +1167,12 @@ func recover_interrupted(reg) -> bool:
 	for event in state.ledger.values():
 		if event is Dictionary and event.get("status")=="started" and reg.stages.has(event.get("stage_id","")):
 			state.stamina=mini(120,int(state.stamina)+int(reg.stages[event.stage_id].stamina_cost))
+			event.status="interrupted"
+			changed=true
+		elif event is Dictionary and event.get("status")=="started" and event.get("kind","")=="beast_capture":
+			var resource=str(event.get("seal_resource",""))
+			var quantity=int(event.get("seal_qty",0))
+			if reg.resources.has(resource) and quantity>0:grant_reward(resource,quantity)
 			event.status="interrupted"
 			changed=true
 	return changed

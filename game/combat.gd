@@ -125,14 +125,18 @@ func setup(reg,save,stage: Dictionary,seed_value: int) -> void:
 		progress.beast_level=int(save.get("beasts",{}).get(p.get("beast_id",""),{}).get("level",0))
 		progress.contract_level=int(save.get("summon_contracts",{}).get(p.get("summon_contract",""),{}).get("level",0))
 		add_actor(id,0,int(p.level),int(p.quality),p.permanent,int(slots[id]),1.0,progress,save.get("gear_instances",{}))
-	var j=0
-	for id in stage.enemy_ids:
-		var n=reg.npcs[id]
-		add_actor(str(n.template_ninja_id),1,int(n.level),int(reg.ninjas[n.template_ninja_id].initial_quality)+int(n.quality_bonus),{},j,float(n.stat_multiplier))
-		if stage.get("boss_id")!=null and registry.bosses.has(stage.boss_id) and registry.bosses[stage.boss_id].primary_enemy_id==id:
-			boss_actor_uid=int(actors.back().uid)
-			boss_phases={"rule":registry.boss_rules[stage.boss_id],"fired":{},"priority":[]}
-		j+=1
+	if stage.has("beast_id") and registry.beasts.has(str(stage.beast_id)):
+		add_beast(str(stage.beast_id),int(stage.get("beast_level",1)))
+		boss_actor_uid=int(actors.back().uid)
+	else:
+		var j=0
+		for id in stage.enemy_ids:
+			var n=reg.npcs[id]
+			add_actor(str(n.template_ninja_id),1,int(n.level),int(reg.ninjas[n.template_ninja_id].initial_quality)+int(n.quality_bonus),{},j,float(n.stat_multiplier))
+			if stage.get("boss_id")!=null and registry.bosses.has(stage.boss_id) and registry.bosses[stage.boss_id].primary_enemy_id==id:
+				boss_actor_uid=int(actors.back().uid)
+				boss_phases={"rule":registry.boss_rules[stage.boss_id],"fired":{},"priority":[]}
+			j+=1
 	Passive.refresh(self)
 
 func add_actor(id: String,side: int,level: int,quality: int,permanent: Dictionary,slot: int,mult: float,progress: Dictionary={},gear_instances: Dictionary={}) -> void:
@@ -960,7 +964,7 @@ func tick(dt: float) -> void:
 			reserve_cp=float(reservation.chakra)
 			if form_route!="":reserve_cp+=float(decision_skill(a,form_route).chakra)
 			reserve_cp=minf(float(a.max_chakra),reserve_cp)
-		if a.uid==boss_actor_uid and not boss_phases.priority.is_empty():
+		if a.uid==boss_actor_uid and not boss_phases.is_empty() and not boss_phases.priority.is_empty():
 			var skill_id=str(boss_phases.priority[0])
 			var priority_skill=effective_skill(a,skill_id)
 			if cast(a,priority_skill,target_for(a,priority_skill)):

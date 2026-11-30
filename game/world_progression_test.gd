@@ -67,6 +67,7 @@ func _initialize() -> void:
 	p5_checks(reg)
 	full_recipe_fixture(reg)
 	beast_capture_fixture(reg)
+	beast_capture_battle_fixture(reg)
 	review_checks(reg)
 	p6_checks(reg)
 	defended_capture_fixture(reg)
@@ -319,6 +320,63 @@ func beast_capture_fixture(reg) -> void:
 	check(captured==9 and bound==9,"P5 capture and bind all fixture")
 	check(Guard.valid(reg,store.state),"P5 beast fixture save")
 	print("NARU_WORLD_P5_BEAST_FIXTURE captured=",captured," bound=",bound)
+
+func beast_capture_battle_fixture(reg) -> void:
+	var store=Store.new()
+	store.save_path="user://world_beast_battle_ci.json"
+	for suffix in ["",".bak",".tmp"]:
+		if FileAccess.file_exists(store.save_path+suffix):DirAccess.remove_absolute(store.save_path+suffix)
+	store.new_game(reg)
+	store.state.building_states["BLD-027"].level=1
+	var ninja=store.state.owned["NIN-001"]
+	ninja.realm=14
+	ninja.level=280
+	ninja.permanent={"strength":100000,"vitality":100000,"intellect":100000,"spirit":100000,"agility":100000}
+	var beast_id="BIJ-1"
+	var req=reg.beasts[beast_id].capture_requires
+	store.state.inventory[req.seal_resource]=int(req.seal_qty)
+	var event=store.begin_beast_capture(reg,"NIN-001",beast_id)
+	check(not event.is_empty() and int(store.state.inventory[req.seal_resource])==0,"P9 capture battle reserves seals once")
+	check(Guard.valid(reg,store.state),"P9 started capture save valid")
+	check(store.begin_beast_capture(reg,"NIN-001",beast_id).is_empty(),"P9 capture refuses a concurrent battle")
+	var encounter=store.state.duplicate(true)
+	encounter.team=["NIN-001"]
+	var stage={"id":"CAPTURE-"+beast_id,"name_vi":"Thu phục","enemy_ids":[],"beast_id":beast_id,"beast_level":int(req.realm)*20+10,"map_profile":str(reg.combat_v3.default_map)}
+	var sim=preload("res://game/combat.gd").new()
+	sim.setup(reg,encounter,stage,42)
+	for tick in range(24000):
+		sim.tick(0.05)
+		if not sim.outcome.is_empty():break
+	var beast_actor={}
+	for actor in sim.actors:
+		if actor.get("beast",false):beast_actor=actor
+	print("NARU_WORLD_P9_CAPTURE_ACTORS count=",sim.actors.size()," id=",beast_actor.get("id","")," beast=",beast_actor.get("beast",false))
+	check(sim.actors.size()>=2 and beast_actor.get("beast",false),"P9 visible capture encounter uses the actual beast combat kit")
+	check(sim.outcome=="win","P9 focused capture battle wins with eligible veteran")
+	check(store.finish_beast_capture(reg,event,sim.outcome=="win"),"P9 capture battle commits result")
+	check(store.state.beasts.has(beast_id) and store.state.ledger[event].status=="win","P9 captured beast persisted")
+	check(Guard.valid(reg,store.state),"P9 completed capture save valid")
+	check(not store.finish_beast_capture(reg,event,true),"P9 capture reward commits once")
+	var reload=Store.new()
+	reload.save_path=store.save_path
+	reload.load_or_new(reg)
+	check(reload.state.beasts.has(beast_id),"P9 captured beast survives reload")
+	var pending=Store.new()
+	pending.save_path="user://world_beast_interrupted_ci.json"
+	for suffix in ["",".bak",".tmp"]:
+		if FileAccess.file_exists(pending.save_path+suffix):DirAccess.remove_absolute(pending.save_path+suffix)
+	pending.new_game(reg)
+	pending.state.building_states["BLD-027"].level=1
+	pending.state.owned["NIN-001"].realm=14
+	pending.state.inventory[req.seal_resource]=int(req.seal_qty)
+	var reserved=pending.begin_beast_capture(reg,"NIN-001",beast_id)
+	var interrupted=Store.new()
+	interrupted.save_path=pending.save_path
+	interrupted.load_or_new(reg)
+	check(not reserved.is_empty() and interrupted.state.ledger[reserved].status=="interrupted","P9 interrupted capture is recovered")
+	check(int(interrupted.state.inventory[req.seal_resource])==int(req.seal_qty),"P9 interrupted capture refunds reserved seals")
+	check(Guard.valid(reg,interrupted.state),"P9 recovered capture save valid")
+	print("NARU_WORLD_P9_CAPTURE_BATTLE win=1 interrupted_refund=1")
 
 func review_checks(reg) -> void:
 	var store=Store.new()
