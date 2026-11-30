@@ -23,7 +23,7 @@ const crypto=require('crypto');
   if(publicArtCount<224||!artProbe?.character_overlays?.includes('NIN-002'))throw Error('owner-approved public art or Sasuke V3 overlay missing: '+JSON.stringify({textures:publicArtCount,overlays:artProbe?.character_overlays}));
   console.log('NARU_WEB_PUBLIC_ART_READY',JSON.stringify({runtimeTextures:publicArtCount,overlays:artProbe.character_overlays}));
   await waitScreen('home');
-  await click('Quản lý làng','village_hub');
+  await clickPrefix('Điều hành','village_hub');
   await click('Phân công khởi đầu','village_hub');
   await clickPrefix('‹ Làng Lá','home');
   await clickPrefix('Tổng bộ','building');
