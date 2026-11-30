@@ -169,15 +169,22 @@ jobs:
           test -s dist/index.pck
           ! grep -E 'Parse Error|SCRIPT ERROR|Export failed' /tmp/web-export.log
           printf '%s\n' "$GITHUB_SHA" > dist/BUILD_SHA.txt
+          cp tools/run_web.py dist/START_WEB.py
+          cat > dist/START_WEB.bat <<'EOF'
+          @echo off
+          where py >nul 2>nul
+          if %errorlevel%==0 (py -3 "%~dp0START_WEB.py") else (python "%~dp0START_WEB.py")
+          EOF
           cat > dist/README.txt <<'EOF'
           NARU RPG - ONE GAME V2 Combat V13 + World P7R candidate. Extract the entire folder.
-          In this folder run: python -m http.server 8000
-          Open http://localhost:8000/index.html in Chromium/Chrome.
+          Windows: double-click START_WEB.bat. macOS/Linux: run python3 START_WEB.py.
+          The launcher opens the game in your browser and serves files only on 127.0.0.1.
+          Keep the launcher window open while playing; press Ctrl+C there to stop.
           Do not open index.html directly with file://.
-          Save data is browser-local; use the in-game JSON export to back up.
+          The whole folder is self-contained. Save data is browser-local; use the in-game JSON export to back up.
           The owner-approved P3 pack (224 textures) and Sasuke V3 are embedded. Roster coverage and animation are incomplete; this is a DEV build. Private review art is excluded and must not be published.
           EOF
-          (cd dist && sha256sum index.* > SHA256SUMS.txt)
+          (cd dist && sha256sum BUILD_SHA.txt README.txt START_WEB.bat START_WEB.py index.* > SHA256SUMS.txt)
       - name: Generate offline power Wiki into Web artifact
         run: |
           python3 tools/build_power_wiki.py --output dist/power-wiki
