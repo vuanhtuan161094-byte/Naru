@@ -7,6 +7,7 @@ on:
       - 'tools/capture_product_visual_review.gd'
       - 'game/village_map_r11.gd'
       - 'game/main.gd'
+      - 'game/review_art.gd'
   workflow_dispatch:
 permissions:
   contents: read

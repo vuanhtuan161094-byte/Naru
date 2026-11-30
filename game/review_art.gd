@@ -273,6 +273,7 @@ func import_character_overlay(raw:String,id:String) -> bool:
 		textures[path]=staged.textures[path]
 		review_clip_hashes[path]=staged.review_clip_hashes[path]
 	for path in staged.clip_metadata:clip_metadata[path]=staged.clip_metadata[path]
+	body_scale_cache.erase(id)
 	character_overlays[id]=true
 	character_overlay_revisions[id]="v4" if v4 else "v3"
 	source_label="MỸ THUẬT TÍCH HỢP • "+str(textures.size())+" ảnh"
@@ -361,6 +362,7 @@ func product_coverage() -> Dictionary:
 	return counts
 
 func reset_battle() -> void:
+	body_scale_cache.clear()
 	d2_draws.clear()
 	d2_action_draws.clear()
 	last_pos={}
@@ -410,6 +412,34 @@ func pose_path(id:String,direction:String) -> String:
 	var front="sw" if direction in ["nw","sw"] else "se"
 	var alternate="animation/"+id+"/idle_"+front+".png"
 	return alternate if texture(alternate)!=null else ""
+
+# Measure standing body once per identity; preserve every authored frame and foot anchor.
+var body_scale_cache:Dictionary={}
+func stable_body_scale(id:String)->float:
+	if body_scale_cache.has(id):return float(body_scale_cache[id])
+	var heights:Array[int]=[]
+	for direction in ["se","sw"]:
+		var idle=texture("animation/"+id+"/idle_"+direction+".png")
+		if idle==null:continue
+		var im=idle.get_image()
+		if im==null or im.is_empty() or im.get_height()!=112 or im.get_width()%96!=0:continue
+		for i in range(int(im.get_width()/96)):
+			var cell=im.get_region(Rect2i(i*96,0,96,112))
+			var bounds=cell.get_used_rect()
+			if bounds.size.y>=32:heights.append(bounds.size.y)
+	if heights.is_empty():
+		var sprite=texture("characters/"+id+".png")
+		if sprite!=null:
+			var im=sprite.get_image()
+			if im!=null and not im.is_empty():
+				var bounds=im.get_used_rect()
+				if bounds.size.y>=32:heights.append(roundi(float(bounds.size.y)*112.0/maxf(1.0,float(im.get_height()))))
+	var factor=1.0
+	if not heights.is_empty():
+		heights.sort()
+		factor=clampf(83.0/float(heights[int(heights.size()/2)]),0.82,1.22)
+	body_scale_cache[id]=factor
+	return factor
 
 func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale: float=1.0,state: Dictionary={}) -> float:
 	var id=str(state.get("render_id",a.id))
@@ -587,8 +617,8 @@ func effects(field: Control,sim,project: Callable) -> void:
 		if str(skill.kind)=="basic":continue
 		var at: Vector2=project.call(a.pos)+Vector2(0,-32)
 		var progress=1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s))
-		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,124) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,124):
-			field.draw_arc(at,15+6*sin(float(sim.ticks)*0.35),0,TAU,24,Color(0.45,0.78,1,0.65),2)
+		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,92) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,92):
+			field.draw_arc(at,12+3*sin(float(sim.ticks)*0.35),0,TAU,24,Color(0.45,0.78,1,0.40),1.5)
 	var numbers=[]
 	for event in sim.art_events:
 		var elapsed=float(sim.ticks-int(event.tick))*0.05
@@ -598,16 +628,16 @@ func effects(field: Control,sim,project: Callable) -> void:
 		if event.kind=="contact":
 			var route=factory_route(str(event.skill))
 			var family=external_family(str(event.skill))
-			var duration=0.65
-			if family.begins_with("hd_"):duration=1.0
-			var extent=140.0*clampf(float(route.get("scale",1.0)),0.8,1.55)
-			if str(route.get("group",""))=="FX-MELEE":extent=95.0
-			if family.begins_with("hd_"):extent=maxf(extent,178.0)
+			var duration=0.48
+			if family.begins_with("hd_"):duration=0.68
+			var extent=106.0*clampf(float(route.get("scale",1.0)),0.8,1.35)
+			if str(route.get("group",""))=="FX-MELEE":extent=70.0
+			if family.begins_with("hd_"):extent=maxf(extent,130.0)
 			if elapsed<duration:
 				if not sheet(field,"vfx/VFX-"+str(event.skill)+"/impact.png",at,elapsed/duration,extent):
 					external_sheet(field,family,at,elapsed/duration,extent)
-			elif elapsed<0.95:
-				sheet(field,"vfx/VFX-"+str(event.skill)+"/residual.png",at,(elapsed-duration)/maxf(0.05,0.95-duration),extent)
+			elif elapsed<0.78:
+				sheet(field,"vfx/VFX-"+str(event.skill)+"/residual.png",at,(elapsed-duration)/maxf(0.05,0.78-duration),extent*0.85)
 		elif event.kind=="status_applied":
 			load_factory_routes()
 			var status_family=str(factory_routes.get("statuses",{}).get(str(event.skill),""))
@@ -626,9 +656,9 @@ func effects(field: Control,sim,project: Callable) -> void:
 	numbers.sort_custom(func(a,b):return a.amount>b.amount)
 	var used:Array[Vector2]=[]
 	for n in numbers:
-		if used.size()>=4:break
+		if used.size()>=2:break
 		var point=Vector2(n.at)
-		if used.any(func(p):return absf(p.x-point.x)<55 and absf(p.y-point.y)<24):continue
+		if used.any(func(p):return absf(p.x-point.x)<78 and absf(p.y-point.y)<36):continue
 		used.append(point)
 		var text_value=("+" if n.kind=="heal" else "-")+str(roundi(n.amount))
 		var alpha=clampf(1.0-maxf(0.0,float(n.age)-0.33)*3.0,0.35,1.0)

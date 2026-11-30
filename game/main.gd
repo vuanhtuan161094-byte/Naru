@@ -1547,17 +1547,18 @@ func draw_field() -> void:
 		field.draw_set_transform(p,0,Vector2(1,0.48))
 		var radius=clampf(15*q,8,18)
 		field.draw_circle(Vector2.ZERO,radius,Color(0.02,0.04,0.05,0.55))
-		field.draw_arc(Vector2.ZERO,radius+1,0,TAU,24,c,1.4)
-		if a.uid==inspected_uid:field.draw_arc(Vector2.ZERO,radius+5,0,TAU,24,Color("#e9f5ff"),2)
+		field.draw_arc(Vector2.ZERO,radius+1,0,TAU,24,Color(c.r,c.g,c.b,0.52),1.2)
+		if a.uid==inspected_uid:field.draw_arc(Vector2.ZERO,radius+4,0,TAU,24,Color("#e9c77b"),1.8)
 		field.draw_set_transform(Vector2.ZERO)
-		var depth_scale=lerpf(0.88,1.05,clampf(float(a.pos.y)/maxf(1.0,float(sim.map_height)),0,1))
-		var visual_scale=q*depth_scale*(0.62 if a.get("summon",false) else 0.78 if a.get("clone",false) else 0.95)
-		# Stable scale: no frame-by-frame shrinking when actors pass each other.
+		# Orthographic presentation: moving across the arena never changes body size.
+		var visual_scale=q*(0.74 if a.get("summon",false) else 0.94 if a.get("clone",false) else 1.0)
 		var presentation_state=sim.animation_state(a)
 		var face=Vector2(a.get("facing",Vector2.RIGHT if a.side==0 else Vector2.LEFT))
 		# V3: four move directions, two authored combat-facing directions. Simulation facing is unchanged.
 		presentation_state.direction=BattleCamera.sprite_direction(face,int(a.side),str(presentation_state.get("action","Idle")))
 		presentation_state.render_id=art.presentation_id(a,sim.actor_by_uid(int(a.get("owner",0))))
+		if not a.get("summon",false):
+			visual_scale*=art.stable_body_scale(str(presentation_state.render_id))
 		var sprite_top=art.draw_actor(field,a,p,sim.ticks,visual_scale,presentation_state)
 		var missing_sprite=sprite_top<=0
 		if missing_sprite:
@@ -1588,8 +1589,8 @@ func draw_field() -> void:
 			var progress=clampf(1-float(projectile.remaining)/total,0,1)
 			var at=Vector2(projectile.get("pos",source.pos.lerp(target.pos,progress)))
 			var point=iso(at)-Vector2(0,24)
-			if not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,105) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,104):
-				field.draw_circle(point,5,Color("#ffcf84"))
+			if not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
+				field.draw_circle(point,3.5,Color("#ffcf84"))
 	if bool(store.state.get("settings",{}).get("cutin",true)):art.effects(field,sim,iso)
 	draw_vital_bars(vital_bars,actor_label_obstacles)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
