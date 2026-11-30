@@ -1,0 +1,154 @@
+name: Naru product UI Web and native smoke
+"on":
+  push:
+    branches: ['product/total-game-completion']
+    paths:
+      - 'game/**'
+      - 'tests/web-smoke.cjs'
+      - 'tools/build_power_wiki.py'
+      - 'tools/assemble_public_art.py'
+      - 'tools/run_web.py'
+      - 'data/**'
+      - 'assets/public/**'
+      - 'assets/production/r13/**'
+      - 'game/Main.tscn'
+      - 'export_presets.cfg'
+      - '.github/workflows/godot-ui-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.4.1 stable
+        run: |
+          curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+      - name: Assemble approved public art and import project
+        run: |
+          set -euo pipefail
+          python3 tools/assemble_public_art.py
+          echo "51859f9b5db8951bdbb57489c447f23e837eaac11423727c4458a28944c84c2f  assets/production/r13/NIN-002.json" | sha256sum -c -
+          sed -i '0,/custom_features=""/s//custom_features="public_art"/' export_presets.cfg
+          G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          "$G" --headless --editor --path . --import 2>&1 | tee /tmp/ui-import.log
+          ! grep -E 'Parse Error|SCRIPT ERROR' /tmp/ui-import.log
+          timeout 60 "$G" --headless --path . -- --smoke 2>&1 | tee /tmp/ui-smoke.log
+          grep NARU_REGISTRY_OK /tmp/ui-smoke.log
+          grep 'NARU_PUBLIC_ART_READY 224' /tmp/ui-smoke.log
+          grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/ui-smoke.log
+          ! grep -E 'Parse Error|SCRIPT ERROR' /tmp/ui-smoke.log
+      - name: Install matching Web templates
+        run: |
+          curl -fL --retry 3 -o /tmp/templates.tpz https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/naru-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          cp /tmp/naru-templates/templates/web_nothreads_release.zip "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+      - name: Export Web DEV and offline Wiki
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          "$G" --headless --path . --export-release "Web DEV" dist/index.html 2>&1 | tee /tmp/ui-web-export.log
+          test -s dist/index.html
+          test -s dist/index.wasm
+          test -s dist/index.pck
+          ! grep -E 'Parse Error|SCRIPT ERROR|Export failed' /tmp/ui-web-export.log
+          printf '%s\n' "$GITHUB_SHA" > dist/BUILD_SHA.txt
+          cp tools/run_web.py dist/START_WEB.py
+          cat > dist/START_WEB.bat <<'EOF'
+          @echo off
+          where py >nul 2>nul
+          if %errorlevel%==0 (py -3 "%~dp0START_WEB.py") else (python "%~dp0START_WEB.py")
+          EOF
+          cat > dist/README.txt <<'EOF'
+          Naruto RPG - ONE GAME Web DEV. Extract the full folder.
+          Windows: double-click START_WEB.bat. macOS/Linux: run python3 START_WEB.py.
+          The launcher serves only on 127.0.0.1. Do not use file://.
+          Save data is browser-local; use the in-game JSON export to back up.
+          The approved public P3 pack and Sasuke V3 are embedded. Roster and animation coverage remain incomplete; this is a DEV build.
+          Private review art is excluded.
+          EOF
+          python3 tools/build_power_wiki.py --output dist/power-wiki
+          test -s dist/power-wiki/index.html
+          test -s dist/power-wiki/data.json
+          (cd dist && sha256sum BUILD_SHA.txt README.txt START_WEB.bat START_WEB.py index.* > SHA256SUMS.txt)
+      - name: Install Chromium browser QA
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Browser runtime smoke
+        run: |
+          python3 -m http.server 8765 --directory dist >/tmp/naru-ui-http.log 2>&1 &
+          node tests/web-smoke.cjs
+      - name: Upload Web DEV archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Product-UI-Web-DEV
+          path: dist/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Upload UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Product-UI-Screens
+          path: |
+            web-menu.png
+            ui-shots/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Record native Godot 6v6 under Xvfb
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p combat-video
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ffmpeg
+          Xvfb :98 -screen 0 1280x720x24 -nolisten tcp >/tmp/naru-ui-xvfb.log 2>&1 &
+          XV=$!
+          export DISPLAY=:98
+          trap 'kill "$XV" 2>/dev/null || true' EXIT
+          sleep 1
+          G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          "$G" --path . --fullscreen --resolution 1280x720 -- --combat-video >/tmp/naru-ui-video.log 2>&1 &
+          GAME=$!
+          for attempt in $(seq 1 120); do
+            if grep -q 'NARU_VIDEO_BATTLE' /tmp/naru-ui-video.log; then break; fi
+            if ! kill -0 "$GAME" 2>/dev/null; then cat /tmp/naru-ui-video.log; exit 1; fi
+            sleep 1
+          done
+          grep 'NARU_PUBLIC_ART_READY 224' /tmp/naru-ui-video.log
+          grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/naru-ui-video.log
+          grep 'NARU_VIDEO_BATTLE stage=STG-101 players=6 enemies=6 actors=12' /tmp/naru-ui-video.log
+          sleep 1
+          ffmpeg -hide_banner -loglevel error -y -f x11grab -video_size 1280x720 -framerate 20 -i :98.0 -t 24 -c:v libx264 -preset veryfast -pix_fmt yuv420p combat-video/Naru-One-Game-6v6.mp4
+          kill "$GAME" 2>/dev/null || true
+          test -s combat-video/Naru-One-Game-6v6.mp4
+          ! grep -E 'SCRIPT ERROR|Parse Error' /tmp/naru-ui-video.log
+          printf '%s\n' "$GITHUB_SHA" > combat-video/BUILD_SHA.txt
+      - name: Upload native combat review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Product-UI-6v6
+          path: combat-video/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Upload focused UI logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Product-UI-QA
+          path: |
+            /tmp/ui-import.log
+            /tmp/ui-smoke.log
+            /tmp/ui-web-export.log
+            /tmp/naru-ui-http.log
+            /tmp/naru-ui-video.log
+          if-no-files-found: ignore
+          retention-days: 30

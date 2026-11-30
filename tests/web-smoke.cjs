@@ -83,7 +83,7 @@ const crypto=require('crypto');
   if(!(await state()).visible_text.some(text=>text.includes('Chọn một nguồn để tiếp tục')))throw Error('resource source tab did not open');
   await page.screenshot({path:'ui-shots/resource-sources.png'});
   await click('Công dụng','resource_detail');
-  if(!(await state()).visible_text.some(text=>text.includes('Chưa có công thức chế tạo đã mở cho tài nguyên này.')))throw Error('resource usage tab did not open');
+  if(!(await state()).visible_text.some(text=>text.includes('Tài nguyên này chưa có công thức sử dụng.')))throw Error('resource usage tab did not open');
   await page.screenshot({path:'ui-shots/resource-uses.png'});
   await click('Tổng quan','resource_detail');
   await clickPrefix('Mở nhiệm vụ:','quest');
