@@ -31,6 +31,9 @@ var beast_capture_ninja=""
 var internal_tools=false
 var private_backdrop: TextureRect
 var screen_id="home"
+var building_return_screen="home"
+var building_return_resource=""
+var resource_detail_selected_id=""
 var shell: VBoxContainer
 var header: HBoxContainer
 var navigation: HBoxContainer
@@ -2007,7 +2010,29 @@ func building_actions(rows:Control,id:String) -> void:
 		"BLD-027":button(rows,"Vĩ thú",beast_screen)
 		"BLD-029":button(rows,"Ngoại giao",diplomacy_screen)
 
+func return_from_building() -> void:
+	match building_return_screen:
+		"village_hub":village_hub()
+		"resource_detail":resource_detail(building_return_resource)
+		"craft":craft_screen()
+		"journey":journey_screen()
+		"world":world_screen()
+		"world_intelligence":world_intelligence_screen()
+		"diplomacy":diplomacy_screen()
+		"trade_orders":trade_orders_screen()
+		"inventory":inventory_screen()
+		"activities":activities_screen()
+		"quest":quest_screen()
+		"weekly":weekly_screen()
+		"beasts":beast_screen()
+		_:home_screen()
+
 func building_screen(id: String,message: String="") -> void:
+	# Preserve the scene that led to this building across its tabs and operations.
+	# Profession is a child detail that returns to this building, so keep its origin.
+	if screen_id!="building" and screen_id!="profession":
+		building_return_screen=screen_id
+		building_return_resource=resource_detail_selected_id if screen_id=="resource_detail" else ""
 	if building_worker_id!=id:
 		building_worker_id=id
 		building_tab=0
@@ -2044,7 +2069,7 @@ func building_screen(id: String,message: String="") -> void:
 	if not b.upgrade.is_empty():label(root,"Còn %d giây" % int(b.upgrade.remaining),18)
 	button(nav,"Làm mới",func():building_screen(id))
 	if float(b.condition)<1:button(nav,"Sửa chữa",func():building_screen(id,"Đã sửa" if store.repair_building(reg,id) else "Thiếu Ryo"))
-	button(nav,"Trở về",func():village_screen())
+	button(nav,"‹ Quay lại",return_from_building)
 	var tabs=HBoxContainer.new()
 	root.add_child(tabs)
 	var body=HBoxContainer.new()
@@ -3751,8 +3776,9 @@ func craft_screen(message: String="") -> void:
 		queued.disabled=int(store.state.building_states[recipe.building_id].get("waiting_orders",[]).size())>=5 or int(quote.level)<int(quote.required_level)
 
 func resource_detail(id: String,message: String="") -> void:
+	resource_detail_selected_id=id
 	var rows=activity_rows(str(reg.resources[id].name_vi),"Trong kho: "+str(store.state.inventory.get(id,0))+((" • "+message) if message!="" else ""),inventory_screen,"resource_detail","Kho đồ","Kho")
-	screen_id="inventory"
+	screen_id="resource_detail"
 	var food=Activities.food_quote(store.state,id)
 	if not food.is_empty():
 		var consume=button(rows,"Ăn • hồi "+str(food.gain)+" thể lực",func():resource_detail(id,"Đã hồi thể lực" if store.use_world_food(id) else "Chưa đủ điều kiện"))
