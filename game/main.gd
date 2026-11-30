@@ -36,6 +36,7 @@ var building_return_resource=""
 var building_return_beast=""
 var building_return_gear_material=""
 var resource_detail_selected_id=""
+var resource_detail_tab=0
 var beast_detail_selected_id=""
 var gear_material_selected_id=""
 var production_screen_mode="center"
@@ -3925,9 +3926,23 @@ func craft_screen(message: String="") -> void:
 		queued.disabled=int(store.state.building_states[recipe.building_id].get("waiting_orders",[]).size())>=5 or int(quote.level)<int(quote.required_level)
 
 func resource_detail(id: String,message: String="") -> void:
+	if resource_detail_selected_id!=id:resource_detail_tab=0
 	resource_detail_selected_id=id
 	var rows=activity_rows(str(reg.resources[id].name_vi),"Trong kho: "+str(store.state.inventory.get(id,0))+((" • "+message) if message!="" else ""),inventory_screen,"resource_detail","Kho đồ","Kho")
 	screen_id="resource_detail"
+	var tabs=HBoxContainer.new()
+	rows.add_child(tabs)
+	var overview_tab=button(tabs,"Tổng quan",func():resource_detail_tab=0;resource_detail(id))
+	var sources_tab=button(tabs,"Nguồn",func():resource_detail_tab=1;resource_detail(id))
+	var uses_tab=button(tabs,"Công dụng",func():resource_detail_tab=2;resource_detail(id))
+	for tab_button in [overview_tab,sources_tab,uses_tab]:
+		tab_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	if resource_detail_tab==0:
+		overview_tab.disabled=true
+	elif resource_detail_tab==1:
+		sources_tab.disabled=true
+	else:
+		uses_tab.disabled=true
 	var quest_sources=[]
 	for quest_id in reg.quests:
 		var quest=reg.quests[quest_id]
@@ -3935,89 +3950,97 @@ func resource_detail(id: String,message: String="") -> void:
 			if str(reward.resource_id)==id:
 				quest_sources.append({"id":str(quest_id),"name":str(quest.name_vi)})
 				break
-	if quest_sources.size()==1:
-		var source_quest_id=str(quest_sources[0].id)
-		button(rows,"Mở nhiệm vụ: "+str(quest_sources[0].name),func():quest_screen("",source_quest_id,id))
-	var food=Activities.food_quote(store.state,id)
-	if not food.is_empty():
-		var consume=button(rows,"Ăn • hồi "+str(food.gain)+" thể lực",func():resource_detail(id,"Đã hồi thể lực" if store.use_world_food(id) else "Chưa đủ điều kiện"))
-		consume.disabled=not food.ready
-		label(rows,"Hạn mức thức ăn hôm nay: "+str(food.used)+"/36 thể lực",16)
-	if reg.resources[id].tradable and not id in ["RES-001","RES-002","RES-003","RES-004","RES-005"]:
-		var unit=maxi(1,floori(float(reg.resources[id].base_price_ryo)*0.35))
-		var qty=mini(100,int(store.state.inventory.get(id,0)))
-		var sell=button(rows,"Bán %d • %d Ryo" % [qty,unit*qty],func():resource_trade_result(id,store.sell_surplus(reg,id,qty)))
-		sell.disabled=qty<=0
-	var order=store.merchant_quote(reg,id)
-	if not order.is_empty():
-		var order_button=button(rows,"Lệnh thương hội: %d vật phẩm • nhận %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
-		order_button.disabled=not order.ready
-		order_button.tooltip_text="Chỉ bán phần vượt 80% kho; tối đa 10% sức chứa mỗi đơn."
-	for source in reg.supply:
-		if source.resource_id==id:
-			var source_names={"trial":"Thí luyện cá nhân","bloodline_trial":"Thử thách huyết kế","mission":"Nhiệm vụ ninja","mission_or_library":"Nhiệm vụ hoặc Thư viện","territory":"Sản xuất tại lãnh địa","boss_or_contract":"Boss hoặc khế ước","recipe":"Chế tạo"}
-			label(rows,"Nguồn: "+str(source_names.get(str(source.source_type),"Hoạt động"))+" • Tổng bộ cấp "+str(source.source_min_hq)+" • "+str(source.base_yield)+" mỗi "+str(source.period_seconds)+" giây",17)
-			button(rows,"Mở "+str(reg.buildings[source.building_id].name_vi),func():building_screen(source.building_id))
-			if source.source_type in ["mission","mission_or_library","trial","bloodline_trial"]:
-				button(rows,"Chọn ninja thực hiện",mission_screen)
-			if source.source_type in ["trial","bloodline_trial"]:
-				var ready=store.trial_roster(reg,id)
-				var roster=ready.slice(0,6)
-				var names=[]
-				for ninja in roster:names.append(reg.ninjas[ninja].name_vi)
-				label(rows,"Sẵn sàng: "+str(ready.size())+" ninja • mỗi ninja đấu riêng và có hồi chiêu",16)
-				var batch=button(rows,"Đấu thử thách với "+str(roster.size())+" ninja",func():
-					var result=store.resource_trial_batch(reg,id,roster)
-					resource_detail(id,"Đã đấu %d, thắng %d, nhận %d" % [int(result.attempts),int(result.wins),int(result.earned)]))
-				batch.disabled=roster.is_empty()
-				batch.tooltip_text=", ".join(PackedStringArray(names))
-			if source.source_type=="territory":
-				for territory in reg.territories.values():
-					for item in territory.resources:
-						if item.resource_id==id:
-							var own=store.state.territory_states[territory.id].owner=="FAC-009"
-							var territory_id=str(territory.id)
-							button(rows,str(territory.name_vi)+(" • Đang kiểm soát" if own else " • Chưa kiểm soát"),func():selected_territory=territory_id;world_screen())
-				button(rows,"Mở nhẫn giới",func():world_screen())
-			if source.source_type=="boss_or_contract":
-				if id=="RES-148":label(rows,"Thưởng từ Boss khi đã mở Khu Thông Linh hoặc Điện Vĩ Thú.",16)
-				button(rows,"Mở chiến dịch",campaign)
-				for stage_id in reg.stages:
-					if reg.stages[stage_id].boss_id!=null and store.state.cleared.has(stage_id):
-						var stage=reg.stages[stage_id]
-						var replay=button(rows,"Đánh lại "+str(stage.name_vi)+" • "+str(stage.stamina_cost)+" thể lực",func():start_battle(stage))
-						replay.disabled=int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
-	for territory in reg.territories.values():
-		var q=World.harvest_quote(reg,store.state,str(territory.id),id)
-		if q.is_empty():continue
-		var target=str(territory.id)
-		button(rows,"Khai thác "+str(territory.name_vi)+" • "+("Sẵn sàng" if q.ready else "Cần xưởng / nhân lực / hồi"),func():selected_territory=target;world_screen())
-	for seller in ResourceGuide.sellers(reg,store.state,id):
-		var faction=str(seller.faction)
-		button(rows,"%s • kho %d • %d Ryo • %s" % [reg.factions[faction].name_vi,int(seller.stock),int(seller.price),"Có thể mua" if seller.accessible else "Cần giao thương"],func():faction_screen(faction))
-	for expedition in WorldCatalog.for_resource(id):
-		var expedition_id=str(expedition.id)
-		button(rows,"Phó bản: "+str(expedition.name)+" • thưởng thêm "+str(expedition.qty),func():expedition_detail(expedition_id))
-	var stage_ids=ResourceGuide.stage_sources(reg,id)
-	if not stage_ids.is_empty():
-		var stage_names=[]
-		for stage_id in stage_ids.slice(0,8):stage_names.append(str(reg.stages[stage_id].name_vi))
-		label(rows,"Phần thưởng ải: "+", ".join(PackedStringArray(stage_names))+(" …" if stage_ids.size()>8 else ""),16)
-		for stage_id in stage_ids.slice(0,12):
-			var stage=reg.stages[stage_id]
-			var replay=button(rows,str(stage.name_vi),func():start_battle(stage))
-			replay.disabled=(stage.requires!=null and not store.state.cleared.has(str(stage.requires))) or int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
-		if stage_ids.size()>12:button(rows,"Xem các ải còn lại",campaign)
-	for quest in quest_sources:label(rows,"Nhiệm vụ: "+str(quest.name),16)
-	for recipe in reg.recipes.values():
-		if recipe.output.resource_id==id:
-			label(rows,"Công thức: "+cost_text(recipe.inputs)+" • Cấp xưởng "+str(recipe.min_building_level)+" • "+str(recipe.duration_s)+" giây",17)
+	if resource_detail_tab==0:
+		label(rows,"Tài nguyên của làng",18)
+		if quest_sources.size()==1:
+			var source_quest_id=str(quest_sources[0].id)
+			var quest_action=button(rows,"Mở nhiệm vụ: "+str(quest_sources[0].name),func():quest_screen("",source_quest_id,id))
+			quest_action.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		var food=Activities.food_quote(store.state,id)
+		if not food.is_empty():
+			var consume=button(rows,"Ăn • hồi "+str(food.gain)+" thể lực",func():resource_detail(id,"Đã hồi thể lực" if store.use_world_food(id) else "Chưa đủ điều kiện"))
+			consume.disabled=not food.ready
+			label(rows,"Hạn mức thức ăn hôm nay: "+str(food.used)+"/36 thể lực",16)
+		if reg.resources[id].tradable and not id in ["RES-001","RES-002","RES-003","RES-004","RES-005"]:
+			var unit=maxi(1,floori(float(reg.resources[id].base_price_ryo)*0.35))
+			var qty=mini(100,int(store.state.inventory.get(id,0)))
+			var sell=button(rows,"Bán %d • %d Ryo" % [qty,unit*qty],func():resource_trade_result(id,store.sell_surplus(reg,id,qty)))
+			sell.disabled=qty<=0
+		var order=store.merchant_quote(reg,id)
+		if not order.is_empty():
+			var order_button=button(rows,"Lệnh thương hội: %d vật phẩm • nhận %d Ryo (%d/3 hôm nay)" % [int(order.qty),int(order.total),int(order.used)],func():resource_trade_result(id,store.fulfill_merchant_order(reg,id)))
+			order_button.disabled=not order.ready
+			order_button.tooltip_text="Chỉ bán phần vượt 80% kho; tối đa 10% sức chứa mỗi đơn."
+	elif resource_detail_tab==1:
+		label(rows,"Chọn một nguồn để tiếp tục",18)
+		for source in reg.supply:
+			if source.resource_id==id:
+				var source_names={"trial":"Thí luyện cá nhân","bloodline_trial":"Thử thách huyết kế","mission":"Nhiệm vụ ninja","mission_or_library":"Nhiệm vụ hoặc Thư viện","territory":"Sản xuất tại lãnh địa","boss_or_contract":"Boss hoặc khế ước","recipe":"Chế tạo"}
+				label(rows,"%s • Tổng bộ cấp %d • %d mỗi %d giây" % [str(source_names.get(str(source.source_type),"Hoạt động")),int(source.source_min_hq),int(source.base_yield),int(source.period_seconds)],16)
+				button(rows,"Mở "+str(reg.buildings[source.building_id].name_vi),func():building_screen(source.building_id))
+				if source.source_type in ["mission","mission_or_library","trial","bloodline_trial"]:button(rows,"Chọn ninja thực hiện",mission_screen)
+				if source.source_type in ["trial","bloodline_trial"]:
+					var ready=store.trial_roster(reg,id)
+					var roster=ready.slice(0,6)
+					var names=[]
+					for ninja in roster:names.append(reg.ninjas[ninja].name_vi)
+					label(rows,"Sẵn sàng: "+str(ready.size())+" ninja • mỗi ninja đấu riêng và có hồi chiêu",16)
+					var batch=button(rows,"Đấu thử thách với "+str(roster.size())+" ninja",func():
+						var result=store.resource_trial_batch(reg,id,roster)
+						resource_detail(id,"Đã đấu %d, thắng %d, nhận %d" % [int(result.attempts),int(result.wins),int(result.earned)]))
+					batch.disabled=roster.is_empty()
+					batch.tooltip_text=", ".join(PackedStringArray(names))
+				if source.source_type=="territory":
+					for territory in reg.territories.values():
+						for item in territory.resources:
+							if item.resource_id==id:
+								var own=store.state.territory_states[territory.id].owner=="FAC-009"
+								var territory_id=str(territory.id)
+								button(rows,str(territory.name_vi)+(" • Đang kiểm soát" if own else " • Chưa kiểm soát"),func():selected_territory=territory_id;world_screen())
+					button(rows,"Mở nhẫn giới",func():world_screen())
+				if source.source_type=="boss_or_contract":
+					if id=="RES-148":label(rows,"Thưởng từ Boss khi đã mở Khu Thông Linh hoặc Điện Vĩ Thú.",16)
+					button(rows,"Mở chiến dịch",campaign)
+					for stage_id in reg.stages:
+						if reg.stages[stage_id].boss_id!=null and store.state.cleared.has(stage_id):
+							var stage=reg.stages[stage_id]
+							var replay=button(rows,"Đánh lại "+str(stage.name_vi)+" • "+str(stage.stamina_cost)+" thể lực",func():start_battle(stage))
+							replay.disabled=int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
+		for territory in reg.territories.values():
+			var q=World.harvest_quote(reg,store.state,str(territory.id),id)
+			if q.is_empty():continue
+			var target=str(territory.id)
+			button(rows,"Khai thác "+str(territory.name_vi)+" • "+("Sẵn sàng" if q.ready else "Cần xưởng / nhân lực / hồi"),func():selected_territory=target;world_screen())
+		for seller in ResourceGuide.sellers(reg,store.state,id):
+			var faction=str(seller.faction)
+			button(rows,"%s • kho %d • %d Ryo • %s" % [reg.factions[faction].name_vi,int(seller.stock),int(seller.price),"Có thể mua" if seller.accessible else "Cần giao thương"],func():faction_screen(faction))
+		for expedition in WorldCatalog.for_resource(id):
+			var expedition_id=str(expedition.id)
+			button(rows,"Phó bản: "+str(expedition.name)+" • thưởng thêm "+str(expedition.qty),func():expedition_detail(expedition_id))
+		var stage_ids=ResourceGuide.stage_sources(reg,id)
+		if not stage_ids.is_empty():
+			var stage_names=[]
+			for stage_id in stage_ids.slice(0,8):stage_names.append(str(reg.stages[stage_id].name_vi))
+			label(rows,"Phần thưởng ải: "+", ".join(PackedStringArray(stage_names))+(" …" if stage_ids.size()>8 else ""),16)
+			for stage_id in stage_ids.slice(0,12):
+				var stage=reg.stages[stage_id]
+				var replay=button(rows,str(stage.name_vi),func():start_battle(stage))
+				replay.disabled=(stage.requires!=null and not store.state.cleared.has(str(stage.requires))) or int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
+			if stage_ids.size()>12:button(rows,"Xem các ải còn lại",campaign)
+		for quest in quest_sources:label(rows,"Nhiệm vụ: "+str(quest.name),16)
+	else:
+		var has_usage=false
+		for recipe in reg.recipes.values():
+			if recipe.output.resource_id==id:
+				has_usage=true
+				label(rows,"Công thức • %s ×%d • %s • %d giây" % [reg.resources[recipe.output.resource_id].name_vi,int(recipe.output.qty),cost_text(recipe.inputs),int(recipe.duration_s)],16)
+				button(rows,"Mở xưởng",func():building_screen(recipe.building_id))
 			for item in recipe.inputs:
-				var key=str(item.resource_id)
-				button(rows,"Nguồn "+str(reg.resources[key].name_vi),func():resource_detail(key))
-			button(rows,"Mở xưởng",func():building_screen(recipe.building_id))
-		for item in recipe.inputs:
-			if item.resource_id==id:label(rows,"Dùng để chế: "+str(reg.resources[recipe.output.resource_id].name_vi),16)
+				if item.resource_id==id:
+					has_usage=true
+					label(rows,"Dùng để chế: "+str(reg.resources[recipe.output.resource_id].name_vi),16)
+					button(rows,"Mở xưởng",func():building_screen(recipe.building_id))
+		if not has_usage:label(rows,"Tài nguyên này chưa có công thức sử dụng.",16)
 
 func world_point(map: Control,id: String) -> Vector2:
 	var c=reg.territories[id].coords
