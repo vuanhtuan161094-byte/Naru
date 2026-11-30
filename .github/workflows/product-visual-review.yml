@@ -6,6 +6,7 @@ on:
       - '.github/workflows/product-visual-review.yml'
       - 'tools/capture_product_visual_review.gd'
       - 'game/village_map_r11.gd'
+      - 'game/main.gd'
   workflow_dispatch:
 permissions:
   contents: read
@@ -78,7 +79,7 @@ jobs:
           ! grep -E 'SCRIPT ERROR|Parse Error' visual-evidence/import.log
           xvfb-run -a -s '-screen 0 1280x720x24' bash -c '
             set -euo pipefail
-            timeout 120 "$G" --path . --fullscreen --resolution 1280x720 --script res://tools/capture_product_visual_review.gd -- --naru-dev-tools >visual-evidence/runtime.log 2>&1 &
+            timeout 120 "$G" --path . --audio-driver Dummy --fullscreen --resolution 1280x720 --script res://tools/capture_product_visual_review.gd -- --naru-dev-tools >visual-evidence/runtime.log 2>&1 &
             PID=$!
             trap "kill $PID 2>/dev/null || true" EXIT
             for i in $(seq 1 120); do
