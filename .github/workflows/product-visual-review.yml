@@ -1,0 +1,101 @@
+name: Native product visual review - existing art
+on:
+  push:
+    branches: [art/product-visual-review]
+    paths:
+      - '.github/workflows/product-visual-review.yml'
+      - 'tools/capture_product_visual_review.gd'
+      - 'game/village_map_r11.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: naru-native-visual-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 05f92cec25c119cbd7fa62ed4f3ceec0e916d537
+          path: factory-source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /art/factory/CONTRACT.json
+            /art/factory/production/NIN-*/runtime/NIN-*.json
+            /tools/validate_factory_overlay.py
+      - name: Reuse real authored packs (review only)
+        run: |
+          set -euo pipefail
+          python3 tools/assemble_public_art.py
+          python3 -m venv /tmp/naru-art-venv
+          /tmp/naru-art-venv/bin/pip -q install Pillow==11.3.0
+          mkdir -p art-preview-kits visual-evidence
+          git -C factory-source rev-parse HEAD > visual-evidence/ART_SHA.txt
+          printf '%s\n' "$GITHUB_SHA" > visual-evidence/PRODUCT_REVIEW_SHA.txt
+          /tmp/naru-art-venv/bin/python - <<'PY'
+          import base64, importlib.util, io, json, pathlib, shutil
+          from PIL import Image, ImageDraw
+          p=pathlib.Path("factory-source")
+          spec=importlib.util.spec_from_file_location("validator",p/"tools/validate_factory_overlay.py")
+          v=importlib.util.module_from_spec(spec); spec.loader.exec_module(v)
+          out=pathlib.Path("visual-evidence")
+          rows=[]; pics=[]
+          for f in sorted(p.glob("art/factory/production/NIN-*/runtime/NIN-*.json")):
+              report=v.validate(f,"v4")
+              rows.append({k:report[k] for k in ("character_id","technical_status","issues","warnings")})
+              if report["technical_status"]!="PASS":continue
+              shutil.copyfile(f,pathlib.Path("art-preview-kits")/f.name)
+              pack=json.loads(f.read_text()); ident=pack["character_id"]
+              img=Image.open(io.BytesIO(base64.b64decode(pack["assets"]["characters/"+ident+".png"]["png"]))).convert("RGBA")
+              pics.append((ident,img))
+          sheet=Image.new("RGB",(8*150,((len(pics)+7)//8)*148),"#222d36")
+          d=ImageDraw.Draw(sheet)
+          for i,(ident,im) in enumerate(pics):
+              x=i%8*150;y=i//8*148
+              sheet.paste(im,(x+(150-im.width)//2,y+4),im)
+              d.text((x+10,y+123),ident,fill="#f5dfb0")
+          sheet.save(out/"candidate-sprites-native-size.png")
+          (out/"candidate-intake.json").write_text(json.dumps(rows,indent=2))
+          print("ART_CANDIDATES",len(rows),"PACK_PASS",len(pics))
+          assert len(pics)>=12
+          PY
+          rm -rf factory-source
+      - name: Render existing game with candidate art
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth ffmpeg libgl1-mesa-dri
+          curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          export G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          chmod +x "$G"
+          export XDG_DATA_HOME=/tmp/naru-visual-review-user LIBGL_ALWAYS_SOFTWARE=1
+          "$G" --headless --editor --path . --import --quit >visual-evidence/import.log 2>&1
+          ! grep -E 'SCRIPT ERROR|Parse Error' visual-evidence/import.log
+          xvfb-run -a -s '-screen 0 1280x720x24' bash -c '
+            set -euo pipefail
+            timeout 120 "$G" --path . --fullscreen --resolution 1280x720 --script res://tools/capture_product_visual_review.gd -- --naru-dev-tools >visual-evidence/runtime.log 2>&1 &
+            PID=$!
+            trap "kill $PID 2>/dev/null || true" EXIT
+            for i in $(seq 1 120); do
+              if grep -q ART_PREVIEW_READY visual-evidence/runtime.log; then break; fi
+              kill -0 "$PID" || { cat visual-evidence/runtime.log; exit 1; }
+              sleep 0.5
+            done
+            grep ART_PREVIEW_READY visual-evidence/runtime.log
+            ffmpeg -hide_banner -loglevel error -y -f x11grab -video_size 1280x720 -framerate 20 -i "$DISPLAY" -t 14 -c:v libx264 -preset veryfast -pix_fmt yuv420p visual-evidence/6v6-review.mp4
+            wait "$PID"
+            grep ART_PREVIEW_FINISHED visual-evidence/runtime.log
+            ! grep -E "SCRIPT ERROR|Parse Error|ART_CAPTURE_FAILED" visual-evidence/runtime.log
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NARU-NATIVE-ART-REVIEW
+          path: visual-evidence/
+          retention-days: 7
+          if-no-files-found: warn
