@@ -3023,7 +3023,7 @@ func open_screen(id: String) -> void:
 	if private_backdrop!=null:
 		private_backdrop.texture=art.texture(str(landscape.get(id,"")))
 		private_backdrop.modulate=Color(0.38,0.40,0.45,0.85) if id!="home" else Color(0.85,0.85,0.85,1.0)
-	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","ninja_gear":"Trang bị ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","fragment_recruit":"Thu thập ninja","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","gear":"Trang bị","gear_detail":"Chi tiết trang bị","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
+	var titles={"journey":"Hành trình của bạn","building":"Công trình","village_hub":"Quản lý làng","ninja_hub":"Nhẫn giả","ninja_roster":"Đội ngũ ninja","ninja_detail":"Phát triển ninja","ninja_gear":"Trang bị ninja","training":"Tu luyện ninja","awakening":"Thức tỉnh","forms":"Hình thái","skill_tree":"Nhẫn thuật","passive":"Nội tại","formation":"Trận pháp","recruit":"Chiêu mộ","fragment_recruit":"Thu thập ninja","campaign":"Cốt truyện","adventure_hub":"Phiêu lưu","activities":"Hoạt động","expeditions":"Phó bản","world":"Nhẫn giới","inventory":"Kho đồ","gear":"Trang bị","gear_detail":"Chi tiết trang bị","settings":"Cài đặt","save":"Sao lưu tiến trình","quest":"Nhiệm vụ","results":"Kết quả giao chiến"}
 	scene_title.text="NARUTO" if id=="home" else str(titles.get(id,"Nhẫn giới"))
 	var section={"journey":"Hành trình","wiki":"Cài đặt","home":"Làng","building":"Làng","village_hub":"Làng","craft":"Làng","production":"Làng","adventure_hub":"Phiêu lưu","activities":"Phiêu lưu","expeditions":"Phiêu lưu","tower":"Phiêu lưu","resource_trials":"Phiêu lưu","weekly":"Phiêu lưu","quest":"Phiêu lưu","campaign":"Phiêu lưu","world_intelligence":"Nhẫn giới","trade_orders":"Nhẫn giới","world":"Nhẫn giới","diplomacy":"Nhẫn giới","ninja_hub":"Ninja","ninja_roster":"Ninja","ninja_detail":"Ninja","ninja_gear":"Ninja","skill_tree":"Ninja","formation":"Ninja","recruit":"Ninja","beasts":"Ninja","inventory":"Kho","settings":"Cài đặt"}
 	section.merge({"skill":"Ninja","passive":"Ninja","awakening":"Ninja","forms":"Ninja","gear":"Kho","gear_detail":"Kho","gear_craft":"Kho","resource_detail":"Kho","recruit_history":"Ninja","recruit_rates":"Ninja","fragment_recruit":"Ninja","mission":"Phiêu lưu","contract":"Ninja","bloodline":"Ninja","squad":"Ninja","results":"Phiêu lưu","save":"Cài đặt"},false)
@@ -3941,7 +3941,6 @@ func publish_ui_probe() -> void:
 
 func training_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
-	screen_id="ninja_detail"
 	var p=store.state.owned[id]
 	label(rows,"Cấp %d/%d | XP %d" % [int(p.level),(int(p.realm)+1)*20,int(p.xp)],18)
 	for resource in ["RES-116","RES-117"]:
