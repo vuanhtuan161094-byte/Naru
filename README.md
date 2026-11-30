@@ -1,10 +1,24 @@
-# Naru — Design D4
-Personal Vietnamese Naruto-inspired RPG fan project. **Design only, no playable Godot project yet.**
-- [Master handoff](design/d4/MASTER_HANDOFF.md) / [Codex prompt](design/d4/CODEX_MASTER_PROMPT.md) / [Decisions](design/d4/DECISION_REGISTER.md)
-- [D1 master GDD](design/d1/Master_GDD_V1.0.md) / [D2 baseline](design/MASTER_GDD_D2.md)
-- [D4 combat](design/D4_COMBAT_SPEC.md) / [D4 economy](design/D4_ECONOMY_SPEC.md) / [D4 data](data/d4/)
-- [Ninja](data/ninjas.json) · [World](data/territories.json) · [Campaign](data/campaign_stages.json)
-- [UI contracts](design/d4/ui_screen_contracts.json) / [Acceptance tests — NOT RUN](design/d4/acceptance_tests.json)
-- [ART-01 R3 brief](art/review/ART01_R3_BRIEF.md) — art not approved; existing D2 PNG samples are placeholders.
-- QA: [Combat](design/D4_COMBAT_QA.json) · [Economy](design/D4_ECONOMY_QA.json) · [World](design/D4_WORLD_QA.json). Structural/sanity checks only.
-Data: 144 ninja templates, 1152 skills, 54 forms, 150 resources, 63 recipes, 30 buildings, 16 slots, 128 equip templates, 60 territories, 120 stages, 24 bosses. No client-extracted numerical data. No merge or code implementation until explicitly authorized. No licensed public distribution claim.
+# Naruto RPG — DEV
+
+One playable Godot RPG project, maintained on `product/total-game-completion`. This is a development build, not a public release. Existing source holds and the art-approval backlog remain in effect.
+
+## Play the Web DEV build
+
+Download and extract the `NARU-One-Game-V2-P7-Web-DEV` artifact from the latest successful [Godot DEV workflow](https://github.com/vuanhtuan161094-byte/Naru/actions/workflows/godot-smoke.yml) run for this branch. Keep the extracted files together.
+
+- Windows: run `START_WEB.bat`.
+- macOS/Linux: run `python3 START_WEB.py`.
+
+The launcher opens the game from localhost. Keep its terminal window open while playing, and press Ctrl+C there to stop the server. The Godot Web export is a self-contained multi-file package; opening `index.html` with `file://` will not work. Save data stays in the browser, so use the in-game JSON export to back it up.
+
+## Run from Godot
+
+Open `project.godot` in Godot 4.4.1 and run the project. The project and Web artifact use the same game code and save model.
+
+## Project status
+
+- [Gameplay status](GAMEPLAY_STATUS.md) and [production backlog](TOTAL_PRODUCTION_BACKLOG.md) track implemented scope, exact-SHA evidence and open work.
+- [Art asset backlog](ART_ASSET_BACKLOG.csv) tracks roster identities that still need approved production art. Missing art uses the existing runtime fallback; the backlog does not block gameplay.
+- The registry includes 144 ninja, 1,152 skill records, 864 passives, 54 forms, 12 combos, 150 resources, 30 buildings, 63 recipes and 120 campaign stages. Catalog counts do not certify every authored effect or balance value.
+
+The Web build, screenshots, Godot combat video and QA logs are attached to workflow runs. No merge to `main`, force-push, public deployment or art promotion is authorized by this README.
