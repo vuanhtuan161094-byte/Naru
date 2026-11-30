@@ -466,6 +466,18 @@ func button(parent: Node,title: String,fn: Callable) -> Button:
 	parent.add_child(b)
 	return b
 
+func relation_label(state:String) -> String:
+	match state:
+		"war":return "Chiến tranh"
+		"trade":return "Thương mại"
+		"allied":return "Đồng minh"
+		"neutral":return "Trung lập"
+		_:return "Không rõ"
+
+func element_display_name(element:String) -> String:
+	var names={"neutral":"Không thuộc tính","fire":"Hỏa","water":"Thủy","earth":"Thổ","wind":"Phong","lightning":"Lôi","wood":"Mộc","ice":"Băng","poison":"Độc"}
+	return str(names.get(element,element))
+
 func menu(message: String="") -> void:
 	sim=null
 	review_mode=false
@@ -576,7 +588,9 @@ func growth_screen() -> void:
 	filters.add_child(qualities)
 	var elements=OptionButton.new()
 	elements.add_item("Mọi hệ")
-	for e in ["neutral","fire","water","earth","wind","lightning","wood","ice","poison"]:elements.add_item(e)
+	for e in ["neutral","fire","water","earth","wind","lightning","wood","ice","poison"]:
+		elements.add_item(element_display_name(e))
+		elements.set_item_metadata(elements.item_count-1,e)
 	filters.add_child(elements)
 	var eras=OptionButton.new()
 	eras.add_item("Mọi thời kỳ")
@@ -588,13 +602,15 @@ func growth_screen() -> void:
 	jobs.add_item("Mọi nghề")
 	for p in reg.professions.values():jobs.add_item(p.name_vi)
 	filters.add_child(jobs)
-	for pair in [[elements,roster_element],[eras,roster_era],[jobs,roster_job]]:
+	for pair in [[eras,roster_era],[jobs,roster_job]]:
 		for i in range(pair[0].item_count):
 			if pair[0].get_item_text(i)==pair[1]:pair[0].select(i)
+	for i in range(elements.item_count):
+		if str(elements.get_item_metadata(i))==roster_element:elements.select(i)
 	button(filters,"Lọc",func():
 		roster_query=search.text
 		roster_quality=qualities.selected
-		roster_element="" if elements.selected==0 else elements.get_item_text(elements.selected)
+		roster_element="" if elements.selected==0 else str(elements.get_selected_metadata())
 		roster_era="" if eras.selected==0 else eras.get_item_text(eras.selected)
 		roster_job="" if jobs.selected==0 else jobs.get_item_text(jobs.selected)
 		growth_screen())
@@ -2529,7 +2545,7 @@ func diplomacy_screen(message: String="") -> void:
 	for id in reg.factions:
 		if id=="FAC-009":continue
 		var r=World.relation(store.state,"FAC-009",id)
-		button(rows,"%s | %s | %d" % [reg.factions[id].name_vi,r.state,int(r.score)],func():faction_screen(id))
+		button(rows,"%s | %s | %d" % [reg.factions[id].name_vi,relation_label(str(r.state)),int(r.score)],func():faction_screen(id))
 
 func trade_orders_screen(message:String="") -> void:
 	open_screen("trade_orders")
@@ -2573,7 +2589,7 @@ func trade_orders_screen(message:String="") -> void:
 func faction_screen(id: String,message: String="") -> void:
 	open_screen("diplomacy")
 	var r=preload("res://game/world_service.gd").relation(store.state,"FAC-009",id)
-	label(root,"%s | Quan hệ %d | %s" % [reg.factions[id].name_vi,int(r.score),r.state],28)
+	label(root,"%s | Quan hệ %d | %s" % [reg.factions[id].name_vi,int(r.score),relation_label(str(r.state))],28)
 	label(root,message,18)
 	var row=HBoxContainer.new()
 	root.add_child(row)
@@ -4430,12 +4446,21 @@ func probe_visible_text(node:Node,out:Array) -> void:
 		out.append(str(node.placeholder_text))
 	for child in node.get_children():probe_visible_text(child,out)
 
+func probe_options(node:Node,out:Array) -> void:
+	if node is OptionButton and node.is_visible_in_tree():
+		var items=[]
+		for i in range(node.item_count):items.append({"text":node.get_item_text(i),"value":str(node.get_item_metadata(i))})
+		out.append({"items":items,"selected":node.selected})
+	for child in node.get_children():probe_options(child,out)
+
 func publish_ui_probe() -> void:
 	var controls=[]
 	var visible_text=[]
+	var options=[]
 	probe_buttons(shell,controls)
 	probe_visible_text(shell,visible_text)
-	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"craft_building_filter":craft_building_filter,"craft_visible_recipe_count":craft_visible_recipe_count,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
+	probe_options(shell,options)
+	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"options":options,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"craft_building_filter":craft_building_filter,"craft_visible_recipe_count":craft_visible_recipe_count,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
 
 func training_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
@@ -4792,7 +4817,7 @@ func world_intelligence_screen() -> void:
 		if faction!="FAC-009" and count==0:continue
 		var line=HBoxContainer.new()
 		rows.add_child(line)
-		var desc=label(line,str(info.name_vi)+" • "+str(count)+" vùng đã biết"+(" • "+str(relation.get("state","")) if faction!="FAC-009" else ""),17)
+		var desc=label(line,str(info.name_vi)+" • "+str(count)+" vùng đã biết"+(" • "+relation_label(str(relation.get("state","neutral"))) if faction!="FAC-009" else ""),17)
 		desc.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		if faction!="FAC-009":button(line,"Ngoại giao / thương mại",func():faction_screen(faction))
 	label(rows,"Trung lập đã biết: "+str(counts.get("Trung lập",0)),17)
