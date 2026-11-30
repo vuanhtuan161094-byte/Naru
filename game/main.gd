@@ -3928,6 +3928,16 @@ func resource_detail(id: String,message: String="") -> void:
 	resource_detail_selected_id=id
 	var rows=activity_rows(str(reg.resources[id].name_vi),"Trong kho: "+str(store.state.inventory.get(id,0))+((" • "+message) if message!="" else ""),inventory_screen,"resource_detail","Kho đồ","Kho")
 	screen_id="resource_detail"
+	var quest_sources=[]
+	for quest_id in reg.quests:
+		var quest=reg.quests[quest_id]
+		for reward in quest.reward:
+			if str(reward.resource_id)==id:
+				quest_sources.append({"id":str(quest_id),"name":str(quest.name_vi)})
+				break
+	if quest_sources.size()==1:
+		var source_quest_id=str(quest_sources[0].id)
+		button(rows,"Mở nhiệm vụ: "+str(quest_sources[0].name),func():quest_screen("",source_quest_id,id))
 	var food=Activities.food_quote(store.state,id)
 	if not food.is_empty():
 		var consume=button(rows,"Ăn • hồi "+str(food.gain)+" thể lực",func():resource_detail(id,"Đã hồi thể lực" if store.use_world_food(id) else "Chưa đủ điều kiện"))
@@ -3998,15 +4008,7 @@ func resource_detail(id: String,message: String="") -> void:
 			var replay=button(rows,str(stage.name_vi),func():start_battle(stage))
 			replay.disabled=(stage.requires!=null and not store.state.cleared.has(str(stage.requires))) or int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
 		if stage_ids.size()>12:button(rows,"Xem các ải còn lại",campaign)
-	for quest_id in reg.quests:
-		var quest=reg.quests[quest_id]
-		for reward in quest.reward:
-			if reward.resource_id==id:
-				label(rows,"Nhiệm vụ: "+str(quest.name_vi),16)
-				if id=="RES-134":
-					var source_quest_id=str(quest_id)
-					button(rows,"Mở nhiệm vụ nhận mảnh sao",func():quest_screen("",source_quest_id,id))
-				break
+	for quest in quest_sources:label(rows,"Nhiệm vụ: "+str(quest.name),16)
 	for recipe in reg.recipes.values():
 		if recipe.output.resource_id==id:
 			label(rows,"Công thức: "+cost_text(recipe.inputs)+" • Cấp xưởng "+str(recipe.min_building_level)+" • "+str(recipe.duration_s)+" giây",17)

@@ -71,7 +71,7 @@ const crypto=require('crypto');
   const resourceSources=await state();
   if(resourceSources.buttons.some(b=>/\b(?:STG|RES|NIN|BLD|TER|FAC|FRM|COMBO)-\d{3}\b/.test(b.text)))throw Error('technical content ID exposed in resource sources');
   await page.screenshot({path:'ui-shots/resource-detail.png'});
-  await click('Mở nhiệm vụ nhận mảnh sao','quest');
+  await clickPrefix('Mở nhiệm vụ:','quest');
   const starShardQuest=await state();
   if(!starShardQuest.visible_text.some(text=>text.includes('Chiêu mộ ninja'))||starShardQuest.visible_text.some(text=>text.includes('QST-')))throw Error('star shard source did not open its player-facing recruitment quest');
   await click('Về nguồn tài nguyên','resource_detail');
