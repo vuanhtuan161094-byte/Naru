@@ -37,6 +37,8 @@ var building_return_beast=""
 var building_return_gear_material=""
 var resource_detail_selected_id=""
 var resource_detail_tab=0
+var craft_building_filter=""
+var craft_visible_recipe_count=0
 var beast_detail_selected_id=""
 var gear_material_selected_id=""
 var production_screen_mode="center"
@@ -3905,11 +3907,38 @@ func cost_text(inputs: Array) -> String:
 	return " · ".join(parts)
 
 func craft_screen(message: String="") -> void:
-	var rows=activity_rows("CHẾ TẠO • 63 công thức",message,func():home_screen(),"craft","Chế tạo","Làng")
+	var rows=activity_rows("CHẾ TẠO",message,func():home_screen(),"craft","Chế tạo","Làng")
 	screen_id="craft"
 	button(rows,str(reg.gear_templates.size())+" mẫu trang bị",gear_craft_screen)
+	var recipe_buildings: Array[String]=[]
+	var recipe_counts={}
+	for recipe_id in reg.recipes:
+		var recipe=reg.recipes[recipe_id]
+		var building_id=str(recipe.building_id)
+		if not recipe_buildings.has(building_id):recipe_buildings.append(building_id)
+		recipe_counts[building_id]=int(recipe_counts.get(building_id,0))+1
+	recipe_buildings.sort()
+	var filter_row=HBoxContainer.new()
+	rows.add_child(filter_row)
+	label(filter_row,"Xưởng",16)
+	var picker=OptionButton.new()
+	picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	picker.add_item("Tất cả xưởng • "+str(reg.recipes.size()))
+	for building_id in recipe_buildings:
+		picker.add_item(str(reg.buildings[building_id].name_vi)+" • "+str(recipe_counts[building_id])+" công thức")
+	filter_row.add_child(picker)
+	var selected_index=recipe_buildings.find(craft_building_filter)+1 if not craft_building_filter.is_empty() else 0
+	picker.select(clampi(selected_index,0,picker.item_count-1))
+	picker.item_selected.connect(func(index):
+		craft_building_filter="" if index==0 else recipe_buildings[index-1]
+		craft_screen())
+	var recipe_count=int(reg.recipes.size()) if craft_building_filter.is_empty() else int(recipe_counts.get(craft_building_filter,0))
+	label(rows,str(recipe_count)+" công thức • Chọn xưởng để xem đúng nhóm chế tạo.",16)
+	craft_visible_recipe_count=0
 	for id in reg.recipes:
 		var recipe=reg.recipes[id]
+		if not craft_building_filter.is_empty() and str(recipe.building_id)!=craft_building_filter:continue
+		craft_visible_recipe_count+=1
 		var line=HBoxContainer.new()
 		rows.add_child(line)
 		var l=label(line,"%s ×%d • %s • %s" % [reg.resources[recipe.output.resource_id].name_vi,int(recipe.output.qty),reg.buildings[recipe.building_id].name_vi,cost_text(recipe.inputs)],15)
@@ -4363,7 +4392,7 @@ func publish_ui_probe() -> void:
 	var visible_text=[]
 	probe_buttons(shell,controls)
 	probe_visible_text(shell,visible_text)
-	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
+	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"craft_building_filter":craft_building_filter,"craft_visible_recipe_count":craft_visible_recipe_count,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
 
 func training_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
