@@ -1603,7 +1603,7 @@ func finish(won: bool) -> void:
 	var ok=store.finish_beast_capture(reg,event_id,won) if capture_battle else store.finish_stage(reg,battle_stage,event_id,won,sim.counts,sim.mastery_counts,sim.action_stats,sim.passive_mastery)
 	var elapsed=sim.ticks*0.05
 	var contribution_rows=sim.contribution.duplicate(true)
-	var outcome_reason=("Vĩ thú đã được thu phục" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui")) if capture_battle else ("Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui"))
+	var outcome_reason=("Vĩ thú đã được thu phục" if ok else "Trận thắng chưa được lưu") if capture_battle and won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui") if capture_battle else ("Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui"))
 	var combos=sim.combo_receipts.duplicate()
 	var forms=sim.form_receipts.duplicate()
 	for a in sim.actors:
@@ -1611,7 +1611,7 @@ func finish(won: bool) -> void:
 	sim=null
 	beast_capture_mode=false
 	open_screen("results")
-	var result_title="THU PHỤC THÀNH CÔNG" if capture_battle and won else "PHONG ẤN THẤT BẠI" if capture_battle else "CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI"
+	var result_title="KẾT QUẢ CHƯA LƯU" if capture_battle and not ok else "THU PHỤC THÀNH CÔNG" if capture_battle and won else "PHONG ẤN THẤT BẠI" if capture_battle else "CHIẾN THẮNG" if won else "THẤT BẠI / RÚT LUI"
 	label(root,result_title,34).modulate=Color("#ffd28a") if won else Color("#e7a6a6")
 	label(root,"%s • %.1f giây • %s" % [battle_display_name(),elapsed,"Đã lưu kết quả" if ok else "Lỗi lưu kết quả"],18)
 	var rows=scroll_rows(root)
@@ -1640,8 +1640,11 @@ func finish(won: bool) -> void:
 	var row=HBoxContainer.new()
 	root.add_child(row)
 	if capture_battle:
-		button(row,"Về vĩ thú",func():beast_detail(capture_id,"Thu phục thành công" if won and ok else "Trận thu phục kết thúc"))
-		if not won and store.beast_capture_reason(reg,capture_ninja,capture_id)=="":button(row,"Thử lại",func():start_beast_capture_battle(capture_id,capture_ninja))
+		if not ok:
+			button(row,"Thử lưu kết quả",func():beast_detail(capture_id,"Thu phục thành công" if store.finish_beast_capture(reg,event_id,won) and won else "Đã lưu kết quả trận đấu" if store.state.ledger.get(event_id,{}).get("status","") in ["win","loss"] else "Chưa thể lưu kết quả"))
+		else:
+			button(row,"Về vĩ thú",func():beast_detail(capture_id,"Thu phục thành công" if won else "Trận thu phục kết thúc"))
+			if not won and store.beast_capture_reason(reg,capture_ninja,capture_id)=="":button(row,"Thử lại",func():start_beast_capture_battle(capture_id,capture_ninja))
 	else:
 		button(row,"Việc tiếp theo",journey_screen)
 		button(row,"Về làng",menu)
