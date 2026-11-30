@@ -64,11 +64,19 @@ func _initialize() -> void:
 	check(full.ticks>0,"6v6 ticks")
 	var source=full.actors[0]
 	var target=full.actors[6]
-	full.apply_status(source,target,{"status_id":"burn","chance":1.0,"duration_s":3.0,"tick_coefficient":0.1})
-	check(full.has_status(target,"burn"),"burn applied")
+	# Burn remains resistible even at a 100% authored base chance. Pin only this
+	# fixture roll so the check verifies application rather than a random miss.
+	var previous_combat_rng_seed=full.rng.seed
+	var previous_combat_rng_state=full.rng.state
+	full.rng.seed=42
+	var burn_applied=full.apply_status(source,target,{"status_id":"burn","chance":1.0,"duration_s":3.0,"tick_coefficient":0.1})
+	full.rng.seed=previous_combat_rng_seed
+	full.rng.state=previous_combat_rng_state
+	check(burn_applied and full.has_status(target,"burn"),"burn applied with authored resistance")
 	var before=float(target.hp)
+	var shield_before=float(target.shield)
 	full.update_status(target,1.0)
-	check(float(target.hp)<before or target.shield>0,"dot tick")
+	check(float(target.hp)<before or float(target.shield)<shield_before,"dot tick reduced HP or shield")
 	# Earlier 6v6 ticks may have reached the authored diminishing-return cap.
 	# Reset only this fixture actor so it verifies immunity from a confirmed stun,
 	# rather than accidentally depending on the preceding organic rotation.
