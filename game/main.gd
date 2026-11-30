@@ -993,7 +993,7 @@ func start_battle(stage: Dictionary,expedition:String="",tower_floor:int=0) -> v
 		var extra=WorldCatalog.find(expedition)
 		last_reward.append({"resource_id":extra.resource,"qty":extra.qty})
 	last_growth={}
-	for ninja in store.state.team:last_growth[ninja]=store.state.owned[ninja].permanent.duplicate(true)
+	for ninja in store.state.team:last_growth[ninja]=ninja_growth_snapshot(store.state.owned[ninja])
 	sim=Combat.new()
 	sim.setup(reg,store.state,battle_stage,int(store.state.battle_seq))
 	battle_view()
@@ -1646,6 +1646,14 @@ func _process(delta: float) -> void:
 	update_battle_inspector()
 	if battle_details and not observation_mode:log_label.text="\n".join(sim.log.slice(maxi(0,sim.log.size()-8)))
 
+func ninja_mastery_total(ninja:Dictionary) -> int:
+	var total=0
+	for mastery in ninja.get("skill_mastery",{}).values():total+=int(mastery)
+	return total
+
+func ninja_growth_snapshot(ninja:Dictionary) -> Dictionary:
+	return {"level":int(ninja.get("level",1)),"xp":int(ninja.get("xp",0)),"mastery":ninja_mastery_total(ninja),"permanent":ninja.get("permanent",{}).duplicate(true)}
+
 func finish(won: bool) -> void:
 	if sim==null:return
 	if combat_video_mode:print("NARU_VIDEO_RESULT stage=",selected_stage," won=",won)
@@ -1730,11 +1738,39 @@ func finish(won: bool) -> void:
 	if won and ok and not capture_battle:
 		label(rows,"Tăng trưởng ninja",19)
 		for id in last_growth:
-			var gains=[]
-			for stat in store.state.owned[id].permanent:
-				var delta=float(store.state.owned[id].permanent[stat])-float(last_growth[id].get(stat,0))
-				if delta>0.00001:gains.append("%s +%.3f" % [stat_title(stat),delta])
-			label(rows,str(reg.ninjas[id].name_vi)+" • "+(" · ".join(gains) if not gains.is_empty() else "Không tăng chỉ số vĩnh viễn"),17)
+			if not store.state.owned.has(id):continue
+			var before:Dictionary=last_growth[id]
+			var after:Dictionary=store.state.owned[id]
+			var changes=[]
+			var full_changes=[]
+			var old_level=int(before.get("level",1))
+			var new_level=int(after.get("level",old_level))
+			if new_level>old_level:
+				changes.append("Cấp %d→%d" % [old_level,new_level])
+				var xp_need=WorldQuotes.xp_need(new_level,int(after.get("realm",0)))
+				full_changes.append("XP còn %d/%d" % [int(after.get("xp",0)),xp_need])
+			else:
+				var xp_delta=int(after.get("xp",0))-int(before.get("xp",0))
+				if xp_delta>0:changes.append("XP +%d" % xp_delta)
+			var mastery_delta=ninja_mastery_total(after)-int(before.get("mastery",0))
+			if mastery_delta>0:changes.append("Thành thạo +%d" % mastery_delta)
+			var stat_changes=[]
+			for stat in after.get("permanent",{}):
+				var delta=float(after.permanent[stat])-float(before.get("permanent",{}).get(stat,0))
+				if delta>0.00001:stat_changes.append("%s +%.3f" % [stat_title(stat),delta])
+			if not stat_changes.is_empty():
+				changes.append_array(stat_changes.slice(0,2))
+				if stat_changes.size()>2:changes.append("+%d chỉ số" % (stat_changes.size()-2))
+				full_changes.append_array(stat_changes)
+			if changes.is_empty():changes.append("Không có tiến trình mới")
+			var result_row=ui_card_row(rows,Color("#65748a"))
+			var result_name=label(result_row,str(reg.ninjas[id].name_vi),15)
+			result_name.custom_minimum_size.x=clampf(get_viewport_rect().size.x*0.20,135,230)
+			result_name.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+			var progress=label(result_row," • ".join(PackedStringArray(changes)),14)
+			progress.custom_minimum_size.x=0
+			progress.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			progress.tooltip_text=" • ".join(PackedStringArray(changes+full_changes))
 	var row=HBoxContainer.new()
 	root.add_child(row)
 	if capture_battle:
