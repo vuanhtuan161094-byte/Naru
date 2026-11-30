@@ -3894,7 +3894,7 @@ func resource_detail(id: String,message: String="") -> void:
 		label(rows,"Phần thưởng ải: "+", ".join(PackedStringArray(stage_names))+(" …" if stage_ids.size()>8 else ""),16)
 		for stage_id in stage_ids.slice(0,12):
 			var stage=reg.stages[stage_id]
-			var replay=button(rows,str(stage.name_vi)+" • "+stage_id,func():start_battle(stage))
+			var replay=button(rows,str(stage.name_vi),func():start_battle(stage))
 			replay.disabled=(stage.requires!=null and not store.state.cleared.has(str(stage.requires))) or int(store.state.stamina)<int(stage.stamina_cost) or store.state.team.is_empty()
 		if stage_ids.size()>12:button(rows,"Xem các ải còn lại",campaign)
 	for quest in reg.quests.values():
