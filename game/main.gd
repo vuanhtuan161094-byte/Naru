@@ -1094,38 +1094,45 @@ func battle_view() -> void:
 	var toolbar_frame=PanelContainer.new()
 	toolbar_frame.add_theme_stylebox_override("panel",combat_panel(Color("#0b2427"),Color("#69877c"),5))
 	root.add_child(toolbar_frame)
-	var toolbar=HBoxContainer.new()
-	toolbar.add_theme_constant_override("separation",5)
+	var toolbar=HFlowContainer.new()
+	toolbar.add_theme_constant_override("h_separation",4)
+	toolbar.add_theme_constant_override("v_separation",3)
 	toolbar_frame.add_child(toolbar)
-	status=label(toolbar,"CHIẾN ĐẤU • "+battle_display_name(),16)
+	status=label(toolbar,"CHIẾN ĐẤU • "+battle_display_name(),13)
+	status.custom_minimum_size.x=174
 	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	status.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	status.add_theme_color_override("font_color",Color("#f4d39a"))
 	battle_team_status=label(toolbar,"%d VS %d" % [sim.primary_alive(0).size(),sim.primary_alive(1).size()],14)
-	battle_team_status.custom_minimum_size.x=105
+	battle_team_status.custom_minimum_size.x=52
 	battle_pause_button=combat_button(toolbar,"Tạm dừng",func():toggle_battle_pause(),88)
-	for speed in [1.0,2.0,4.0]:
-		var b=combat_button(toolbar,str(int(speed))+"x",func():battle_speed=speed;refresh_battle_toggles(),38)
+	for speed in [0.5,1.0,2.0,4.0]:
+		var speed_text="0.5x" if speed<1.0 else str(int(speed))+"x"
+		var b=combat_button(toolbar,speed_text,func():battle_speed=speed;refresh_battle_toggles(),32)
 		battle_speed_buttons[speed]=b
 	combat_button(toolbar,"Rút lui",func():finish(false),72).add_theme_color_override("font_color",Color("#ffaca0"))
-	var controls=HBoxContainer.new()
-	controls.add_theme_constant_override("separation",5)
-	root.add_child(controls)
-	battle_skill_toggle=combat_button(controls,"Ẩn kỹ năng",func():battle_show_skills=not battle_show_skills;scroll_battle_visibility(),100)
-	battle_auto_toggle=combat_button(controls,"Tự động tuyệt kỹ: Tắt",toggle_team_ultimate_auto,160)
-	var hint=label(controls,"Đánh thường và nhẫn thuật: AI",12)
-	hint.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	hint.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	hint.modulate=Color("#a3b4bc")
-	battle_observe_button=combat_button(controls,"Quan sát",func():observation_mode=not observation_mode;scroll_battle_visibility(),82)
-	battle_detail_button=combat_button(controls,"Chi tiết",func():battle_details=not battle_details;scroll_battle_visibility(),72)
-	battle_grid_button=combat_button(controls,"Lưới",func():battle_grid=not battle_grid;refresh_battle_toggles();field.queue_redraw(),48)
+	battle_skill_toggle=combat_button(toolbar,"Ẩn kỹ năng",func():battle_show_skills=not battle_show_skills;scroll_battle_visibility(),86)
+	battle_auto_toggle=combat_button(toolbar,"Tự động tuyệt kỹ: Tắt",toggle_team_ultimate_auto,132)
+	battle_observe_button=combat_button(toolbar,"Quan sát",func():observation_mode=not observation_mode;scroll_battle_visibility(),62)
+	battle_detail_button=combat_button(toolbar,"Chi tiết",func():battle_details=not battle_details;scroll_battle_visibility(),54)
+	battle_grid_button=combat_button(toolbar,"Lưới",func():battle_grid=not battle_grid;refresh_battle_toggles();field.queue_redraw(),38)
+	for control in toolbar.get_children():
+		if control is Button:
+			control.custom_minimum_size.y=26
+			control.add_theme_font_size_override("font_size",11)
+			for style_name in ["normal","hover","pressed","disabled"]:
+				var style=control.get_theme_stylebox(style_name).duplicate()
+				style.content_margin_top=2
+				style.content_margin_bottom=2
+				style.content_margin_left=4
+				style.content_margin_right=4
+				control.add_theme_stylebox_override(style_name,style)
 	var cast_strip=HBoxContainer.new()
 	cast_strip.add_theme_constant_override("separation",12)
 	root.add_child(cast_strip)
 	cast_callouts.clear()
 	for side in [0,1]:
-		var callout=label(cast_strip,"",14)
+		var callout=label(cast_strip,"",11)
 		callout.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		callout.custom_minimum_size.x=0
 		callout.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -1150,13 +1157,14 @@ func battle_view() -> void:
 	left.add_child(field)
 	battle_actions_panel=ScrollContainer.new()
 	battle_actions_panel.name="BattleActions"
-	battle_actions_panel.custom_minimum_size.y=94
+	battle_actions_panel.custom_minimum_size.y=106
 	battle_actions_panel.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
 	battle_actions_panel.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(battle_actions_panel)
 	var row=HBoxContainer.new()
 	row.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation",5)
+	row.alignment=BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation",4)
 	battle_actions_panel.add_child(row)
 	battle_mini=HBoxContainer.new()
 	battle_mini.alignment=BoxContainer.ALIGNMENT_CENTER
@@ -1199,8 +1207,8 @@ func battle_view() -> void:
 		var actor_index=sim.actors.find(a)
 		var uid=int(a.uid)
 		var card=PanelContainer.new()
-		card.custom_minimum_size.x=122
-		card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		card.custom_minimum_size.x=192
+		card.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
 		card.add_theme_stylebox_override("panel",combat_panel(Color("#102b2d"),Color("#59796f"),5))
 		row.add_child(card)
 		var group=VBoxContainer.new()
@@ -1219,7 +1227,7 @@ func battle_view() -> void:
 			mini.text=""
 			var image=TextureRect.new()
 			image.texture=portrait
-			image.custom_minimum_size=Vector2(44,48)
+			image.custom_minimum_size=Vector2(32,34)
 			image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 			image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			image.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
@@ -1237,37 +1245,45 @@ func battle_view() -> void:
 		inspect.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		inspect.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		inspect.tooltip_text=short_name
-		inspect.custom_minimum_size=Vector2(0,18)
-		inspect.add_theme_font_size_override("font_size",13)
+		inspect.custom_minimum_size=Vector2(0,15)
+		inspect.add_theme_font_size_override("font_size",11)
 		inspect.pressed.connect(func():select_battle_actor(uid))
 		text_col.add_child(inspect)
 		var hp=combat_meter(text_col,Color("#87c95c"))
 		var cp=combat_meter(text_col,Color("#56b8e4"))
-		var state_label=label(text_col,"",11)
+		for meter in [hp,cp]:
+			var meter_style=meter.get_theme_stylebox("background").duplicate()
+			meter_style.content_margin_top=0
+			meter_style.content_margin_bottom=0
+			meter.add_theme_stylebox_override("background",meter_style)
+			meter.custom_minimum_size.y=5
+		var state_label=label(text_col,"",10)
 		var skill_line=label(group,"",11)
 		skill_line.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		skill_line.custom_minimum_size.y=14
 		skill_line.hide()
 		skill_line.add_theme_color_override("font_color",Color("#ebd6a4"))
 		var skill_row=GridContainer.new()
-		skill_row.columns=4
-		skill_row.add_theme_constant_override("h_separation",3)
-		skill_row.add_theme_constant_override("v_separation",3)
+		# Show every actual unlocked auto skill in ONE row, including advanced loadouts.
+		skill_row.columns=1
+		skill_row.add_theme_constant_override("h_separation",2)
+		skill_row.add_theme_constant_override("v_separation",0)
 		group.add_child(skill_row)
 		var skill_cells:Array=[]
 		for skill_id in a.skills:
 			var sk=sim.effective_skill(a,skill_id)
 			if str(sk.kind) in ["basic","ultimate"]:continue
 			var cell=Label.new()
-			cell.custom_minimum_size=Vector2(23,29)
+			cell.custom_minimum_size=Vector2(20,23)
 			cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 			cell.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			cell.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 			cell.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-			cell.add_theme_font_size_override("font_size",10)
+			cell.add_theme_font_size_override("font_size",9)
 			cell.tooltip_text=sim.skill_name(str(skill_id))
 			skill_row.add_child(cell)
 			skill_cells.append({"label":cell,"id":str(skill_id)})
+		skill_row.columns=maxi(1,skill_cells.size())
 		battle_cards.append({"uid":uid,"label":state_label,"hp":hp,"cp":cp,"panel":card,"mini":mini,"skill_line":skill_line,"skill_cells":skill_cells,"skill_row":skill_row})
 		var extra=VBoxContainer.new()
 		battle_dock_content.add_child(extra)
@@ -1277,9 +1293,9 @@ func battle_view() -> void:
 		for skill_id in a.skills:
 			if not reg.depth_ultimates.has(skill_id) and reg.skills[skill_id].kind!="ultimate":continue
 			var b=combat_button(group if first else extra,str(reg.names[skill_id].name_vi),func():request_manual_ultimate(actor_index,str(skill_id)),0)
-			b.custom_minimum_size=Vector2(0,34)
+			b.custom_minimum_size=Vector2(0,25)
 			b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-			b.add_theme_font_size_override("font_size",12)
+			b.add_theme_font_size_override("font_size",11)
 			b.add_theme_stylebox_override("normal",combat_panel(Color("#3b3022"),Color("#b18b4c"),6))
 			b.add_theme_stylebox_override("hover",combat_panel(Color("#594329"),Color("#ffd38a"),6))
 			ult_actions.append({"button":b,"index":actor_index,"skill":skill_id})
@@ -1741,12 +1757,13 @@ func _process(delta: float) -> void:
 		if unit.shield>0:marks.append("Khiên")
 		card.hp.value=100.0*float(unit.hp)/maxf(1.0,float(unit.max_hp))
 		card.cp.value=100.0*float(unit.chakra)/maxf(1.0,float(unit.max_chakra))
-		card.label.text=("Tự động" if sim.player_ultimate_auto(unit) else "Thủ công")+" • "+("KO" if unit.hp<=0 else "%.0f CP" % float(unit.chakra))
+		card.label.text=("Auto" if sim.player_ultimate_auto(unit) else "Tay")+" • "+("KO" if unit.hp<=0 else "%.0f CP" % float(unit.chakra))
 		card.label.tooltip_text=card.label.text+" • "+",".join(marks)
 		var hud:Dictionary=actor_skill_hud_cache.get(int(unit.uid),{})
 		var active=str(hud.get("active",""))
 		card.skill_line.text=active if not active.is_empty() else ("Tuyệt kỹ: "+str(hud.get("ultimate","")) if unit.hp>0 else "Đã gục")
 		card.skill_line.tooltip_text=card.skill_line.text
+		card.label.tooltip_text+=" • "+card.skill_line.text
 		var slots:Array=hud.get("slots",[])
 		for k in range(card.skill_cells.size()):
 			var info:Dictionary=card.skill_cells[k]
@@ -1763,14 +1780,19 @@ func _process(delta: float) -> void:
 				elif not bool(slot.cp_ok):state_text="CP";state_key="wait"
 				elif bool(slot.ready):state_text="Sẵn";state_key="ready"
 			var words=name_text.split(" ",false)
-			var short_text=str(words[0]).left(5) if not words.is_empty() else str(k+1)
+			var short_text=str(k+1)+" "+str(words[0]).left(3) if not words.is_empty() else str(k+1)
 			cell.text=short_text+"\n"+state_text
 			cell.tooltip_text=name_text+" • "+state_text+" • AI tự sử dụng"
 			if str(cell.get_meta("visual_state",""))!=state_key:
 				cell.set_meta("visual_state",state_key)
 				var bg=Color("#786238") if state_key=="active" else Color("#264f4b") if state_key=="ready" else Color("#202a32")
 				var edge=Color("#f7d484") if state_key=="active" else Color("#68a993") if state_key=="ready" else Color("#47545b")
-				cell.add_theme_stylebox_override("normal",combat_panel(bg,edge,3))
+				var chip=combat_panel(bg,edge,3)
+				chip.content_margin_left=1
+				chip.content_margin_right=1
+				chip.content_margin_top=0
+				chip.content_margin_bottom=0
+				cell.add_theme_stylebox_override("normal",chip)
 				cell.add_theme_color_override("font_color",Color("#fbe1a4") if state_key=="active" else Color("#d5e8dc") if state_key=="ready" else Color("#aebbc2"))
 	for action in ult_actions:
 		var a=sim.actors[action.index]
@@ -1782,7 +1804,7 @@ func _process(delta: float) -> void:
 		var ready_now=reason=="Sẵn sàng"
 		var casting=reason=="Đang thi triển"
 		var mode_text="Đã chọn" if requested else "Thi triển" if casting else "Sẵn sàng" if ready_now else reason
-		action.button.text=("Hủy • " if requested else "Auto • " if auto_mode else "")+str(reg.names[action.skill].name_vi)+"\n"+mode_text
+		action.button.text=("Hủy • " if requested else "Auto • " if auto_mode else "")+str(reg.names[action.skill].name_vi)+" · "+("Sẵn" if ready_now else "Đang dùng" if casting else "Đã chọn" if requested else "CP" if reason=="Chờ CP" else "Hồi" if reason.begins_with("Hồi") else "Chờ")
 		action.button.tooltip_text=str(reg.names[action.skill].name_vi)+" • "+reason+" • Bấm để chuyển ninja sang thủ công và chọn/hủy tuyệt kỹ."
 		var state_key="casting" if casting else "queued" if requested else "ready" if ready_now else "wait"
 		var pulse=0.5+0.5*sin(float(Time.get_ticks_msec())*0.008)
@@ -1791,6 +1813,8 @@ func _process(delta: float) -> void:
 			action.button.set_meta("visual_state",style_key)
 			if not battle_ult_styles.has(style_key):
 				var style=combat_panel(Color("#956a25").lerp(Color("#d49b3b"),pulse) if ready_now else Color("#54472d") if requested else Color("#355c66") if casting else Color("#242d36"),Color("#ffe7a5") if ready_now or requested else Color("#7dd9df") if casting else Color("#53626d"),5)
+				style.content_margin_top=2
+				style.content_margin_bottom=2
 				if ready_now:style.set_border_width_all(2);style.shadow_color=Color(1.0,0.70,0.20,0.36);style.shadow_size=4
 				battle_ult_styles[style_key]=style
 			action.button.add_theme_stylebox_override("normal",battle_ult_styles[style_key])
@@ -4853,7 +4877,9 @@ func passive_screen(id: String,message: String="") -> void:
 		if not str(sk.branch).is_empty():label(box,"Nhánh: "+str(sk.branch),14)
 
 func scroll_battle_visibility() -> void:
-	if is_instance_valid(battle_actions_panel):battle_actions_panel.visible=not observation_mode
+	if is_instance_valid(battle_actions_panel):
+		battle_actions_panel.visible=not observation_mode
+		battle_actions_panel.custom_minimum_size.y=106 if battle_show_skills else 78
 	if is_instance_valid(battle_mini):battle_mini.visible=observation_mode
 	if is_instance_valid(battle_dock):battle_dock.visible=battle_details and not observation_mode
 	for uid in battle_action_groups:
@@ -4861,8 +4887,13 @@ func scroll_battle_visibility() -> void:
 		if is_instance_valid(group):group.visible=battle_details and not observation_mode and int(uid)==inspected_uid
 	for card in battle_cards:
 		var selected=int(card.uid)==inspected_uid
-		card.panel.add_theme_stylebox_override("panel",combat_panel(Color("#342b20") if selected else Color("#121d24"),Color("#e8bd73") if selected else Color("#354752"),5))
-		card.skill_line.visible=battle_show_skills and not observation_mode
+		var card_style=combat_panel(Color("#30291f") if selected else Color("#121d24"),Color("#e8bd73") if selected else Color("#354752"),4)
+		card_style.content_margin_top=2
+		card_style.content_margin_bottom=2
+		card_style.content_margin_left=3
+		card_style.content_margin_right=3
+		card.panel.add_theme_stylebox_override("panel",card_style)
+		card.skill_line.hide()
 		card.skill_row.visible=battle_show_skills and not observation_mode
 		card.mini.self_modulate=Color("#f4cc82") if selected else Color.WHITE
 	refresh_battle_toggles()
