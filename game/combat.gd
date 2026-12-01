@@ -31,6 +31,9 @@ var next_uid=0
 var last_progress_tick=0
 var deadlock=false
 var auto_player_ultimate=false
+var player_ultimate_overrides:Dictionary={}
+func player_ultimate_auto(actor:Dictionary)->bool:
+	return int(actor.get("side",-1))==0 and not actor.get("summon",false) and bool(player_ultimate_overrides.get(int(actor.uid),auto_player_ultimate))
 var encounter_skills: Dictionary={}
 var encounter_names: Dictionary={}
 var effect_dispatch_count=0
@@ -319,7 +322,7 @@ func utility(a: Dictionary,s: Dictionary,b: Dictionary) -> float:
 			"dash":score+=5.0
 			"activate_form":score+=45.0
 	score+=float(s.ai.base_priority)*2.0-float(s.chakra)*0.3
-	if s.kind=="auto" and a.side==0 and not auto_player_ultimate and a.skills.size()>5 and not use_tactical and bool(s.ai.get("reserve_ultimate_chakra",true)):
+	if s.kind=="auto" and a.side==0 and not player_ultimate_auto(a) and a.skills.size()>5 and not use_tactical and bool(s.ai.get("reserve_ultimate_chakra",true)):
 		var ultimate_skill=effective_skill(a,a.skills[5])
 		if a.chakra>=ultimate_skill.chakra and a.chakra-s.chakra<ultimate_skill.chakra: score-=35.0
 	return score+(Tactical.skill_bonus(self,a,b,s) if use_tactical and not a.summon else 0.0)
@@ -972,7 +975,7 @@ func tick(dt: float) -> void:
 				continue
 		for id in a.skills:
 			var s=decision_skill(a,id)
-			if (s.kind=="ultimate" and a.side==0 and not auto_player_ultimate) or not ready(a,s):continue
+			if (s.kind=="ultimate" and a.side==0 and not player_ultimate_auto(a)) or not ready(a,s):continue
 			if not reservation.is_empty() and s.kind!="ultimate":
 				if form_route!="" and id==form_route:
 					if not cp_affordable(a,reserve_cp):continue
@@ -1591,7 +1594,7 @@ func p2_utility(a: Dictionary,s: Dictionary,b: Dictionary) -> float:
 	if kind in ["cleanse","absorb","counter","activate_form"]:score=35.0
 	if kind in ["wall","teleport","position_swap","mark","chakra_restore"]:score=17.0
 	if kind in ["zone_damage","zone_drain","trap","beguile_tactical"]:score+=12
-	if s.kind=="auto" and a.side==0 and not auto_player_ultimate and a.skills.size()>5 and not use_tactical:
+	if s.kind=="auto" and a.side==0 and not player_ultimate_auto(a) and a.skills.size()>5 and not use_tactical:
 		var ult=effective_skill(a,a.skills[5])
 		if a.chakra>=ult.chakra and a.chakra-s.chakra<ult.chakra:score-=30
 	return score+float(s.ai.base_priority)*2-float(s.chakra)*0.28
@@ -2446,7 +2449,7 @@ func signature_near_ready(side: int,sig: Dictionary,window: float) -> bool:
 			if float(ally.cast_left)<=window:ok=true;break
 			continue
 		var s=effective_skill(ally,sig.skill_id)
-		if s.kind=="ultimate" and side==0 and not auto_player_ultimate and ultimate_requests.get(ally.uid,"")!=sig.skill_id:continue
+		if s.kind=="ultimate" and side==0 and not player_ultimate_auto(ally) and ultimate_requests.get(ally.uid,"")!=sig.skill_id:continue
 		if s.has("p2") and not p2_ready(ally,s):continue
 		if hard_block(ally) or (has_status(ally,"silence") and s.damage_type!="physical"):continue
 		if s.effects.any(func(e):return e.type=="activate_form" and not form_ready(ally,str(e.form_id),false,str(s.skill_id))):continue

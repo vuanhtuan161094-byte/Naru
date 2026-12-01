@@ -381,6 +381,17 @@ func reset_battle() -> void:
 	clone_draws=0
 	summon_draws=0
 
+var calm_arena_source:Texture2D
+var calm_arena_texture:Texture2D
+func calm_arena(t:Texture2D)->Texture2D:
+	if calm_arena_source==t and calm_arena_texture!=null:return calm_arena_texture
+	var im=t.get_image()
+	if im==null or im.is_empty():return t
+	im.resize(maxi(1,int(im.get_width()/4)),maxi(1,int(im.get_height()/4)),Image.INTERPOLATE_LANCZOS)
+	calm_arena_source=t
+	calm_arena_texture=ImageTexture.create_from_image(im)
+	return calm_arena_texture
+
 func background(field: Control,environment: String) -> bool:
 	var t=texture("environment/arena_open_r3.png")
 	if t==null:t=texture("environment/arena_960x540.png")
@@ -389,10 +400,12 @@ func background(field: Control,environment: String) -> bool:
 		return false
 	# Preserve the entire panorama; enlarge the walkable ground band instead of
 	# placing feet on the scenery or zooming the entire scene.
+	t=calm_arena(t)
 	var horizon=0.45*float(t.get_height())
 	var top=preload("res://game/battle_camera.gd").ground_top(field.size)
-	field.draw_texture_rect_region(t,Rect2(0,0,field.size.x,top),Rect2(0,0,t.get_width(),horizon),Color(0.62,0.70,0.75))
-	field.draw_texture_rect_region(t,Rect2(0,top,field.size.x,field.size.y-top),Rect2(0,horizon,t.get_width(),t.get_height()-horizon),Color(0.93,0.93,0.93))
+	field.draw_texture_rect_region(t,Rect2(0,0,field.size.x,top),Rect2(0,0,t.get_width(),horizon),Color(0.70,0.74,0.76))
+	field.draw_texture_rect_region(t,Rect2(0,top,field.size.x,field.size.y-top),Rect2(0,horizon,t.get_width(),t.get_height()-horizon),Color(0.84,0.86,0.87))
+	field.draw_rect(Rect2(0,top,field.size.x,field.size.y-top),Color(0.38,0.41,0.40,0.23))
 	return true
 
 func tile(field: Control,p: Vector2,q: float,x: int,y: int,plate: bool) -> bool:
