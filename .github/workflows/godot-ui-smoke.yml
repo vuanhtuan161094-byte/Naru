@@ -5,6 +5,7 @@ name: Naru product UI Web and native smoke
     paths:
       - 'game/**'
       - 'tools/prepare_naru_pixel_vfx.py'
+      - 'tools/author_lightning_r4.py'
       - 'tests/lightning_vfx_lab.*'
       - 'tests/web-smoke.cjs'
       - 'tools/build_power_wiki.py'

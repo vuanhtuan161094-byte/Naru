@@ -5,6 +5,7 @@ from PIL import Image,ImageDraw,ImageFilter,ImageChops
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'art'/'external'))
 from convert_reuse import BASE,rects,get
+from author_lightning_r4 import build as build_hero
 OUT=ROOT/'assets'/'production'/'pixel_vfx'
 EVIDENCE=ROOT/'art'/'vfx'/'pixel_source_evidence'
 SOURCES={'charge':'lightning/charge-up','zap':'lightning/zap-hit','shock':'lightning/thunderclap','travel':'lightning/ball-lightning','hit':'impacts/hit-spark','thrust':'melee/thrust','storm':'lightning/storm-cloud','strike':'lightning/lightning-strike','arcs':'lightning/electrified','burst':'arcane/mana-burst'}
@@ -86,6 +87,7 @@ def main():
     manifest={'schema':1,'pin':'6fff781bb7ba26eefe31232938d8160fbd9a06ed','reference':'TND@8c33bb5','palette':PALETTE,'clips':{}}
     for name,stem in SOURCES.items():
         manifest['clips'][name]=build(name,stem);print('NARU_PIXEL_SOURCE_READY',name,manifest['clips'][name]['frames'],flush=True)
+    manifest['clips'].update(build_hero(OUT,EVIDENCE))
     root=BASE.split('/Packages/')[0]+'/'
     for name in ('LICENSE','NOTICE.md'):
         with urllib.request.urlopen(root+name,timeout=45) as res:(OUT/name).write_bytes(res.read())
