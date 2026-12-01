@@ -100,6 +100,8 @@ func draw_d2(field:Control,a:Dictionary,id:String,p:Vector2,ticks:int,display_sc
 	var frame_count=int(c.frames)
 	var frame=floori(float(age)/float(c.ms))
 	frame=posmod(frame,frame_count) if action in ["idle","move"] else mini(frame,frame_count-1)
+	if state.has("cast_progress") and action in ["attack","cast"]:
+		frame=clampi(floori(clampf(float(state.cast_progress),0.0,1.0)*frame_count),0,frame_count-1)
 	var dest=Rect2(p-Vector2(48,104)*display_scale,Vector2(96,112)*display_scale)
 	field.draw_texture_rect_region(c.texture,dest,Rect2(frame*96,0,96,112))
 	if not d2_draws.has(id):print("NARU_R3_ACTOR_DRAW " if senki_review else "NARU_D2_ACTOR_DRAW ",id)
@@ -527,12 +529,12 @@ func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale
 	actor_draws+=1
 	return 104.0*scale_value
 
-func sheet(field: Control,path: String,p: Vector2,progress: float,size_value: float=96.0) -> bool:
+func sheet(field: Control,path: String,p: Vector2,progress: float,size_value: float=96.0,tint:Color=Color.WHITE) -> bool:
 	var t=texture(path)
 	if t==null or t.get_height()!=128 or t.get_width()%128!=0:return false
 	var count=floori(float(t.get_width())/128.0)
 	var frame=clampi(floori(progress*count),0,count-1)
-	field.draw_texture_rect_region(t,Rect2(p-Vector2.ONE*size_value/2,Vector2.ONE*size_value),Rect2(frame*128,0,128,128))
+	field.draw_texture_rect_region(t,Rect2(p-Vector2.ONE*size_value/2,Vector2.ONE*size_value),Rect2(frame*128,0,128,128),tint)
 	effect_draws+=1
 	return true
 
@@ -625,12 +627,20 @@ func effects(field: Control,sim,project: Callable) -> void:
 		if a.hp<=0 or a.pending.is_empty():continue
 		var skill=a.pending.skill
 		if str(skill.kind)=="basic":continue
-		var at: Vector2=project.call(a.pos)+Vector2(0,-32)
-		var progress=1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s))
-		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,92) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,92):
-			var accent=CombatFeedback.element_color(str(skill.element))
-			accent.a=0.52
-			field.draw_arc(at,12+3*sin(float(sim.ticks)*0.35),0,TAU,24,accent,1.5)
+		var at: Vector2=project.call(a.pos)+Vector2(0,-30)
+		var progress=clampf(1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s)),0.0,1.0)
+		var extent=76.0 if str(skill.kind)!="ultimate" else 104.0
+		var accent=CombatFeedback.element_color(str(skill.element))
+		# Charge follows the actual pending cast, with authored art preferred. No fabricated seal frames.
+		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,extent) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,extent):
+			accent.a=0.62
+			if not sheet(field,"vfx/families/charge.png",at,progress,extent,accent):
+				sheet(field,"vfx/families/chakra.png",at,progress,extent*0.75,accent)
+	var contact_events:Array=[]
+	for event in sim.art_events:
+		if str(event.kind)=="contact" and sim.ticks-int(event.tick)<=12:contact_events.append(event)
+	var hit_targets:Dictionary={}
+	var impact_count=0
 	for event in sim.art_events:
 		var elapsed=float(sim.ticks-int(event.tick))*0.05
 		if elapsed<0 or elapsed>=1.05:continue
@@ -664,12 +674,26 @@ func effects(field: Control,sim,project: Callable) -> void:
 			var special="space" if event.kind=="teleport" else "shield" if event.kind=="intercept" else "charge" if event.kind=="form_activated" else "chakra"
 			external_sheet(field,special,at,progress,105)
 		elif event.kind in ["damage","heal","summon"]:
-			var family="hit" if event.kind=="damage" else "heal" if event.kind=="heal" else "smoke"
+			# Legacy/basic/DoT hit paths can lack a P2 contact event. Only confirmed HP loss
+			# gets a small authored hit sprite; don't duplicate a nearby contact or flood the arena.
+			if event.kind=="damage":
+				if bool(event.get("dot",false)) or elapsed>=0.30 or impact_count>=6:continue
+				var uid=int(event.get("target_uid",0))
+				var key=str(uid) if uid>0 else str(event.pos)
+				if hit_targets.has(key):continue
+				if contact_events.any(func(e):return abs(int(e.tick)-int(event.tick))<=2 and Vector2(e.pos).distance_to(Vector2(event.pos))<=0.6):continue
+				hit_targets[key]=true
+				impact_count+=1
+				var tint=CombatFeedback.element_color(str(event.get("element","neutral")))
+				var size_value=72.0 if bool(event.get("critical",false)) else 52.0
+				sheet(field,"vfx/families/hit.png",at,elapsed/0.30,size_value,tint)
+				continue
+			var family="heal" if event.kind=="heal" else "smoke"
 			if event.kind!="damage" and elapsed<0.4 and not sheet(field,"vfx/families/"+family+".png",at,elapsed/0.4,64) and not external_sheet(field,family,at,elapsed/0.4,64):
 				field.draw_arc(at,8+22*progress,0,TAU,24,Color(1,0.72,0.38,1-progress),2)
 
-func combat_text(field:Control,sim,project:Callable)->void:
-	CombatFeedback.draw(field,sim,project)
+func combat_text(field:Control,sim,project:Callable,bodies:Array[Dictionary],bars:Array[Rect2])->void:
+	CombatFeedback.draw(field,sim,project,bodies,bars)
 
 func load_move_contract() -> void:
 	if not review_move_r3.is_empty():return

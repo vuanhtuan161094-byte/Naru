@@ -33,10 +33,11 @@ static func entries(events:Array,tick:int,project:Callable)->Array:
 		var pos=Vector2(event.pos)
 		var uid=int(event.get("target_uid",0))
 		var target_key=str(uid) if uid>0 else "%d:%d"%[roundi(pos.x*2),roundi(pos.y*2)]
-		var key="%s|%s|%s|%s|%d"%[target_key,kind,element,str(critical),floori(float(event.tick)/5.0)]
-		var priority=5 if critical or kind in ["immune","evasion","resist","seal_resist","interrupt"] else 4 if kind in ["heal","lifesteal","block","shield_absorb","miss"] else 3 if kind=="damage" and not bool(event.get("dot",false)) else 2
+		var window_ticks=15 if kind in ["lifesteal","chakra_absorb"] else 8 if kind in ["block","shield_absorb","resist","seal_resist"] or bool(event.get("dot",false)) else 5
+		var key="%s|%s|%s|%s|%d"%[target_key,kind,element,str(critical),floori(float(event.tick)/float(window_ticks))]
+		var priority=7 if critical else 6 if kind=="damage" and not bool(event.get("dot",false)) else 5 if kind=="heal" else 4 if kind in ["immune","evasion","interrupt","miss"] else 3 if kind in ["resist","seal_resist","shield_absorb","block"] else 2 if kind=="damage" else 1
 		if not groups.has(key):
-			groups[key]={"kind":kind,"critical":critical,"element":element,"dot":bool(event.get("dot",false)),"amount":0.0,"age":age,"at":project.call(pos),"priority":priority}
+			groups[key]={"kind":kind,"critical":critical,"element":element,"dot":bool(event.get("dot",false)),"amount":0.0,"age":age,"at":project.call(pos),"priority":priority,"uid":uid,"target_key":target_key}
 		var row:Dictionary=groups[key]
 		row.amount+=amount
 		if age<row.age:row.age=age;row.at=project.call(pos)
@@ -47,11 +48,20 @@ static func entries(events:Array,tick:int,project:Callable)->Array:
 		return float(x.amount)>float(y.amount))
 	return rows
 
-static func draw(field:Control,sim,project:Callable)->void:
+static func draw(field:Control,sim,project:Callable,body_obstacles:Array[Dictionary],bar_obstacles:Array[Rect2])->void:
 	var font=ThemeDB.fallback_font
-	var occupied:Array[Rect2]=[]
+	var occupied:Array[Rect2]=bar_obstacles.duplicate()
+	var body_by_uid:Dictionary={}
+	for obstacle in body_obstacles:body_by_uid[int(obstacle.uid)]=Rect2(obstacle.rect)
+	var drawn=0
+	var secondary_count=0
+	var status_count=0
+	var shown_targets:Dictionary={}
 	for row in entries(sim.art_events,int(sim.ticks),project):
-		if occupied.size()>=5:break
+		if drawn>=5:break
+		if int(row.priority)<=2 and secondary_count>=1:continue
+		if int(row.priority) in [3,4] and status_count>=2:continue
+		if int(shown_targets.get(row.target_key,0))>=2:continue
 		var kind=str(row.kind)
 		var n=grouped_number(float(row.amount))
 		var message=""
@@ -62,7 +72,7 @@ static func draw(field:Control,sim,project:Callable)->void:
 				message=("BẠO " if row.critical else "")+"-"+n
 				size_value=27 if row.critical else 18 if row.dot else 22
 			"heal":message="+"+n;color=Color("#83f29b")
-			"lifesteal":message="HÚT +"+n;color=Color("#a8ed94")
+			"lifesteal":message="+"+n+" HP";color=Color("#a8ed94");size_value=16
 			"miss":message="HỤT";color=Color("#d3dce6")
 			"evasion":message="NÉ";color=Color("#b2e4ff")
 			"immune":message="MIỄN";color=Color("#fff2ab")
@@ -74,19 +84,28 @@ static func draw(field:Control,sim,project:Callable)->void:
 			"cleanse","unseal":message="GIẢI";color=Color("#b8f4df")
 		if message.is_empty():continue
 		var width=font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,size_value).x
-		var origin=Vector2(row.at)-Vector2(0,68+22*float(row.age))
+		var at=Vector2(row.at)
+		var body:Rect2=body_by_uid.get(int(row.uid),Rect2(at-Vector2(22,72),Vector2(44,76)))
+		var origin=Vector2(body.get_center().x,body.position.y-15.0-24.0*float(row.age))
 		var chosen=Vector2.ZERO
 		var found=false
-		for offset in [Vector2.ZERO,Vector2(0,-27),Vector2(0,27),Vector2(-42,-13),Vector2(42,-13),Vector2(0,-54)]:
+		# Above head first; then clear side lanes. Never draw a number on a sprite or vital bar.
+		var side_step=maxf(44.0,body.size.x*0.5+width*0.5+8.0)
+		for offset in [Vector2.ZERO,Vector2(0,-28),Vector2(-side_step,0),Vector2(side_step,0),Vector2(-side_step,-28),Vector2(side_step,-28),Vector2(0,-56),Vector2(-side_step,34),Vector2(side_step,34),Vector2(-side_step*1.5,-15),Vector2(side_step*1.5,-15)]:
 			var center=origin+offset
 			var pos=Vector2(clampf(center.x-width*0.5,5,maxf(5,field.size.x-width-5)),clampf(center.y,float(size_value)+4,maxf(float(size_value)+4,field.size.y-7)))
 			var rect=Rect2(pos-Vector2(4,size_value+2),Vector2(width+8,size_value+9))
 			if occupied.any(func(other):return other.intersects(rect)):continue
+			if body_obstacles.any(func(other):return Rect2(other.rect).intersects(rect)):continue
 			occupied.append(rect)
 			chosen=pos
 			found=true
 			break
 		if not found:continue
+		drawn+=1
+		shown_targets[row.target_key]=int(shown_targets.get(row.target_key,0))+1
+		if int(row.priority)<=2:secondary_count+=1
+		if int(row.priority) in [3,4]:status_count+=1
 		var alpha=1.0-clampf((float(row.age)-0.60)/0.35,0.0,1.0)
 		color.a=alpha
 		if bool(row.critical):

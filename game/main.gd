@@ -1490,7 +1490,7 @@ func refresh_actor_skill_hud()->void:
 				ultimate_text="Sẵn sàng" if ultimate_ready else ("Hồi %.1fs" % battle_seconds(cd) if cd>0 else ("Thiếu CP" if reason=="Chờ CP" else "Chờ"))
 				if reason=="Đang thi triển":ultimate_text="Thi triển"
 				elif sim.ultimate_requests.get(a.uid,"")==id and not ultimate_ready:ultimate_text="Đã chọn"
-			slots.append({"id":id,"ult":ult,"cd":cd,"ready":ultimate_ready if ult else ready,"active":str(id)==active,"cp_ok":sim.cp_affordable(a,float(s.chakra))})
+			slots.append({"id":id,"ult":ult,"cd":cd,"ready":ultimate_ready if ult else ready,"active":str(id)==active,"cp_ok":sim.cp_affordable(a,float(s.chakra)),"element":str(s.get("element","neutral")),"casting":not a.pending.is_empty() and str(a.pending.skill.skill_id)==str(id),"cast_left":float(a.cast_left) if not a.pending.is_empty() and str(a.pending.skill.skill_id)==str(id) else 0.0})
 		actor_skill_hud_cache[int(a.uid)]={"slots":slots,"active":active_name,"active_ult":active_ult,"ultimate":ultimate_text,"ready":ultimate_ready,"ult_name":ult_name}
 func draw_actor_skill_hud(a:Dictionary,p:Vector2)->void:
 	var d:Dictionary=actor_skill_hud_cache.get(int(a.uid),{})
@@ -1527,7 +1527,7 @@ func draw_actor_skill_hud(a:Dictionary,p:Vector2)->void:
 			field.draw_string_outline(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,3,Color("#14202b"))
 			field.draw_string(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,Color("#ffe4a2") if d.active_ult else Color("#e6edf1"))
 
-func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->void:
+func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->Array[Rect2]:
 	entries.sort_custom(func(a,b):
 		var ap=0 if int(a.actor.uid)==inspected_uid else 1 if int(a.actor.side)==0 else 2
 		var bp=0 if int(b.actor.uid)==inspected_uid else 1 if int(b.actor.side)==0 else 2
@@ -1544,7 +1544,8 @@ func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->voi
 		var bar=base
 		for offset in [Vector2.ZERO,Vector2(0,-12),Vector2(0,-24),Vector2(-w*0.65,-12),Vector2(w*0.65,-12),Vector2(0,-36),Vector2(-w,-24),Vector2(w,-24)]:
 			var candidate=base+offset
-			var r=Rect2(candidate-Vector2(2,3),Vector2(w+4,13))
+			var casting=not a.pending.is_empty() and str(a.pending.skill.kind)!="basic"
+			var r=Rect2(candidate-Vector2(2,3),Vector2(w+4,19 if casting else 13))
 			if r.position.x<2 or r.position.y<2 or r.end.x>field.size.x-2 or r.end.y>field.size.y-2:continue
 			var blocked=false
 			for o in obstacles:
@@ -1569,6 +1570,13 @@ func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->voi
 		if a.side==0 or battle_details or a.uid==inspected_uid:
 			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w,3)),Color(0.04,0.09,0.12,0.9))
 			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w*cp_ratio,3)),Color("#65b8df"))
+		if not a.pending.is_empty() and str(a.pending.skill.kind)!="basic":
+			var skill:Dictionary=a.pending.skill
+			var cast_ratio=clampf(1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s)),0.0,1.0)
+			var cast_color=CombatFeedback.element_color(str(skill.get("element","neutral")))
+			var cast_y=bar+Vector2(0,11)
+			field.draw_rect(Rect2(cast_y-Vector2(1,1),Vector2(w+2,5)),Color("#18202b"))
+			field.draw_rect(Rect2(cast_y,Vector2(w*cast_ratio,3)),cast_color)
 		if a.uid==inspected_uid:
 			field.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color("#f8d58b"),false,1)
 		if battle_details or a.uid==inspected_uid:
@@ -1583,6 +1591,7 @@ func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->voi
 				if absf(v)<0.00001 or count>=6:continue
 				field.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
 				count+=1
+	return occupied
 
 func battle_visual_pos(actor:Dictionary)->Vector2:
 	var current=Vector2(actor.pos)
@@ -1648,6 +1657,10 @@ func draw_field() -> void:
 	var fallback_labels:Array[Dictionary]=[]
 	var actor_label_obstacles:Array[Dictionary]=[]
 	var vital_bars:Array[Dictionary]=[]
+	var recent_release:Dictionary={}
+	for e in sim.animation_events:
+		if str(e.phase)=="release" and sim.ticks-int(e.tick)<=4 and sim.ticks>=int(e.tick):
+			recent_release[int(e.actor_uid)]=e
 	for a in render_order:
 		if a.hp<=0 and sim.ticks-int(a.get("fall_started",a.get("hit_until",0)))>24:continue
 		var p=iso(battle_visual_pos(a))
@@ -1661,6 +1674,14 @@ func draw_field() -> void:
 		# Orthographic presentation: moving across the arena never changes body size.
 		var visual_scale=q*(0.74 if a.get("summon",false) else 0.94 if a.get("clone",false) else 1.0)
 		var presentation_state=sim.animation_state(a)
+		if str(presentation_state.action)=="Idle" and recent_release.has(int(a.uid)):
+			var e:Dictionary=recent_release[int(a.uid)]
+			var sid=str(e.skill_id)
+			if reg.skills.has(sid) or reg.p2_skills.has(sid) or sim.encounter_skills.has(sid):
+				var sk:Dictionary=sim.skill_definition(sid)
+				presentation_state.action="Attack" if str(sk.kind)=="basic" else "Cast"
+				presentation_state.started_tick=int(e.tick)
+				presentation_state["cast_progress"]=1.0
 		presentation_state["fractional_tick"]=float(sim.ticks)+clampf(accumulator/0.05,0.0,0.999)
 		if not a.pending.is_empty() and str(presentation_state.action) in ["Attack","Cast"]:
 			presentation_state["cast_progress"]=clampf(1.0-maxf(0.0,float(a.cast_left)-accumulator)/maxf(0.05,float(a.pending.skill.cast_s)),0.0,1.0)
@@ -1701,11 +1722,13 @@ func draw_field() -> void:
 			var at=Vector2(projectile.get("pos",source.pos.lerp(target.pos,progress)))
 			var point=iso(at)-Vector2(0,24)
 			if not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
-				field.draw_circle(point,3.5,Color("#ffcf84"))
+				var element_color=CombatFeedback.element_color(str(projectile.skill.get("element","neutral")))
+				if not art.sheet(field,"vfx/families/chakra.png",point,progress,30,element_color):
+					field.draw_circle(point,3.5,element_color)
 	if bool(store.state.get("settings",{}).get("cutin",true)):art.effects(field,sim,iso)
-	draw_vital_bars(vital_bars,actor_label_obstacles)
-	# Text remains readable even when optional VFX are disabled.
-	art.combat_text(field,sim,iso)
+	var bar_obstacles=draw_vital_bars(vital_bars,actor_label_obstacles)
+	# Text uses real sprite and bar rectangles, even with optional VFX disabled.
+	art.combat_text(field,sim,iso,actor_label_obstacles,bar_obstacles)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
 	# Skill strips are in the HUD; do not obscure the battlefield with cooldown grids.
 
@@ -1801,7 +1824,8 @@ func _process(delta: float) -> void:
 			var state_text="KO" if unit.hp<=0 else "Chờ"
 			var state_key="wait"
 			if not slot.is_empty():
-				if bool(slot.active):state_text="Dùng";state_key="active"
+				if bool(slot.get("casting",false)):state_text="%.1fs"%float(slot.cast_left);state_key="active"
+				elif bool(slot.active):state_text="Ra";state_key="active"
 				elif float(slot.cd)>0.01:state_text="%.1fs" % battle_seconds(float(slot.cd));state_key="cd"
 				elif not bool(slot.cp_ok):state_text="CP";state_key="wait"
 				elif bool(slot.ready):state_text="Sẵn";state_key="ready"
@@ -1812,14 +1836,15 @@ func _process(delta: float) -> void:
 			if str(cell.get_meta("visual_state",""))!=state_key:
 				cell.set_meta("visual_state",state_key)
 				var bg=Color("#786238") if state_key=="active" else Color("#264f4b") if state_key=="ready" else Color("#202a32")
-				var edge=Color("#f7d484") if state_key=="active" else Color("#68a993") if state_key=="ready" else Color("#47545b")
+				var element_color=CombatFeedback.element_color(str(slot.get("element","neutral")))
+				var edge=element_color if state_key in ["active","ready"] else element_color.darkened(0.62)
 				var chip=combat_panel(bg,edge,3)
 				chip.content_margin_left=1
 				chip.content_margin_right=1
 				chip.content_margin_top=0
 				chip.content_margin_bottom=0
 				cell.add_theme_stylebox_override("normal",chip)
-				cell.add_theme_color_override("font_color",Color("#fbe1a4") if state_key=="active" else Color("#d5e8dc") if state_key=="ready" else Color("#aebbc2"))
+				cell.add_theme_color_override("font_color",element_color if state_key in ["active","ready"] else Color("#aebbc2"))
 	for action in ult_actions:
 		var a=sim.actors[action.index]
 		var s=sim.effective_skill(a,action.skill)
