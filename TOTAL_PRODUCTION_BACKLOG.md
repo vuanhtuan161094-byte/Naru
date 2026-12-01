@@ -118,3 +118,6 @@ The 0.28 live-clock trial keeps deterministic results but expands every movement
 
 ## VFX-01 — Rasengan family production
 - Promote approved R8.1 exact atlas to canonical branch and add separate Odama and Rasenshuriken alpha raster assets. 74 source cels total; 18 skill IDs routed; preserve combat rules and characters. Source art cut/pixel normalization, not procedural replacement. Dedicated native 6v6 capture with NIN-001/041/126; phase observations exported. See art/vfx/VFX01_MANIFEST.json. Runtime and visual acceptance pending.
+
+## VFX-02 — lightning signature candidates
+- Owner chose to retain VFX-01 without further pixel rework. Add source-derived Chidori, Raikiri and Kirin atlases (44 phase slots; shared cels) for eight IDs. Preserve all VFX-01 assets and gameplay. Kirin uses vertical cloud strike, not a finished dragon; Chidori variants current/senbon/spear remain existing art. Dedicated normal-speed capture and phase ledger. See art/vfx/VFX02_MANIFEST.json. Runtime acceptance pending.

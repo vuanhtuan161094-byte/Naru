@@ -119,7 +119,7 @@ jobs:
           trap 'kill "$XV" 2>/dev/null || true' EXIT
           sleep 1
           G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
-          "$G" --path . --fullscreen --resolution 1280x720 -- --combat-video --vfx01-video >/tmp/naru-ui-video.log 2>&1 &
+          "$G" --path . --fullscreen --resolution 1280x720 -- --combat-video --vfx02-video >/tmp/naru-ui-video.log 2>&1 &
           GAME=$!
           for attempt in $(seq 1 120); do
             if grep -q 'NARU_VIDEO_BATTLE' /tmp/naru-ui-video.log; then break; fi
@@ -139,6 +139,10 @@ jobs:
             grep -q "NARU_VFX01_DRAW $f " combat-video/VFX01_PHASES.txt || echo "VFX01_NOT_OBSERVED $f" | tee -a combat-video/VFX01_PHASES.txt
           done
           ! grep -E 'SCRIPT ERROR|Parse Error' /tmp/naru-ui-video.log
+          grep "NARU_VFX02_DRAW" /tmp/naru-ui-video.log | sort -u | tee combat-video/VFX02_PHASES.txt || true
+          for f in chidori raikiri kirin; do
+            grep -q "NARU_VFX02_DRAW $f " combat-video/VFX02_PHASES.txt || echo "VFX02_NOT_OBSERVED $f" | tee -a combat-video/VFX02_PHASES.txt
+          done
           printf '%s\n' "$GITHUB_SHA" > combat-video/BUILD_SHA.txt
       - name: Upload native combat review
         if: always()

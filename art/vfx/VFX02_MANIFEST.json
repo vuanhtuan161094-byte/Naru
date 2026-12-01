@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "runtime_candidate",
+  "source": "Source art cropped from generated lightning concept; dark matte removed, edges tapered. Not native pixel purity.",
+  "families": [
+    {
+      "id": "chidori",
+      "counts": [
+        6,
+        3,
+        4,
+        3
+      ],
+      "cell": 96,
+      "cols": 6,
+      "sha256": "9e9c3763351242fd15b7348d0d7b4ab104868f7abc9997065f16f582a71247fc"
+    },
+    {
+      "id": "raikiri",
+      "counts": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "cell": 96,
+      "cols": 5,
+      "sha256": "1d1e6acef5087d950be3c435a3dfc27421545f3ec4d06fa71c7b0dc8e4e858a6"
+    },
+    {
+      "id": "kirin",
+      "counts": [
+        5,
+        3,
+        4,
+        2
+      ],
+      "cell": 96,
+      "cols": 5,
+      "sha256": "9ad0466451c4e3f3231f745f85d5741d00bc1033213ef899be84d63d678c642d"
+    }
+  ],
+  "routes": {
+    "NIN-002-S5": "chidori",
+    "NIN-002-S6": "chidori",
+    "NIN-112-S5": "chidori",
+    "NIN-112-S7": "chidori",
+    "NIN-127-S1": "chidori",
+    "NIN-127-S3": "chidori",
+    "NIN-004-S5": "raikiri",
+    "NIN-042-S5": "kirin"
+  },
+  "notes": [
+    "VFX01 retained exactly. 44 phase slots, some reused source cels. Chidori current, senbon and spear are not silently mapped to hand burst; remain existing art.",
+    "Kirin vertical cloud strike is interim, not dragon silhouette. Real contact only, no fake damage.",
+    "Current Chidori mechanical element mismatch fire in two data entries intentionally untouched. No stats, engine, map, or actor changes.",
+    "Runtime acceptance and phase coverage pending."
+  ]
+}

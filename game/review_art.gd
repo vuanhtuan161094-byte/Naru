@@ -535,22 +535,33 @@ const R8_RASENGAN=preload("res://assets/production/r8/rasengan.png")
 const VFX01_ODAMA=preload("res://assets/production/r8/odama.png")
 const VFX01_SHURIKEN=preload("res://assets/production/r8/rasenshuriken.png")
 const VFX01_ROUTES={"NIN-001-S5":"rasengan","NIN-001-S6":"rasengan","NIN-041-S2":"rasengan","NIN-093-S2":"rasengan","NIN-093-S4":"rasengan","NIN-006-S7":"rasengan","NIN-020-S5":"rasengan","NIN-111-S2":"rasengan","NIN-111-S5":"rasengan","NIN-111-S6":"rasengan","NIN-123-S5":"rasengan","NIN-041-S3":"odama","NIN-041-S6":"odama","NIN-126-S3":"odama","NIN-123-S6":"odama","NIN-041-S5":"rasenshuriken","NIN-126-S2":"rasenshuriken","NIN-126-S7":"rasenshuriken"}
+# VFX-02: source-derived lightning flipbooks, separate from VFX-01.
+const VFX02_CHIDORI=preload("res://assets/production/vfx02/chidori.png")
+const VFX02_RAIKIRI=preload("res://assets/production/vfx02/raikiri.png")
+const VFX02_KIRIN=preload("res://assets/production/vfx02/kirin.png")
+const VFX02_ROUTES={"NIN-002-S5":"chidori","NIN-002-S6":"chidori","NIN-112-S5":"chidori","NIN-112-S7":"chidori","NIN-127-S1":"chidori","NIN-127-S3":"chidori","NIN-004-S5":"raikiri","NIN-042-S5":"kirin"}
 var vfx01_expanded:Dictionary={}
 var r8_phase_draws:Dictionary={}
 
 func is_r8_rasengan(id:String)->bool:
-	return VFX01_ROUTES.has(id)
+	return VFX01_ROUTES.has(id) or VFX02_ROUTES.has(id)
 
 func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:float,travel_angle:float=0.0)->bool:
-	var family:String=str(VFX01_ROUTES.get(id,""))
+	var family:String=str(VFX01_ROUTES.get(id,VFX02_ROUTES.get(id,"")))
 	if family.is_empty():return false
 	var row:int=["charge","travel","impact","residual"].find(phase)
 	if row<0:return false
 	var cell:int=64 if family=="rasengan" else 96
 	var counts:Array=[10,10,10,10] if family=="rasengan" else [7,3,3,4]
+	if family=="chidori":counts=[6,3,4,3]
+	elif family=="raikiri":counts=[5,4,3,2]
+	elif family=="kirin":counts=[5,3,4,2]
 	var count:int=int(counts[row])
 	var frame:int=clampi(floori(clampf(progress,0.0,1.0)*count),0,count-1)
 	var t:Texture2D=R8_RASENGAN if family=="rasengan" else VFX01_ODAMA if family=="odama" else VFX01_SHURIKEN
+	if family=="chidori":t=VFX02_CHIDORI
+	elif family=="raikiri":t=VFX02_RAIKIRI
+	elif family=="kirin":t=VFX02_KIRIN
 	if row>=2:
 		# Expand integer pixels once, without changing the existing actor/arena filter.
 		if not vfx01_expanded.has(family):
@@ -560,17 +571,18 @@ func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:floa
 		t=vfx01_expanded[family]
 		cell*=2
 	var anchor:Vector2=p.round()
+	if family=="kirin" and phase=="impact":anchor.y-=80.0
 	var extent:Vector2=Vector2(cell,cell)
 	var region:=Rect2(Vector2(frame*cell,row*cell),extent)
 	if phase=="travel":
 		# Travel is drawn only for an actual simulation projectile; point to its real target.
-		field.draw_set_transform(anchor,travel_angle)
+		field.draw_set_transform(anchor,travel_angle+(0.6 if family=="raikiri" else 0.0))
 		field.draw_texture_rect_region(t,Rect2(-extent*0.5,extent),region)
 		field.draw_set_transform(Vector2.ZERO)
 	else:
 		field.draw_texture_rect_region(t,Rect2(anchor-extent*0.5,extent),region)
 	var key:String=id+":"+phase
-	if not r8_phase_draws.has(key):print("NARU_VFX01_DRAW ",family," ",id," ",phase)
+	if not r8_phase_draws.has(key):print("NARU_VFX02_DRAW " if VFX02_ROUTES.has(id) else "NARU_VFX01_DRAW ",family," ",id," ",phase)
 	r8_phase_draws[key]=int(r8_phase_draws.get(key,0))+1
 	effect_draws+=1
 	return true
@@ -680,6 +692,7 @@ func effects(field: Control,sim,project: Callable) -> void:
 		if is_r8_rasengan(str(skill.skill_id)):
 			var aim:Vector2=project.call(Vector2(a.pending.get("aim",a.pos)))
 			var hand:Vector2=at+(aim-project.call(a.pos)).normalized()*20.0
+			if str(VFX02_ROUTES.get(str(skill.skill_id),""))=="kirin":hand=aim+Vector2(0,-84)
 			if pixel_rasengan(field,str(skill.skill_id),"charge",hand,progress):continue
 		# Charge follows the actual pending cast, with authored art preferred. No fabricated seal frames.
 		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,extent) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,extent):

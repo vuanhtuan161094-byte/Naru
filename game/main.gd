@@ -1060,6 +1060,9 @@ func setup_combat_video_profile() -> bool:
 	if "--vfx01-video" in OS.get_cmdline_user_args():
 		video_team=["NIN-001","NIN-041","NIN-126","NIN-002","NIN-003","NIN-004"]
 		print("NARU_VFX01_VIDEO_TEAM ",video_team)
+	if "--vfx02-video" in OS.get_cmdline_user_args():
+		video_team=["NIN-002","NIN-004","NIN-042","NIN-001","NIN-041","NIN-126"]
+		print("NARU_VFX02_VIDEO_TEAM ",video_team)
 	for id in video_team:store.grant(reg,id)
 	for stage_number in range(1,101):store.state.cleared["STG-%03d"%stage_number]=true
 	for id in video_team:
