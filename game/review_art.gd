@@ -539,14 +539,17 @@ const VFX01_ROUTES={"NIN-001-S5":"rasengan","NIN-001-S6":"rasengan","NIN-041-S2"
 const VFX02_CHIDORI=preload("res://assets/production/vfx02/chidori.png")
 const VFX02_RAIKIRI=preload("res://assets/production/vfx02/raikiri.png")
 const VFX02_KIRIN=preload("res://assets/production/vfx02/kirin.png")
-const VFX02_ROUTES={"NIN-002-S5":"chidori","NIN-002-S6":"chidori","NIN-112-S5":"chidori","NIN-112-S7":"chidori","NIN-127-S1":"chidori","NIN-127-S3":"chidori","NIN-004-S5":"raikiri","NIN-042-S5":"kirin"}
+const VFX02_ROUTES={}
+const CHIDORI_SOURCE_IDS=["NIN-002-S5","NIN-002-S6","NIN-112-S5","NIN-112-S7","NIN-127-S1","NIN-127-S3"]
+var chidori_source_active:bool=false
 var vfx01_expanded:Dictionary={}
 var r8_phase_draws:Dictionary={}
 
 func is_r8_rasengan(id:String)->bool:
-	return VFX01_ROUTES.has(id) or VFX02_ROUTES.has(id)
+	return VFX01_ROUTES.has(id) or (chidori_source_active and id in CHIDORI_SOURCE_IDS)
 
 func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:float,travel_angle:float=0.0)->bool:
+	if chidori_source_active and id in CHIDORI_SOURCE_IDS:return true # source layer renders independently
 	var family:String=str(VFX01_ROUTES.get(id,VFX02_ROUTES.get(id,"")))
 	if family.is_empty():return false
 	var row:int=["charge","travel","impact","residual"].find(phase)

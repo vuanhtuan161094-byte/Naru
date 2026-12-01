@@ -11,6 +11,8 @@ var accumulator=0.0
 var root: VBoxContainer
 var status: Label
 var field: Control
+const SourcePixelVFX=preload("res://game/source_pixel_vfx.gd")
+var source_pixel_vfx:Node2D
 var log_label: Label
 var ult_buttons: Array[Button]=[]
 var selected_stage="STG-001"
@@ -1168,6 +1170,9 @@ func battle_view() -> void:
 	field.draw.connect(draw_field)
 	field.gui_input.connect(inspect_battle_input)
 	left.add_child(field)
+	source_pixel_vfx=SourcePixelVFX.new()
+	field.add_child(source_pixel_vfx)
+	art.chidori_source_active=source_pixel_vfx.load_pack()
 	battle_actions_panel=ScrollContainer.new()
 	battle_actions_panel.name="BattleActions"
 	battle_actions_panel.custom_minimum_size.y=106
@@ -1735,6 +1740,8 @@ func draw_field() -> void:
 	var bar_obstacles=draw_vital_bars(vital_bars,actor_label_obstacles)
 	# Text uses real sprite and bar rectangles, even with optional VFX disabled.
 	art.combat_text(field,sim,iso,actor_label_obstacles,bar_obstacles)
+	if is_instance_valid(source_pixel_vfx):
+		source_pixel_vfx.present(sim,iso,battle_visual_pos,clampf(accumulator/0.05,0.0,0.999),bool(store.state.get("settings",{}).get("cutin",true)),bool(store.state.get("settings",{}).get("projectiles",true)))
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
 	# Skill strips are in the HUD; do not obscure the battlefield with cooldown grids.
 

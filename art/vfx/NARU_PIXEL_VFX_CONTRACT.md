@@ -1,0 +1,7 @@
+# Naru VFX production contract — TND transfer, 2026-12-01
+Reference: tutiennhandoi@8c33bb5de1e72270ccb8adf3903180f5baf1e272, lab/vfx-d-r5-source-materials, CI 46611761186 and artifact 15469071408 (lab evidence, not live PvE approval).
+1. Source actual authored animations, not AI concept-sheet crops. Pin revision; preserve exact ordered frame IDs, source rect, pivot, alpha, source FPS and hit markers. Preserve source/atlas hashes and license.
+2. Adopt TND six-tier electric blue palette, remove weak baked haze, keep original pixels and full common-pivot extents. Validate nonblank/distinct cels; no interpolation or independent centering. Review dark/midtone and GIF.
+3. Use separate nearest-sampled Godot layers and actual pending cast, projectile and contact/damage events. Source hit timing is visual only. No fabricated flight or damage. Distinct charge, flash, electrical arcs, shock and aftermath; restrained brightness.
+4. Preserve existing actor/world art, VFX-01 and all mechanics. Chidori first, six exact IDs; previous VFX-02 poster crops disabled. Raikiri/Kirin use prior per-skill/shared fallback until individual choreography is rebuilt. Existing hand anchor is approximate; overlay may need HUD overdraw review.
+5. Exact-SHA source evidence and 1x gameplay footage required before visual acceptance. No quality PASS from CI alone. Local build: run tools/prepare_naru_pixel_vfx.py before import. Generated source pack embedded in Web, no network at runtime. Keep Godot 4.4.1, no rig, no merge or balance changes.
