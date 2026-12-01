@@ -4,7 +4,7 @@ const ROOT="res://assets/production/pixel_vfx/"
 const IDS=["NIN-002-S5","NIN-002-S6","NIN-112-S5","NIN-112-S7","NIN-127-S1","NIN-127-S3","NIN-004-S5","NIN-042-S5"]
 const RAIKIRI="NIN-004-S5"
 const KIRIN="NIN-042-S5"
-const CLIPS=["charge","zap","shock","travel","hit","thrust","storm","strike"]
+const CLIPS=["charge","zap","shock","travel","hit","thrust","storm","strike","arcs","burst"]
 var meta:Dictionary={}
 var textures:Dictionary={}
 var pack_ready:bool=false
@@ -16,6 +16,7 @@ var fraction:float=0.0
 var casts:bool=true
 var projectiles_on:bool=true
 var actor_geometry:Dictionary={}
+var lab_mode:bool=false
 
 func load_pack()->bool:
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
@@ -66,16 +67,26 @@ func cel(key:String,index:int,at:Vector2,scale_value:float,alpha:float=1.0,angle
 	draw_texture_rect_region(textures[key],Rect2(-anchor*scale_value,Vector2.ONE*cell*scale_value),src,Color(1,1,1,alpha))
 	draw_set_transform(Vector2.ZERO)
 
-func hand_charge(a:Dictionary,foot:Vector2,d:Vector2,p:float,scale_value:float,alpha:float=1.0)->void:
+# A hand-centered electric knot uses authored directional zap and body-arc frames,
+# not the circular charge-up sequence (which reads as Rasengan).
+func hand_point(a:Dictionary,foot:Vector2,d:Vector2)->Vector2:
 	var geo:Dictionary=actor_geometry.get(int(a.uid),{})
 	var height:float=float(geo.get("height",80.0))
 	var sign_x:float=-1.0 if d.x<0.0 else 1.0
-	var hand:Vector2=foot+Vector2(sign_x*height*0.25,-height*0.48)
-	# Source charge-up has a foot-relative pivot, with the actual core around (+15,-24).
-	# Align that core to the estimated hand, mirror only the VFX, never the actor.
-	var pivot:Vector2=hand-Vector2(sign_x*15.0,-24.0)*scale_value
-	var last:int=clampi(int(meta.charge.contact)-1,1,int(meta.charge.frames)-1)
-	cel("charge",roundi(p*float(last)),pivot,scale_value,alpha,0.0,sign_x<0.0)
+	return foot+Vector2(sign_x*height*0.26,-height*0.48)
+
+func hand_charge(a:Dictionary,foot:Vector2,d:Vector2,p:float,scale_value:float,alpha:float=1.0)->void:
+	var hand:Vector2=hand_point(a,foot,d)
+	var sign_x:float=-1.0 if d.x<0.0 else 1.0
+	var now:float=float(live_sim.ticks)+fraction
+	var strength:float=smoothstep(0.02,0.42,p)
+	# Authored arc source has a foot-relative pivot. Draw at hand scale, never a full electric body.
+	var arc_index:int=posmod(floori(now*1.5),int(meta.arcs.frames))
+	cel("arcs",arc_index,hand+Vector2(0,11)*scale_value,0.48*scale_value,alpha*strength*0.82,0.0,sign_x<0.0)
+	# Authored zap contact cels 3–10 contain forked white electrical cores.
+	# Their source pivot is the end of the incoming arc; place at hand.
+	var zap_index:int=3+posmod(floori(now*1.35),mini(8,int(meta.zap.frames)-3))
+	cel("zap",zap_index,hand,lerpf(0.32,0.70,strength)*scale_value,alpha*strength,0.0,sign_x<0.0)
 
 func direction_at(ev:Dictionary)->Vector2:
 	for j in range(live_sim.animation_events.size()-1,-1,-1):
@@ -107,12 +118,13 @@ func _draw()->void:
 				# Cloud has its own authored lightning loop. Use the early cloud cels
 				# during casting and reserve the full strike for actual contact.
 				var cloud_end:int=mini(24,int(meta.storm.frames)-1)
-				cel("storm",roundi(p*float(cloud_end)),aim,1.12,0.95)
-				hand_charge(a,foot,d,p,0.75,0.90)
+				cel("storm",roundi(p*float(cloud_end)),aim,1.18,0.85)
+				# A separate cue on Sasuke; do not make Kirin look like a held orb.
+				hand_charge(a,foot,d,p,0.56,0.65)
 			elif id==RAIKIRI:
-				hand_charge(a,foot,d,p,1.06)
+				hand_charge(a,foot,d,p,1.22)
 			else:
-				hand_charge(a,foot,d,p,0.94)
+				hand_charge(a,foot,d,p,0.96)
 			observed(id,"charge")
 	if projectiles_on:
 		for raw in live_sim.projectiles:
@@ -139,7 +151,9 @@ func _draw()->void:
 		if v.length_squared()<0.01:continue
 		# Source thrust is directed right with native pivot below the blade.
 		var size_value:float=clampf(v.length()/100.0,0.55,1.15)
-		cel("thrust",int(meta.thrust.contact)+floori(release_age*48.0),start+Vector2(0,18),size_value,1.0-smoothstep(0.10,0.26,release_age),v.angle())
+		var thrust_pivot:Vector2=start+Vector2(0,24).rotated(v.angle())*size_value
+		cel("thrust",int(meta.thrust.contact)+floori(release_age*42.0),thrust_pivot,size_value,1.0-smoothstep(0.12,0.26,release_age),v.angle())
+		cel("zap",2+floori(release_age*28.0),start.lerp(end_at,smoothstep(0.0,0.17,release_age)),0.80,0.95*(1.0-smoothstep(0.17,0.26,release_age)),v.angle())
 		observed(RAIKIRI,"release")
 	var contacts:Array=[]
 	for raw in live_sim.art_events:
@@ -148,6 +162,9 @@ func _draw()->void:
 		if age>=0.0 and age<0.78 and str(e.kind)=="contact" and str(e.skill) in IDS:contacts.append(e)
 	var drawn:Dictionary={}
 	var strike_centers:Array[Dictionary]=[]
+	var kirin_centroid:Dictionary={}
+	# Aggregate nearby same-tick Kirin contact events into a single visual center.
+	# The actual hit events and target sparks are preserved.
 	for raw in live_sim.art_events:
 		var e:Dictionary=raw
 		var id:String=str(e.skill)
@@ -174,25 +191,27 @@ func _draw()->void:
 			# The source peak is aligned to confirmed contact, not the cast.
 			var near_strike:bool=false
 			for previous in strike_centers:
-				if absi(int(previous.tick)-int(e.tick))<=2 and Vector2(previous.pos).distance_to(foot)<135.0:
+				if absi(int(previous.tick)-int(e.tick))<=4:
 					near_strike=true
 					break
 			if not near_strike:
 				strike_centers.append({"tick":int(e.tick),"pos":foot})
 				var strike_start:int=maxi(0,int(meta.strike.peak)-2)
 				# Leave headroom inside the battlefield and keep the actor readable.
-				var strike_scale:float=clampf((foot.y-12.0)/230.0,0.62,1.10)
-				cel("strike",strike_start+floori(age*40.0),foot,strike_scale,1.0-smoothstep(0.35,0.68,age))
+				var strike_scale:float=clampf((foot.y-8.0)/210.0,0.72,1.26)
+				cel("strike",strike_start+floori(age*34.0),foot,strike_scale,1.0-smoothstep(0.25,0.59,age))
+				var peak:int=maxi(0,int(meta.burst.peak)-3)
+				cel("burst",peak+floori(age*40.0),foot,0.88,0.95*(1.0-smoothstep(0.13,0.36,age)))
 				cel("shock",int(meta.shock.contact)+floori(age*42.0),foot,0.85,0.78*(1.0-smoothstep(0.22,0.70,age)))
 			# Secondary hit targets get small contact sparks, not cloned full columns.
 			cel("hit",floori(age*54.0),body,0.82,0.80*(1.0-smoothstep(0.10,0.27,age)))
 		elif id==RAIKIRI:
 			# Directional authored thrust, not a simulated extra dash.
-			cel("zap",floori(age*42.0),body,1.18,1.0-smoothstep(0.27,0.68,age),d.angle())
+			cel("zap",2+floori(age*34.0),body,1.24,1.0-smoothstep(0.22,0.60,age),d.angle())
 			cel("hit",floori(age*54.0),body+d*4.0,1.04,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
 			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.78,0.65*(1.0-smoothstep(0.25,0.73,age)))
 		else:
 			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.56,0.60*(1.0-smoothstep(0.20,0.60,age)))
-			cel("zap",floori(age*42.0),body,1.10,1.0-smoothstep(0.24,0.58,age),d.angle())
-			cel("hit",floori(age*54.0),body+d*4.0,0.94,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
+			cel("zap",2+floori(age*34.0),body,1.16,1.0-smoothstep(0.20,0.53,age),d.angle())
+			cel("hit",floori(age*48.0),body+d*4.0,0.95,1.0-smoothstep(0.07,0.22,age),d.angle())
 		observed(id,"contact")

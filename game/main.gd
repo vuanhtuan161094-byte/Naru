@@ -13,6 +13,9 @@ var status: Label
 var field: Control
 const SourcePixelVFX=preload("res://game/source_pixel_vfx.gd")
 var source_pixel_vfx:Node2D
+var battle_feedback_overlay:Control
+var feedback_entries:Array[Dictionary]=[]
+var feedback_obstacles:Array[Dictionary]=[]
 var vfx_review_actor_seen:Dictionary={}
 const VFX_REVIEW_IDS=["NIN-002-S5","NIN-002-S6","NIN-004-S5","NIN-042-S5"]
 var log_label: Label
@@ -1176,6 +1179,13 @@ func battle_view() -> void:
 	source_pixel_vfx=SourcePixelVFX.new()
 	field.add_child(source_pixel_vfx)
 	art.chidori_source_active=source_pixel_vfx.load_pack()
+	battle_feedback_overlay=Control.new()
+	battle_feedback_overlay.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	field.add_child(battle_feedback_overlay)
+	battle_feedback_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	battle_feedback_overlay.draw.connect(draw_feedback_overlay)
+	feedback_entries.clear()
+	feedback_obstacles.clear()
 	battle_actions_panel=ScrollContainer.new()
 	battle_actions_panel.name="BattleActions"
 	battle_actions_panel.custom_minimum_size.y=106
@@ -1541,7 +1551,12 @@ func draw_actor_skill_hud(a:Dictionary,p:Vector2)->void:
 			field.draw_string_outline(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,3,Color("#14202b"))
 			field.draw_string(ThemeDB.fallback_font,pos,name,HORIZONTAL_ALIGNMENT_LEFT,tw,font_size,Color("#ffe4a2") if d.active_ult else Color("#e6edf1"))
 
-func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->Array[Rect2]:
+func draw_feedback_overlay()->void:
+	if sim==null or not is_instance_valid(battle_feedback_overlay):return
+	var occupied:Array[Rect2]=draw_vital_bars(feedback_entries,feedback_obstacles,battle_feedback_overlay)
+	art.combat_text(battle_feedback_overlay,sim,iso,feedback_obstacles,occupied)
+
+func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary],canvas:Control)->Array[Rect2]:
 	entries.sort_custom(func(a,b):
 		var ap=0 if int(a.actor.uid)==inspected_uid else 1 if int(a.actor.side)==0 else 2
 		var bp=0 if int(b.actor.uid)==inspected_uid else 1 if int(b.actor.side)==0 else 2
@@ -1572,38 +1587,38 @@ func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->Arr
 			occupied.append(r)
 			found=true
 			break
-		if not a.active_form.is_empty():field.draw_arc(foot,22,0,TAU,24,Color("#e1ce72"),2)
+		if not a.active_form.is_empty():canvas.draw_arc(foot,22,0,TAU,24,Color("#e1ce72"),2)
 		if not found:continue
 		var hp_ratio=clampf(float(a.hp)/maxf(1.0,float(a.max_hp)),0,1)
 		var cp_ratio=clampf(float(a.chakra)/maxf(1.0,float(a.max_chakra)),0,1)
 		var hp_color=Color("#91ce73") if a.side==0 else Color("#d96d5e")
-		field.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color(0.035,0.06,0.065,0.88))
-		field.draw_rect(Rect2(bar,Vector2(w,5)),Color("#352c2b"))
-		field.draw_rect(Rect2(bar,Vector2(w*hp_ratio,5)),hp_color)
-		field.draw_line(bar,bar+Vector2(w*hp_ratio,0),hp_color.lightened(0.30),1)
+		canvas.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color(0.035,0.06,0.065,0.88))
+		canvas.draw_rect(Rect2(bar,Vector2(w,5)),Color("#352c2b"))
+		canvas.draw_rect(Rect2(bar,Vector2(w*hp_ratio,5)),hp_color)
+		canvas.draw_line(bar,bar+Vector2(w*hp_ratio,0),hp_color.lightened(0.30),1)
 		if a.side==0 or battle_details or a.uid==inspected_uid:
-			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w,3)),Color(0.04,0.09,0.12,0.9))
-			field.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w*cp_ratio,3)),Color("#65b8df"))
+			canvas.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w,3)),Color(0.04,0.09,0.12,0.9))
+			canvas.draw_rect(Rect2(bar+Vector2(0,6),Vector2(w*cp_ratio,3)),Color("#65b8df"))
 		if not a.pending.is_empty() and str(a.pending.skill.kind)!="basic":
 			var skill:Dictionary=a.pending.skill
 			var cast_ratio=clampf(1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s)),0.0,1.0)
 			var cast_color=CombatFeedback.element_color(str(skill.get("element","neutral")))
 			var cast_y=bar+Vector2(0,11)
-			field.draw_rect(Rect2(cast_y-Vector2(1,1),Vector2(w+2,5)),Color("#18202b"))
-			field.draw_rect(Rect2(cast_y,Vector2(w*cast_ratio,3)),cast_color)
+			canvas.draw_rect(Rect2(cast_y-Vector2(1,1),Vector2(w+2,5)),Color("#18202b"))
+			canvas.draw_rect(Rect2(cast_y,Vector2(w*cast_ratio,3)),cast_color)
 		if a.uid==inspected_uid:
-			field.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color("#f8d58b"),false,1)
+			canvas.draw_rect(Rect2(bar-Vector2(2,2),Vector2(w+4,9)),Color("#f8d58b"),false,1)
 		if battle_details or a.uid==inspected_uid:
 			var count=0
 			for st in a.statuses.values():
 				if count>=4:break
 				var negative=st.id in ["stun","bind","silence","slow","blind","burn","poison","wet","freeze","shock","mark","chakra_lock","taunt","antiheal","fear","mud","steam","sleep","attack_down","beguile_tactical"]
-				field.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#ed827b") if negative else Color("#82d5a4"))
+				canvas.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#ed827b") if negative else Color("#82d5a4"))
 				count+=1
 			for mod in a.get("passive_mods",{}):
 				var v=float(a.passive_mods[mod])
 				if absf(v)<0.00001 or count>=6:continue
-				field.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
+				canvas.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
 				count+=1
 	return occupied
 
@@ -1755,9 +1770,10 @@ func draw_field() -> void:
 				if not art.sheet(field,"vfx/families/chakra.png",point,progress,30,element_color):
 					field.draw_circle(point,3.5,element_color)
 	if bool(store.state.get("settings",{}).get("cutin",true)):art.effects(field,sim,iso)
-	var bar_obstacles=draw_vital_bars(vital_bars,actor_label_obstacles)
-	# Text uses real sprite and bar rectangles, even with optional VFX disabled.
-	art.combat_text(field,sim,iso,actor_label_obstacles,bar_obstacles)
+	# Draw vital bars and combat feedback above source pixel VFX, not beneath it.
+	feedback_entries=vital_bars
+	feedback_obstacles=actor_label_obstacles
+	if is_instance_valid(battle_feedback_overlay):battle_feedback_overlay.queue_redraw()
 	if is_instance_valid(source_pixel_vfx):
 		source_pixel_vfx.present(sim,iso,battle_visual_pos,clampf(accumulator/0.05,0.0,0.999),bool(store.state.get("settings",{}).get("cutin",true)),bool(store.state.get("settings",{}).get("projectiles",true)),source_fx_geometry)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.

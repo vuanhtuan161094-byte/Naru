@@ -5,6 +5,7 @@ name: Naru product UI Web and native smoke
     paths:
       - 'game/**'
       - 'tools/prepare_naru_pixel_vfx.py'
+      - 'tests/lightning_vfx_lab.*'
       - 'tests/web-smoke.cjs'
       - 'tools/build_power_wiki.py'
       - 'tools/assemble_public_art.py'
@@ -52,6 +53,31 @@ jobs:
           grep 'NARU_PUBLIC_ART_READY 224' /tmp/ui-smoke.log
           grep 'NARU_CHARACTER_OVERLAY_READY NIN-002' /tmp/ui-smoke.log
           ! grep -E 'Parse Error|SCRIPT ERROR' /tmp/ui-smoke.log
+      - name: Record focused lightning VFX with actual ninja art
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq xvfb ffmpeg
+          mkdir -p lightning-lab
+          G=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          for skill in chidori raikiri kirin; do
+            for mode in normal slow; do
+              frames=240
+              if [ "$mode" = slow ]; then frames=690; fi
+              xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path . --resolution 1280x720 res://tests/lightning_vfx_lab.tscn --write-movie "$RUNNER_TEMP/$skill-$mode.avi" --fixed-fps 60 --quit-after "$frames" -- "$skill" "$mode" 2>&1 | tee "lightning-lab/$skill-$mode.log"
+              ffmpeg -hide_banner -loglevel error -y -i "$RUNNER_TEMP/$skill-$mode.avi" -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart "lightning-lab/$skill-$mode.mp4"
+              test -s "lightning-lab/$skill-$mode.mp4"
+            done
+          done
+          ! grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|LAB_ACTOR_MISSING' lightning-lab/*.log
+          printf '%s\n' "$GITHUB_SHA" > lightning-lab/BUILD_SHA.txt
+      - name: Upload focused lightning candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Lightning-Focused-Review
+          path: lightning-lab/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Install matching Web templates
         run: |
           curl -fL --retry 3 -o /tmp/templates.tpz https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz

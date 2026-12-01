@@ -7,8 +7,8 @@ sys.path.insert(0,str(ROOT/'art'/'external'))
 from convert_reuse import BASE,rects,get
 OUT=ROOT/'assets'/'production'/'pixel_vfx'
 EVIDENCE=ROOT/'art'/'vfx'/'pixel_source_evidence'
-SOURCES={'charge':'lightning/charge-up','zap':'lightning/zap-hit','shock':'lightning/thunderclap','travel':'lightning/ball-lightning','hit':'impacts/hit-spark','thrust':'melee/thrust','storm':'lightning/storm-cloud','strike':'lightning/lightning-strike'}
-PALETTE=[(24,28,92),(58,45,158),(52,80,232),(19,156,246),(63,229,255),(230,251,255)]
+SOURCES={'charge':'lightning/charge-up','zap':'lightning/zap-hit','shock':'lightning/thunderclap','travel':'lightning/ball-lightning','hit':'impacts/hit-spark','thrust':'melee/thrust','storm':'lightning/storm-cloud','strike':'lightning/lightning-strike','arcs':'lightning/electrified','burst':'arcane/mana-burst'}
+PALETTE=[(23,28,71),(43,62,164),(40,104,232),(25,187,255),(123,242,255),(245,255,255)]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def fetch(path):
     for attempt in range(3):
@@ -41,7 +41,7 @@ def build(name,stem):
             v=max(r,gg,b)
             if v<54 or a<10:values.append((0,0,0,0));continue
             signal=.55*v+.45*(r*54+gg*183+b*19)/256
-            q=sum(signal>=cut for cut in (86,120,161,201,247))
+            q=sum(signal>=cut for cut in (68,100,136,174,216)) if name!='storm' else sum(signal>=cut for cut in (86,120,161,201,247))
             values.append((*PALETTE[q],min(a,255 if v>120 else 190)))
         cel.putdata(values);energy.append(sum(a*(.15+.85*gg/255) for r,gg,b,a in values))
         frames.append((cel,round(px*w),round((1-py)*h)))
@@ -57,16 +57,13 @@ def build(name,stem):
         dx=anchor[0]-x;dy=anchor[1]-y
         assert min(dx,dy)>=0 and dx+im.width<=cell and dy+im.height<=cell,(stem,i,'clip')
         cel=Image.new('RGBA',(cell,cell));cel.paste(im,(dx,dy))
-        if name in ('charge','zap','hit','thrust','strike'):
-            # Discrete 1-2 source-pixel outline derived only from original alpha.
-            # Retain the original authored pixels; no interpolation or new geometry.
+        if name in ('zap','hit','thrust','strike','arcs'):
+            # A single native-pixel chromatic rim; no double navy outline.
             a=cel.getchannel('A')
-            strong=a.point(lambda v: 255 if v>=118 else 0)
-            outer=strong.filter(ImageFilter.MaxFilter(5)).point(lambda v: round(v*.64))
-            inner=strong.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v*.84))
-            rim=Image.new('RGBA',cel.size,(22,28,67,0));rim.putalpha(outer)
-            blue=Image.new('RGBA',cel.size,(39,75,218,0));blue.putalpha(inner)
-            rim.alpha_composite(blue);rim.alpha_composite(cel);cel=rim
+            strong=a.point(lambda v: 255 if v>=155 else 0)
+            outer=strong.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v*.52))
+            rim=Image.new('RGBA',cel.size,(33,81,202,0));rim.putalpha(outer)
+            rim.alpha_composite(cel);cel=rim
         if cel.getbbox():nonblank+=1
         distinct.add(sha(cel.tobytes()));atlas.paste(cel,((i%cols)*cell,(i//cols)*cell));cels.append(cel)
     assert nonblank>5 and len(distinct)>5,(stem,nonblank,len(distinct))
