@@ -30,6 +30,9 @@ var projectiles: Array[Dictionary]=[]
 var next_uid=0
 var last_progress_tick=0
 var deadlock=false
+# M01 pacing candidate. Real encounters opt in via setup; direct legacy contract fixtures retain their original clocks.
+var use_product_pacing=false
+var pacing_hp_factor:float=2.0
 var auto_player_ultimate=false
 var player_ultimate_overrides:Dictionary={}
 func player_ultimate_auto(actor:Dictionary)->bool:
@@ -103,8 +106,9 @@ var tactical_choices=0
 var resolved_casts=0
 var missed_casts=0
 
-func setup(reg,save,stage: Dictionary,seed_value: int) -> void:
+func setup(reg,save,stage: Dictionary,seed_value: int,pacing:bool=true) -> void:
 	registry=reg
+	use_product_pacing=pacing
 	use_passives=bool(save.get("settings",{}).get("passives_dev",false))
 	use_passive_pilot=use_passives and bool(save.get("settings",{}).get("passive_pilot_dev",false))
 	use_passive_mixed=use_passive_pilot and bool(save.get("settings",{}).get("passive_mixed_dev",true))
@@ -149,6 +153,8 @@ func add_actor(id: String,side: int,level: int,quality: int,permanent: Dictionar
 	var snapshot=CombatStats.snapshot(registry,n,level,quality,permanent,progress,gear_instances,use_depth)
 	var gear_stats=snapshot.gear
 	var all_stats=snapshot.stats
+	# Apply durability before Passive.attach, so every passive refresh preserves the base.
+	if use_product_pacing:all_stats.hp=float(all_stats.hp)*pacing_hp_factor
 	var hp=float(all_stats.hp)*mult
 	next_uid+=1
 	actors.append({"uid":next_uid,"summon":false,"owner":0,"ttl":0.0,"statuses":{},"immune":0.0,"counter":{},"stance":{},"element":str(n.chakra_elements[0]) if not n.chakra_elements.is_empty() else "neutral","last_element":"","element_tick":-1000,"reaction_tick":-1000,"id":id,"side":side,"hp":hp,"max_hp":hp,"patk":float(all_stats.patk)*mult,"natk":float(all_stats.natk)*mult,"armor":all_stats.armor,"nres":all_stats.nres,"chakra":0.0,"max_chakra":all_stats.chakra_max,"regen":all_stats.chakra_regen,"deployment_slot":slot,"pos":Formation.spawn(side,slot,map_width,map_height,float(registry.combat_v3.deployment.rank_spacing),float(registry.combat_v3.deployment.lane_spacing)),"cooldowns":{},"busy":0.0,"stun":0.0,"shield":0.0,"shield_time":0.0,"shield_sources":{},"skills":n.skills.duplicate()+progress.get("unlocked_skills",[]),"skill_levels":progress.get("skill_levels",{}).duplicate(true),"gear_stats":gear_stats,"stats":all_stats,"forms":progress.get("forms",[]).duplicate(),"active_form":{},"form_cooldowns":{},"contract":progress.get("summon_contract",""),"contract_level":int(progress.get("contract_level",0)),"contract_cd":0.0,"last":"","quality":quality,"realm":int(progress.get("realm",floori(float(level-1)/20.0))),"pending":{},"cast_left":0.0})
@@ -251,7 +257,7 @@ func rating(a: Dictionary,key: String) -> float:
 
 func effective_skill(a: Dictionary,id: String) -> Dictionary:
 	var base=skill_definition(id)
-	if a.summon:return base
+	if a.summon:return product_skill_timing(base.duplicate(true)) if use_product_pacing else base
 	var p=a.skill_levels.get(id,{"level":1,"grade":1,"branch":""})
 	var s=base.duplicate(true)
 	s.chakra=maxf(0.0,float(s.chakra)*(1.0-rating(a,"chakra_efficiency")))
@@ -298,6 +304,22 @@ func effective_skill(a: Dictionary,id: String) -> Dictionary:
 	Passive.modify_skill(self,a,s)
 	if use_depth and float(s.chakra)>0:s.chakra=maxf(1.0,ceilf(float(s.chakra)*100.0-0.0000001)/100.0)
 	if use_depth and registry.depth_ultimates.has(id):s.kind="ultimate"
+	return product_skill_timing(s) if use_product_pacing else s
+
+func product_skill_timing(s:Dictionary)->Dictionary:
+	# Preserve authored skill-specific timings and speed/CDR modifiers; add perceptible wind-up and recovery.
+	# All values are actual game seconds. No forced minimum battle duration.
+	match str(s.kind):
+		"basic":
+			s.cast_s=maxf(0.32,float(s.cast_s)*1.55)
+			s.recovery_s=maxf(0.58,float(s.get("recovery_s",0.0))*1.35)
+			s.cooldown_s=maxf(1.55,float(s.cooldown_s)*1.5)
+		"ultimate":
+			s.cast_s=maxf(1.05,float(s.cast_s)*1.3)
+			s.recovery_s=maxf(0.85,float(s.get("recovery_s",0.0))*1.2)
+		_:
+			s.cast_s=maxf(0.55,float(s.cast_s)*1.4)
+			s.recovery_s=maxf(0.62,float(s.get("recovery_s",0.0))*1.3)
 	return s
 
 func utility(a: Dictionary,s: Dictionary,b: Dictionary) -> float:
@@ -341,7 +363,9 @@ func cast(a: Dictionary,s: Dictionary,b: Dictionary) -> bool:
 	var before_cp=float(a.chakra)/maxf(1.0,float(a.max_chakra))
 	cp_adjust(a,-float(s.chakra),"cast")
 	a.cooldowns[s.skill_id]=float(s.cooldown_s)
-	a.busy=float(s.cast_s)+float(s.recovery_s)/(1.0+rating(a,"attack_speed"))
+	var recovery=float(s.recovery_s)/(1.0+rating(a,"attack_speed"))
+	if use_product_pacing:recovery=maxf(recovery,0.42 if str(s.kind)=="basic" else 0.48)
+	a.busy=float(s.cast_s)+recovery
 	a.last=skill_name(s.skill_id)
 	cast_seq+=1
 	s=s.duplicate(true)
@@ -1531,7 +1555,7 @@ func advance_projectiles(dt: float) -> void:
 				else:release(source,skill,hits[0],hits)
 
 func movement_speed(a: Dictionary) -> float:
-	return 2.2*formation_multiplier(a,"move")*(1.0+rating(a,"move_speed"))*(1.0+magnitude(a,"haste"))*(1.0-clampf(maxf(magnitude(a,"slow"),magnitude(a,"mud")),0.0,0.8))*terrain_speed(a.pos)
+	return (1.9 if use_product_pacing else 2.2)*formation_multiplier(a,"move")*(1.0+rating(a,"move_speed"))*(1.0+magnitude(a,"haste"))*(1.0-clampf(maxf(magnitude(a,"slow"),magnitude(a,"mud")),0.0,0.8))*terrain_speed(a.pos)
 
 func p2_ready(a: Dictionary,s: Dictionary) -> bool:
 	var cond=s.p2.conditions

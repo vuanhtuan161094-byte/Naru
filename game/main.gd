@@ -52,9 +52,8 @@ var resource_bar: Label
 var e4_resource_values: Array[Label]=[]
 var e4_section_caption: Label
 var paused=false
-# Product tempo: one logical second takes 1 / 0.28 seconds at the new 1x.
-# Combat formulas and offline deterministic simulations are unchanged.
-const BATTLE_TEMPO:float=0.28
+# Real 1x clock: pacing is controlled by authored engine action timing, not global slow motion.
+const BATTLE_TEMPO:float=1.0
 var battle_speed=1.0
 var battle_previous_positions:Dictionary={}
 var battle_clock_started_ms:int=0
@@ -1113,7 +1112,7 @@ func battle_view() -> void:
 	battle_team_status=label(toolbar,"%d VS %d" % [sim.primary_alive(0).size(),sim.primary_alive(1).size()],14)
 	battle_team_status.custom_minimum_size.x=52
 	battle_pause_button=combat_button(toolbar,"Tạm dừng",func():toggle_battle_pause(),88)
-	for speed in [0.5,1.0,2.0,4.0]:
+	for speed in [0.5,1.0,2.0,3.0,4.0]:
 		var speed_text="0.5x" if speed<1.0 else str(int(speed))+"x"
 		var b=combat_button(toolbar,speed_text,func():battle_speed=speed;refresh_battle_toggles(),32)
 		battle_speed_buttons[speed]=b
@@ -4731,6 +4730,7 @@ func start_art_review(static_batch:bool=false) -> void:
 	review_mode=true
 	battle_stage={"name_vi":"6v6 • Benchmark sprite chi tiết • không thưởng"}
 	sim=Combat.new()
+	sim.use_product_pacing=true
 	sim.registry=reg
 	sim.use_depth=true
 	sim.use_tactical=true
