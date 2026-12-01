@@ -9,7 +9,7 @@ const crypto=require('crypto');
  page.on('console', msg=>{if(msg.type()==='error'){const s=msg.text();console.log('BROWSER',s);if(/SCRIPT ERROR|Parse Error/.test(s))errors.push(s)}});
  const seen=new Set();
  async function state(){return page.evaluate(()=>window.naruUI)}
- async function waitScreen(id){await page.waitForFunction(id=>window.naruUI?.screen===id,id,{timeout:30000});await page.waitForTimeout(350);const ui=await state();const technicalCode=/\b(?:NIN|RES|STG|BLD|TER|FAC|FRM|COMBO|TAL)-\d{2,3}\b/;const leaked=(ui.visible_text||[]).filter(text=>technicalCode.test(text));if(leaked.length)throw Error('player UI exposes technical IDs on '+id+': '+leaked.join(' | '));seen.add(id);fs.mkdirSync('ui-shots',{recursive:true});await page.screenshot({path:'ui-shots/'+id+'.png'});}
+ async function waitScreen(id){await page.waitForFunction(id=>window.naruUI?.screen===id,id,{timeout:id==='results'?120000:30000});await page.waitForTimeout(350);const ui=await state();const technicalCode=/\b(?:NIN|RES|STG|BLD|TER|FAC|FRM|COMBO|TAL)-\d{2,3}\b/;const leaked=(ui.visible_text||[]).filter(text=>technicalCode.test(text));if(leaked.length)throw Error('player UI exposes technical IDs on '+id+': '+leaked.join(' | '));seen.add(id);fs.mkdirSync('ui-shots',{recursive:true});await page.screenshot({path:'ui-shots/'+id+'.png'});}
  function canvasPoint(canvas,ui,button){const scale=Math.min(canvas.width/ui.width,canvas.height/ui.height);const padX=(canvas.width-ui.width*scale)/2;const padY=(canvas.height-ui.height*scale)/2;return{x:canvas.x+padX+button.x*scale,y:canvas.y+padY+button.y*scale}}
  async function click(text,id){await page.waitForFunction(text=>window.naruUI?.buttons?.some(b=>!b.disabled&&b.text===text),text,{timeout:15000});const ui=await state();const b=ui.buttons.find(b=>!b.disabled&&b.text===text);const canvas=await page.locator('canvas').first().boundingBox();const point=canvasPoint(canvas,ui,b);await page.mouse.click(point.x,point.y);await page.waitForTimeout(400);if(id)await waitScreen(id)}
  async function clickPrefix(prefix,id){const ui=await state();const b=ui.buttons.find(b=>!b.disabled&&b.text.startsWith(prefix));if(!b)throw Error('missing '+prefix+' on '+ui.screen+' '+JSON.stringify(ui.buttons.map(x=>x.text)));await click(b.text,id)}
@@ -182,6 +182,7 @@ const crypto=require('crypto');
   if((await state()).arena_width!==14||(await state()).arena_height!==10)throw Error('wrong standard arena');
   await click('Tạm dừng','battle');
   const initialBattle=await state();
+  if(Math.abs(initialBattle.battle_tempo-0.28)>0.0001||initialBattle.speed!==1)throw Error('new normal combat tempo not installed');
   if(initialBattle.battle_field_height<450)throw Error('compact skill HUD leaves insufficient battle space at 1280x720: '+initialBattle.battle_field_height);
   await click('0.5x','battle');
   if((await state()).speed!==0.5)throw Error('half speed did not reach simulation clock');

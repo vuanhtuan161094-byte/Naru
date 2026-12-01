@@ -52,7 +52,12 @@ var resource_bar: Label
 var e4_resource_values: Array[Label]=[]
 var e4_section_caption: Label
 var paused=false
+# Product tempo: one logical second takes 1 / 0.28 seconds at the new 1x.
+# Combat formulas and offline deterministic simulations are unchanged.
+const BATTLE_TEMPO:float=0.28
 var battle_speed=1.0
+var battle_previous_positions:Dictionary={}
+var battle_clock_started_ms:int=0
 var ult_actions: Array[Dictionary]=[]
 var battle_cards: Array[Dictionary]=[]
 var observation_mode=false
@@ -1073,6 +1078,8 @@ func battle_view() -> void:
 	actor_skill_hud_cache.clear()
 	actor_skill_hud_tick=-1
 	accumulator=0
+	battle_previous_positions.clear()
+	battle_clock_started_ms=Time.get_ticks_msec()
 	paused=false
 	observation_mode=false
 	battle_details=false
@@ -1480,7 +1487,7 @@ func refresh_actor_skill_hud()->void:
 			if ult:
 				ultimate_ready=reason=="Sẵn sàng"
 				ult_name=sim.skill_name(str(id))
-				ultimate_text="Sẵn sàng" if ultimate_ready else ("Hồi %.1fs" % cd if cd>0 else ("Thiếu CP" if reason=="Chờ CP" else "Chờ"))
+				ultimate_text="Sẵn sàng" if ultimate_ready else ("Hồi %.1fs" % battle_seconds(cd) if cd>0 else ("Thiếu CP" if reason=="Chờ CP" else "Chờ"))
 				if reason=="Đang thi triển":ultimate_text="Thi triển"
 				elif sim.ultimate_requests.get(a.uid,"")==id and not ultimate_ready:ultimate_text="Đã chọn"
 			slots.append({"id":id,"ult":ult,"cd":cd,"ready":ultimate_ready if ult else ready,"active":str(id)==active,"cp_ok":sim.cp_affordable(a,float(s.chakra))})
@@ -1577,6 +1584,16 @@ func draw_vital_bars(entries:Array[Dictionary],obstacles:Array[Dictionary])->voi
 				field.draw_circle(bar+Vector2(4+8*count,-5),3,Color("#82d5a4") if v>0 else Color("#ed827b"))
 				count+=1
 
+func battle_visual_pos(actor:Dictionary)->Vector2:
+	var current=Vector2(actor.pos)
+	var previous=Vector2(battle_previous_positions.get(int(actor.uid),current))
+	# Smooth ordinary movement; teleport/knockback jumps remain immediate.
+	if previous.distance_to(current)>0.6:return current
+	return previous.lerp(current,clampf(accumulator/0.05,0.0,1.0))
+
+func battle_seconds(logical_seconds:float)->float:
+	return logical_seconds/BATTLE_TEMPO
+
 func draw_field() -> void:
 	if sim==null:return
 	# Fixed camera for combat readability. Simulation positions and tactics remain unchanged.
@@ -1624,8 +1641,8 @@ func draw_field() -> void:
 		if battle_grid and sim.link_count(a)>0:field.draw_arc(iso(a.pos),14*q,0,TAU,24,Color(0.4,0.85,1.0,0.7),2)
 	var render_order=sim.actors.duplicate()
 	render_order.sort_custom(func(a,b):
-		var ay=iso(a.pos).y
-		var by=iso(b.pos).y
+		var ay=iso(battle_visual_pos(a)).y
+		var by=iso(battle_visual_pos(b)).y
 		if absf(ay-by)<0.001:return int(a.uid)<int(b.uid)
 		return ay<by)
 	var fallback_labels:Array[Dictionary]=[]
@@ -1633,19 +1650,20 @@ func draw_field() -> void:
 	var vital_bars:Array[Dictionary]=[]
 	for a in render_order:
 		if a.hp<=0 and sim.ticks-int(a.get("fall_started",a.get("hit_until",0)))>24:continue
-		var p=iso(a.pos)
+		var p=iso(battle_visual_pos(a))
 		var c=Color("#e3a33e") if a.side==0 else Color("#b65364")
 		field.draw_set_transform(p,0,Vector2(1,0.48))
 		var radius=clampf(15*q,8,18)
 		field.draw_circle(Vector2.ZERO,radius,Color(0.02,0.04,0.05,0.55))
 		field.draw_arc(Vector2.ZERO,radius+1,0,TAU,24,Color(c.r,c.g,c.b,0.52),1.2)
-		if a.uid==inspected_uid:field.draw_arc(Vector2.ZERO,radius+4,0,TAU,24,Color("#e9c77b"),1.8)
+		if a.uid==inspected_uid:field.draw_arc(Vector2.ZERO,radius+4,0,TAU,24,Color("#e9c77b"),1.3)
 		field.draw_set_transform(Vector2.ZERO)
 		# Orthographic presentation: moving across the arena never changes body size.
 		var visual_scale=q*(0.74 if a.get("summon",false) else 0.94 if a.get("clone",false) else 1.0)
 		var presentation_state=sim.animation_state(a)
+		presentation_state["fractional_tick"]=float(sim.ticks)+clampf(accumulator/0.05,0.0,0.999)
 		if not a.pending.is_empty() and str(presentation_state.action) in ["Attack","Cast"]:
-			presentation_state["cast_progress"]=clampf(1.0-float(a.cast_left)/maxf(0.05,float(a.pending.skill.cast_s)),0.0,1.0)
+			presentation_state["cast_progress"]=clampf(1.0-maxf(0.0,float(a.cast_left)-accumulator)/maxf(0.05,float(a.pending.skill.cast_s)),0.0,1.0)
 		var face=Vector2(a.get("facing",Vector2.RIGHT if a.side==0 else Vector2.LEFT))
 		# V3: four move directions, two authored combat-facing directions. Simulation facing is unchanged.
 		presentation_state.direction=BattleCamera.sprite_direction(face,int(a.side),str(presentation_state.get("action","Idle")))
@@ -1713,8 +1731,10 @@ func _process(delta: float) -> void:
 		var index=posmod(floori(float(sim.ticks)/40.0),6)
 		if index<sim.actors.size():sim.ultimate(index)
 	if not paused:
-		accumulator+=minf(delta,0.25)*battle_speed
+		accumulator+=minf(delta,0.25)*battle_speed*BATTLE_TEMPO
 		while accumulator>=0.05:
+			battle_previous_positions.clear()
+			for actor in sim.actors:battle_previous_positions[int(actor.uid)]=Vector2(actor.pos)
 			sim.tick(0.05)
 			accumulator-=0.05
 			if not sim.outcome.is_empty():
@@ -1724,7 +1744,7 @@ func _process(delta: float) -> void:
 	field.queue_redraw()
 	if hud_clock<0.12:return
 	hud_clock=0.0
-	status.text="CHIẾN ĐẤU • "+battle_display_name()+" • %.1fs" % (sim.ticks*0.05)
+	status.text="CHIẾN ĐẤU • "+battle_display_name()+" • %.1fs" % battle_seconds(sim.ticks*0.05)
 	battle_team_status.text="%d VS %d" % [sim.primary_alive(0).size(),sim.primary_alive(1).size()]
 	refresh_actor_skill_hud()
 	for side in [0,1]:
@@ -1776,7 +1796,7 @@ func _process(delta: float) -> void:
 			var state_key="wait"
 			if not slot.is_empty():
 				if bool(slot.active):state_text="Dùng";state_key="active"
-				elif float(slot.cd)>0.01:state_text="%.1fs" % float(slot.cd);state_key="cd"
+				elif float(slot.cd)>0.01:state_text="%.1fs" % battle_seconds(float(slot.cd));state_key="cd"
 				elif not bool(slot.cp_ok):state_text="CP";state_key="wait"
 				elif bool(slot.ready):state_text="Sẵn";state_key="ready"
 			var words=name_text.split(" ",false)
@@ -1800,6 +1820,7 @@ func _process(delta: float) -> void:
 		action.button.disabled=paused or a.hp<=0 or (not sim.use_depth and not sim.ready(a,s))
 		var requested=sim.ultimate_requests.get(a.uid,"")==action.skill
 		var reason=sim.ultimate_reason(a,action.skill)
+		if reason.begins_with("Hồi"):reason="Hồi %.1fs" % battle_seconds(float(a.cooldowns.get(action.skill,0)))
 		var auto_mode=sim.player_ultimate_auto(a)
 		var ready_now=reason=="Sẵn sàng"
 		var casting=reason=="Đang thi triển"
@@ -1823,7 +1844,7 @@ func _process(delta: float) -> void:
 		var a=sim.actor_by_uid(int(action.uid))
 		action.button.disabled=paused or not sim.form_ready(a,action.form,true)
 		var cd=float(a.form_cooldowns.get(action.form,0))
-		action.button.text="Biến thân "+str(reg.forms.get(str(action.form),{}).get("name_vi","Thức tỉnh"))+(" • %.1fs" % cd if cd>0 else "")
+		action.button.text="Biến thân "+str(reg.forms.get(str(action.form),{}).get("name_vi","Thức tỉnh"))+(" • %.1fs" % battle_seconds(cd) if cd>0 else "")
 	update_battle_inspector()
 	if battle_details and not observation_mode:log_label.text="\n".join(sim.log.slice(maxi(0,sim.log.size()-8)))
 
@@ -1837,7 +1858,7 @@ func ninja_growth_snapshot(ninja:Dictionary) -> Dictionary:
 
 func finish(won: bool) -> void:
 	if sim==null:return
-	if combat_video_mode:print("NARU_VIDEO_RESULT stage=",selected_stage," won=",won)
+	if combat_video_mode:print("NARU_VIDEO_RESULT stage=",selected_stage," won=",won," logical_s=",sim.ticks*0.05," normal_speed_s=",battle_seconds(sim.ticks*0.05)," wall_s=",float(Time.get_ticks_msec()-battle_clock_started_ms)/1000.0," tempo=",BATTLE_TEMPO)
 	if review_mode:
 		sim=null
 		review_mode=false
@@ -1847,7 +1868,7 @@ func finish(won: bool) -> void:
 	var capture_id=beast_capture_id
 	var capture_ninja=beast_capture_ninja
 	var ok=store.finish_beast_capture(reg,event_id,won) if capture_battle else store.finish_stage(reg,battle_stage,event_id,won,sim.counts,sim.mastery_counts,sim.action_stats,sim.passive_mastery)
-	var elapsed=sim.ticks*0.05
+	var elapsed=battle_seconds(sim.ticks*0.05)
 	var result_team=[capture_ninja] if capture_battle else store.state.team.duplicate()
 	var contribution_rows=sim.contribution.duplicate(true)
 	var outcome_reason=("Vĩ thú đã được thu phục" if ok else "Trận thắng chưa được lưu") if capture_battle and won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui") if capture_battle else ("Địch bị hạ toàn bộ" if won else ("Đội bị hạ toàn bộ" if sim.outcome=="loss" else "Người chơi rút lui"))
@@ -4621,7 +4642,7 @@ func publish_ui_probe() -> void:
 	probe_buttons(shell,controls)
 	probe_visible_text(shell,visible_text)
 	probe_options(shell,options)
-	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"options":options,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"craft_building_filter":craft_building_filter,"craft_visible_recipe_count":craft_visible_recipe_count,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"battle_show_skills":battle_show_skills,"battle_skill_rows_visible":battle_cards.filter(func(card):return is_instance_valid(card.skill_row) and card.skill_row.is_visible_in_tree()).size(),"battle_auto_ultimate":sim.auto_player_ultimate if sim!=null else false,"battle_selected_auto":sim.player_ultimate_auto(sim.actor_by_uid(inspected_uid)) if sim!=null and not sim.actor_by_uid(inspected_uid).is_empty() else false,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
+	JavaScriptBridge.eval("window.naruUI="+JSON.stringify({"screen":screen_id,"buttons":controls,"visible_text":visible_text,"options":options,"width":get_viewport_rect().size.x,"height":get_viewport_rect().size.y,"owned":store.state.owned.size(),"draws":store.state.draws,"stamina":store.state.stamina,"cleared":store.state.cleared.size(),"paused":paused,"speed":battle_speed,"battle_tempo":BATTLE_TEMPO,"battle_logical_ticks":sim.ticks if sim!=null else 0,"battle_seconds_1x":battle_seconds(sim.ticks*0.05) if sim!=null else 0.0,"art_count":art.textures.size(),"character_overlays":art.character_overlays.keys(),"sasuke_clip_draws":art.character_clip_draws("NIN-002"),"art_draws":art.actor_draws,"static_roster_draws":art.static_roster_draws,"r12_actor_draws":art.r12_actor_draws,"missing_actor_ids":art.missing_actor_ids.keys(),"authored_actor_draws":art.authored_actor_draws,"art_fx":art.effect_draws,"review":review_mode,"formation_id":store.state.formation_id,"formation_slots":store.state.formation_slots,"formation_levels":store.state.formation_levels,"craft_building_filter":craft_building_filter,"craft_visible_recipe_count":craft_visible_recipe_count,"arena_width":sim.map_width if sim!=null else 0,"arena_height":sim.map_height if sim!=null else 0,"battle_field_width":field.size.x if sim!=null and is_instance_valid(field) else 0,"battle_field_height":field.size.y if sim!=null and is_instance_valid(field) else 0,"battle_details":battle_details,"battle_show_skills":battle_show_skills,"battle_skill_rows_visible":battle_cards.filter(func(card):return is_instance_valid(card.skill_row) and card.skill_row.is_visible_in_tree()).size(),"battle_auto_ultimate":sim.auto_player_ultimate if sim!=null else false,"battle_selected_auto":sim.player_ultimate_auto(sim.actor_by_uid(inspected_uid)) if sim!=null and not sim.actor_by_uid(inspected_uid).is_empty() else false,"observation":observation_mode,"detail_dock_visible":is_instance_valid(battle_dock) and battle_dock.is_visible_in_tree(),"mini_hud_visible":is_instance_valid(battle_mini) and battle_mini.is_visible_in_tree()}))
 
 func training_screen(id: String,message: String="") -> void:
 	var rows=activity_rows("TU LUYỆN • "+str(reg.ninjas[id].name_vi),message,func():growth_detail(id),"training","Tu luyện ninja","Ninja")
@@ -4936,14 +4957,14 @@ func update_battle_inspector() -> void:
 			labels.append(sim.skill_name(id)+"  •  Tự động")
 			continue
 		var cd=float(a.cooldowns.get(id,0))
-		labels.append(sim.skill_name(id)+"  •  "+("CD %.1fs" % cd if cd>0 else "%.1f CP" % float(s.chakra)))
+		labels.append(sim.skill_name(id)+"  •  "+("CD %.1fs" % battle_seconds(cd) if cd>0 else "%.1f CP" % float(s.chakra)))
 	var states=[]
-	for st in a.statuses.values():states.append(str(reg.status_catalog.get(str(st.id),{}).get("name_vi","Hiệu ứng"))+" %.1fs" % float(st.remaining))
+	for st in a.statuses.values():states.append(str(reg.status_catalog.get(str(st.id),{}).get("name_vi","Hiệu ứng"))+" %.1fs" % battle_seconds(float(st.remaining)))
 	for key in a.get("passive_mods",{}):
 		var value=float(a.passive_mods[key])
 		if absf(value)>0.00001:states.append(stat_title(str(key))+" %+.1f%%" % (value*100.0))
 	if not a.active_form.is_empty():
-		states.append(str(reg.forms.get(str(a.active_form.id),{}).get("name_vi","Hình thái"))+" %.1fs" % float(a.active_form.remaining))
+		states.append(str(reg.forms.get(str(a.active_form.id),{}).get("name_vi","Hình thái"))+" %.1fs" % battle_seconds(float(a.active_form.remaining)))
 		for stat in reg.p2_forms.get(a.active_form.id,{}).get("effect",{}).get("stat",{}):
 			states.append(stat_title(str(stat))+" ×%.2f" % sim.form_multiplier(a,stat))
 	if sim.ultimate_requests.has(a.uid):states.append("Chờ tuyệt kỹ: "+sim.skill_name(str(sim.ultimate_requests[a.uid])))

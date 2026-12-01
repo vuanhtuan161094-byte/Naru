@@ -95,7 +95,7 @@ func draw_d2(field:Control,a:Dictionary,id:String,p:Vector2,ticks:int,display_sc
 	var clips:Dictionary=d2_clips[id]
 	if not clips.has(action):return 0.0
 	var c:Dictionary=clips[action]
-	var age=maxi(0,ticks-int(state.get("started_tick",0)))*50
+	var age=roundi(maxf(0.0,float(state.get("fractional_tick",ticks))-float(state.get("started_tick",0)))*50.0)
 	var frame_count=int(c.frames)
 	var frame=floori(float(age)/float(c.ms))
 	frame=posmod(frame,frame_count) if action in ["idle","move"] else mini(frame,frame_count-1)
@@ -492,7 +492,7 @@ func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale
 		authored_actor_draws+=1
 	elif authored!=null and authored.get_height()==112 and authored.get_width()%96==0:
 		var frame_count=maxi(1,authored.get_width()/96)
-		var age=maxi(0,ticks-int(state.get("started_tick",0)))*50
+		var age=roundi(maxf(0.0,float(state.get("fractional_tick",ticks))-float(state.get("started_tick",0)))*50.0)
 		var frame=posmod(floori(float(age)/100.0),frame_count) if action in ["idle","move"] else mini(frame_count-1,floori(float(age)/100.0))
 		var meta=clip_metadata.get(clip_path,{})
 		if state.has("cast_progress") and action in ["attack","cast"]:
