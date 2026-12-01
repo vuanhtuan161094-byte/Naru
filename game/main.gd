@@ -1721,7 +1721,7 @@ func draw_field() -> void:
 			var progress=clampf(1-float(projectile.remaining)/total,0,1)
 			var at=Vector2(projectile.get("pos",source.pos.lerp(target.pos,progress)))
 			var point=iso(at)-Vector2(0,24)
-			if not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
+			if not art.pixel_rasengan(field,str(projectile.skill.skill_id),"travel",point,progress) and not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
 				var element_color=CombatFeedback.element_color(str(projectile.skill.get("element","neutral")))
 				if not art.sheet(field,"vfx/families/chakra.png",point,progress,30,element_color):
 					field.draw_circle(point,3.5,element_color)

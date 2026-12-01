@@ -529,6 +529,38 @@ func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale
 	actor_draws+=1
 	return 104.0*scale_value
 
+# R8 isolated pixel pilot. Do not change the character/arena texture filtering.
+const R8_RASENGAN=preload("res://assets/production/r8/rasengan.png")
+const R8_RASENGAN_SKILLS=["NIN-001-S5"]
+var r8_rasengan_2x:Texture2D
+var r8_phase_draws:Dictionary={}
+
+func is_r8_rasengan(id:String)->bool:
+	return id in R8_RASENGAN_SKILLS
+
+func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:float)->bool:
+	if not is_r8_rasengan(id):return false
+	var row:int=["charge","travel","impact","residual"].find(phase)
+	if row<0:return false
+	var frame:int=clampi(floori(clampf(progress,0.0,1.0)*10.0),0,9)
+	var cell:int=64
+	var t:Texture2D=R8_RASENGAN
+	if row>=2:
+		# Integer nearest expansion baked once; keep field LINEAR for existing character art.
+		if r8_rasengan_2x==null:
+			var img:Image=R8_RASENGAN.get_image()
+			img.resize(1280,512,Image.INTERPOLATE_NEAREST)
+			r8_rasengan_2x=ImageTexture.create_from_image(img)
+		t=r8_rasengan_2x
+		cell=128
+	var anchor:Vector2=p.round()
+	var extent:Vector2=Vector2(cell,cell)
+	field.draw_texture_rect_region(t,Rect2(anchor-extent*0.5,extent),Rect2(Vector2(frame*cell,row*cell),extent))
+	if not r8_phase_draws.has(phase):print("NARU_R8_RASENGAN_DRAW ",id," ",phase)
+	r8_phase_draws[phase]=int(r8_phase_draws.get(phase,0))+1
+	effect_draws+=1
+	return true
+
 func sheet(field: Control,path: String,p: Vector2,progress: float,size_value: float=96.0,tint:Color=Color.WHITE) -> bool:
 	var t=texture(path)
 	if t==null or t.get_height()!=128 or t.get_width()%128!=0:return false
@@ -631,6 +663,10 @@ func effects(field: Control,sim,project: Callable) -> void:
 		var progress=clampf(1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s)),0.0,1.0)
 		var extent=76.0 if str(skill.kind)!="ultimate" else 104.0
 		var accent=CombatFeedback.element_color(str(skill.element))
+		if is_r8_rasengan(str(skill.skill_id)):
+			var aim:Vector2=project.call(Vector2(a.pending.get("aim",a.pos)))
+			var hand:Vector2=at+(aim-project.call(a.pos)).normalized()*20.0
+			if pixel_rasengan(field,str(skill.skill_id),"charge",hand,progress):continue
 		# Charge follows the actual pending cast, with authored art preferred. No fabricated seal frames.
 		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,extent) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,extent):
 			accent.a=0.62
@@ -647,6 +683,10 @@ func effects(field: Control,sim,project: Callable) -> void:
 		var at: Vector2=project.call(event.pos)+Vector2(0,-28)
 		var progress=clampf(elapsed/0.8,0.0,1.0)
 		if event.kind=="contact":
+			if is_r8_rasengan(str(event.skill)):
+				if elapsed<0.48:pixel_rasengan(field,str(event.skill),"impact",at,elapsed/0.48)
+				elif elapsed<0.78:pixel_rasengan(field,str(event.skill),"residual",at,(elapsed-0.48)/0.30)
+				continue
 			var route=factory_route(str(event.skill))
 			var family=external_family(str(event.skill))
 			var duration=0.48
@@ -677,6 +717,16 @@ func effects(field: Control,sim,project: Callable) -> void:
 			# Legacy/basic/DoT hit paths can lack a P2 contact event. Only confirmed HP loss
 			# gets a small authored hit sprite; don't duplicate a nearby contact or flood the arena.
 			if event.kind=="damage":
+				# Legacy/direct hit without a matching P2 contact: use the pilot once per target.
+				if is_r8_rasengan(str(event.skill)) and not bool(event.get("dot",false)):
+					if elapsed>=0.78:continue
+					if contact_events.any(func(e):return str(e.skill)==str(event.skill) and abs(int(e.tick)-int(event.tick))<=2 and Vector2(e.pos).distance_to(Vector2(event.pos))<=0.6):continue
+					var pilot_key:String="r8:"+str(event.get("target_uid",event.pos))
+					if hit_targets.has(pilot_key):continue
+					hit_targets[pilot_key]=true
+					if elapsed<0.48:pixel_rasengan(field,str(event.skill),"impact",at,elapsed/0.48)
+					else:pixel_rasengan(field,str(event.skill),"residual",at,(elapsed-0.48)/0.30)
+					continue
 				if bool(event.get("dot",false)) or elapsed>=0.30 or impact_count>=6:continue
 				var uid=int(event.get("target_uid",0))
 				var key=str(uid) if uid>0 else str(event.pos)
