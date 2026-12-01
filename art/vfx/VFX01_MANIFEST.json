@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "VISUAL_CANDIDATE_RUNTIME_PENDING",
+  "approved_base": "R8.1 owner preliminary visual approval",
+  "families": [
+    {
+      "id": "rasengan",
+      "path": "assets/production/r8/rasengan.png",
+      "cell": 64,
+      "cols": 10,
+      "frames": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "sha256": "8cc3960bd9687a7a1237ee577b47f627dfd641ee76b708e788641513097f9f14",
+      "skills": [
+        "NIN-001-S5",
+        "NIN-001-S6",
+        "NIN-041-S2",
+        "NIN-093-S2",
+        "NIN-093-S4",
+        "NIN-006-S7",
+        "NIN-020-S5",
+        "NIN-111-S2",
+        "NIN-111-S5",
+        "NIN-111-S6",
+        "NIN-123-S5"
+      ]
+    },
+    {
+      "id": "odama",
+      "path": "assets/production/r8/odama.png",
+      "cell": 96,
+      "cols": 7,
+      "frames": [
+        7,
+        3,
+        3,
+        4
+      ],
+      "sha256": "e7ac3c9e0a2dbc5049d1cefec4d0958cefc02f135c2eb4618fdc19c4e014b059",
+      "skills": [
+        "NIN-041-S3",
+        "NIN-041-S6",
+        "NIN-126-S3",
+        "NIN-123-S6"
+      ]
+    },
+    {
+      "id": "rasenshuriken",
+      "path": "assets/production/r8/rasenshuriken.png",
+      "cell": 96,
+      "cols": 7,
+      "frames": [
+        7,
+        3,
+        3,
+        4
+      ],
+      "sha256": "8eae70984aeebd73d283a16800738d062877236d1d4ede80f5ef484bbbd8c39f",
+      "skills": [
+        "NIN-041-S5",
+        "NIN-126-S2",
+        "NIN-126-S7"
+      ]
+    }
+  ],
+  "phase_order": [
+    "charge",
+    "travel",
+    "impact",
+    "residual"
+  ],
+  "notes": [
+    "Source-generated raster art, manually cropped, alpha matte, pixel normalization; no character assets changed.",
+    "NIN-123-S6 is named Đại Ngọc Rasengan and overrides old generic family; NIN-041-S6 uses large family following data.",
+    "Rasengan element variants share signature cyan pending individual variant visual review; mechanical elements unchanged.",
+    "No projectile is invented for contact-only skills. Real projectile travel is rotated toward actual target.",
+    "Hand placement remains approximate. New variants require runtime visual acceptance."
+  ]
+}

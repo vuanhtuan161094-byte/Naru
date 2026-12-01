@@ -529,35 +529,49 @@ func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale
 	actor_draws+=1
 	return 104.0*scale_value
 
-# R8 isolated pixel pilot. Do not change the character/arena texture filtering.
+# VFX-01: approved R8.1 Rasengan plus two independent raster atlases.
+# The original R8 generator is historical; these sprites are source-art-derived.
 const R8_RASENGAN=preload("res://assets/production/r8/rasengan.png")
-const R8_RASENGAN_SKILLS=["NIN-001-S5"]
-var r8_rasengan_2x:Texture2D
+const VFX01_ODAMA=preload("res://assets/production/r8/odama.png")
+const VFX01_SHURIKEN=preload("res://assets/production/r8/rasenshuriken.png")
+const VFX01_ROUTES={"NIN-001-S5":"rasengan","NIN-001-S6":"rasengan","NIN-041-S2":"rasengan","NIN-093-S2":"rasengan","NIN-093-S4":"rasengan","NIN-006-S7":"rasengan","NIN-020-S5":"rasengan","NIN-111-S2":"rasengan","NIN-111-S5":"rasengan","NIN-111-S6":"rasengan","NIN-123-S5":"rasengan","NIN-041-S3":"odama","NIN-041-S6":"odama","NIN-126-S3":"odama","NIN-123-S6":"odama","NIN-041-S5":"rasenshuriken","NIN-126-S2":"rasenshuriken","NIN-126-S7":"rasenshuriken"}
+var vfx01_expanded:Dictionary={}
 var r8_phase_draws:Dictionary={}
 
 func is_r8_rasengan(id:String)->bool:
-	return id in R8_RASENGAN_SKILLS
+	return VFX01_ROUTES.has(id)
 
-func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:float)->bool:
-	if not is_r8_rasengan(id):return false
+func pixel_rasengan(field:Control,id:String,phase:String,p:Vector2,progress:float,travel_angle:float=0.0)->bool:
+	var family:String=str(VFX01_ROUTES.get(id,""))
+	if family.is_empty():return false
 	var row:int=["charge","travel","impact","residual"].find(phase)
 	if row<0:return false
-	var frame:int=clampi(floori(clampf(progress,0.0,1.0)*10.0),0,9)
-	var cell:int=64
-	var t:Texture2D=R8_RASENGAN
+	var cell:int=64 if family=="rasengan" else 96
+	var counts:Array=[10,10,10,10] if family=="rasengan" else [7,3,3,4]
+	var count:int=int(counts[row])
+	var frame:int=clampi(floori(clampf(progress,0.0,1.0)*count),0,count-1)
+	var t:Texture2D=R8_RASENGAN if family=="rasengan" else VFX01_ODAMA if family=="odama" else VFX01_SHURIKEN
 	if row>=2:
-		# Integer nearest expansion baked once; keep field LINEAR for existing character art.
-		if r8_rasengan_2x==null:
-			var img:Image=R8_RASENGAN.get_image()
-			img.resize(1280,512,Image.INTERPOLATE_NEAREST)
-			r8_rasengan_2x=ImageTexture.create_from_image(img)
-		t=r8_rasengan_2x
-		cell=128
+		# Expand integer pixels once, without changing the existing actor/arena filter.
+		if not vfx01_expanded.has(family):
+			var img:Image=t.get_image()
+			img.resize(img.get_width()*2,img.get_height()*2,Image.INTERPOLATE_NEAREST)
+			vfx01_expanded[family]=ImageTexture.create_from_image(img)
+		t=vfx01_expanded[family]
+		cell*=2
 	var anchor:Vector2=p.round()
 	var extent:Vector2=Vector2(cell,cell)
-	field.draw_texture_rect_region(t,Rect2(anchor-extent*0.5,extent),Rect2(Vector2(frame*cell,row*cell),extent))
-	if not r8_phase_draws.has(phase):print("NARU_R8_RASENGAN_DRAW ",id," ",phase)
-	r8_phase_draws[phase]=int(r8_phase_draws.get(phase,0))+1
+	var region:=Rect2(Vector2(frame*cell,row*cell),extent)
+	if phase=="travel":
+		# Travel is drawn only for an actual simulation projectile; point to its real target.
+		field.draw_set_transform(anchor,travel_angle)
+		field.draw_texture_rect_region(t,Rect2(-extent*0.5,extent),region)
+		field.draw_set_transform(Vector2.ZERO)
+	else:
+		field.draw_texture_rect_region(t,Rect2(anchor-extent*0.5,extent),region)
+	var key:String=id+":"+phase
+	if not r8_phase_draws.has(key):print("NARU_VFX01_DRAW ",family," ",id," ",phase)
+	r8_phase_draws[key]=int(r8_phase_draws.get(key,0))+1
 	effect_draws+=1
 	return true
 

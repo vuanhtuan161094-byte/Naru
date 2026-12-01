@@ -1057,6 +1057,9 @@ func setup_combat_video_profile() -> bool:
 	store.new_game(reg)
 	store.rng.seed=42
 	var video_team=["NIN-001","NIN-002","NIN-003","NIN-004","NIN-016","NIN-070"]
+	if "--vfx01-video" in OS.get_cmdline_user_args():
+		video_team=["NIN-001","NIN-041","NIN-126","NIN-002","NIN-003","NIN-004"]
+		print("NARU_VFX01_VIDEO_TEAM ",video_team)
 	for id in video_team:store.grant(reg,id)
 	for stage_number in range(1,101):store.state.cleared["STG-%03d"%stage_number]=true
 	for id in video_team:
@@ -1721,7 +1724,7 @@ func draw_field() -> void:
 			var progress=clampf(1-float(projectile.remaining)/total,0,1)
 			var at=Vector2(projectile.get("pos",source.pos.lerp(target.pos,progress)))
 			var point=iso(at)-Vector2(0,24)
-			if not art.pixel_rasengan(field,str(projectile.skill.skill_id),"travel",point,progress) and not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
+			if not art.pixel_rasengan(field,str(projectile.skill.skill_id),"travel",point,progress,(iso(target.pos)-iso(source.pos)).angle()) and not art.sheet(field,"vfx/VFX-"+str(projectile.skill.skill_id)+"/travel.png",point,progress,78) and not art.external_sheet(field,art.external_travel_family(str(projectile.skill.skill_id)),point,progress,78):
 				var element_color=CombatFeedback.element_color(str(projectile.skill.get("element","neutral")))
 				if not art.sheet(field,"vfx/families/chakra.png",point,progress,30,element_color):
 					field.draw_circle(point,3.5,element_color)

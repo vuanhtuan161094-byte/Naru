@@ -115,3 +115,6 @@ The 0.28 live-clock trial keeps deterministic results but expands every movement
 
 ## M01-R8 — isolated premium pixel VFX pilot
 - R7 CI 46576259821 completed successfully. Preserve current roster and presentation; no game-wide filter change. R8 introduces an isolated NIN-001-S5 indexed raster atlas and real cast/contact route; other skills unchanged. See art/vfx/M01_R8_PIXEL_PILOT.md. Runtime and owner visual acceptance pending.
+
+## VFX-01 — Rasengan family production
+- Promote approved R8.1 exact atlas to canonical branch and add separate Odama and Rasenshuriken alpha raster assets. 74 source cels total; 18 skill IDs routed; preserve combat rules and characters. Source art cut/pixel normalization, not procedural replacement. Dedicated native 6v6 capture with NIN-001/041/126; phase observations exported. See art/vfx/VFX01_MANIFEST.json. Runtime and visual acceptance pending.
