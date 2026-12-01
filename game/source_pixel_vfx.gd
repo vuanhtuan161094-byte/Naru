@@ -15,6 +15,7 @@ var positions:Callable
 var fraction:float=0.0
 var casts:bool=true
 var projectiles_on:bool=true
+var actor_geometry:Dictionary={}
 
 func load_pack()->bool:
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
@@ -33,13 +34,14 @@ func load_pack()->bool:
 	print("NARU_SOURCE_PIXEL_READY ",CLIPS.size())
 	return true
 
-func present(sim,project:Callable,visual:Callable,subtick:float,show_cast:bool,show_projectiles:bool)->void:
+func present(sim,project:Callable,visual:Callable,subtick:float,show_cast:bool,show_projectiles:bool,geometry:Dictionary={})->void:
 	live_sim=sim
 	projection=project
 	positions=visual
 	fraction=subtick
 	casts=show_cast
 	projectiles_on=show_projectiles
+	actor_geometry=geometry
 	queue_redraw()
 
 func family(id:String)->String:
@@ -52,7 +54,7 @@ func observed(id:String,phase:String)->void:
 	if not seen.has(key):print("NARU_SOURCE_PIXEL_DRAW ",family(id)," ",phase," ",id," tick=",live_sim.ticks)
 	seen[key]=true
 
-func cel(key:String,index:int,at:Vector2,scale_value:float,alpha:float=1.0,angle:float=0.0)->void:
+func cel(key:String,index:int,at:Vector2,scale_value:float,alpha:float=1.0,angle:float=0.0,flip:bool=false)->void:
 	if alpha<=0.01:return
 	var m:Dictionary=meta[key]
 	if index<0 or index>=int(m.frames):return
@@ -60,9 +62,20 @@ func cel(key:String,index:int,at:Vector2,scale_value:float,alpha:float=1.0,angle
 	var cols:int=int(m.columns)
 	var anchor:Vector2=Vector2(float(m.anchor[0]),float(m.anchor[1]))
 	var src:=Rect2(Vector2((index%cols)*cell,floori(float(index)/float(cols))*cell),Vector2.ONE*cell)
-	draw_set_transform(at.round(),angle)
+	draw_set_transform(at.round(),angle,Vector2(-1.0 if flip else 1.0,1.0))
 	draw_texture_rect_region(textures[key],Rect2(-anchor*scale_value,Vector2.ONE*cell*scale_value),src,Color(1,1,1,alpha))
 	draw_set_transform(Vector2.ZERO)
+
+func hand_charge(a:Dictionary,foot:Vector2,d:Vector2,p:float,scale_value:float,alpha:float=1.0)->void:
+	var geo:Dictionary=actor_geometry.get(int(a.uid),{})
+	var height:float=float(geo.get("height",80.0))
+	var sign_x:float=-1.0 if d.x<0.0 else 1.0
+	var hand:Vector2=foot+Vector2(sign_x*height*0.25,-height*0.48)
+	# Source charge-up has a foot-relative pivot, with the actual core around (+15,-24).
+	# Align that core to the estimated hand, mirror only the VFX, never the actor.
+	var pivot:Vector2=hand-Vector2(sign_x*15.0,-24.0)*scale_value
+	var last:int=clampi(int(meta.charge.contact)-1,1,int(meta.charge.frames)-1)
+	cel("charge",roundi(p*float(last)),pivot,scale_value,alpha,0.0,sign_x<0.0)
 
 func direction_at(ev:Dictionary)->Vector2:
 	for j in range(live_sim.animation_events.size()-1,-1,-1):
@@ -90,17 +103,16 @@ func _draw()->void:
 			var aim:Vector2=projection.call(Vector2(a.pending.get("aim",a.pos)))
 			var d:Vector2=(aim-foot).normalized()
 			if d.length_squared()<0.01:d=Vector2.RIGHT
-			var end:int=clampi(int(meta.charge.contact)-1,1,int(meta.charge.frames)-1)
 			if id==KIRIN:
 				# Cloud has its own authored lightning loop. Use the early cloud cels
 				# during casting and reserve the full strike for actual contact.
 				var cloud_end:int=mini(24,int(meta.storm.frames)-1)
-				cel("storm",roundi(p*float(cloud_end)),aim,1.0,0.9)
-				cel("charge",roundi(p*float(end)),foot+d*12.0,0.58,0.80)
+				cel("storm",roundi(p*float(cloud_end)),aim,1.12,0.95)
+				hand_charge(a,foot,d,p,0.75,0.90)
 			elif id==RAIKIRI:
-				cel("charge",roundi(p*float(end)),foot+d*16.0,0.93)
+				hand_charge(a,foot,d,p,1.06)
 			else:
-				cel("charge",roundi(p*float(end)),foot+d*12.0,0.78)
+				hand_charge(a,foot,d,p,0.94)
 			observed(id,"charge")
 	if projectiles_on:
 		for raw in live_sim.projectiles:
@@ -114,12 +126,28 @@ func _draw()->void:
 			cel("travel",posmod(floori(now*1.5),int(meta.travel.frames)),at,0.68,0.95)
 			observed(id,"travel")
 	if not casts:return
+	# Directional release follows the actual engine release, independent of hit/miss.
+	# It must never add contact damage or move the actor.
+	for raw in live_sim.animation_events:
+		var ev:Dictionary=raw
+		if str(ev.phase)!="release" or str(ev.skill_id)!=RAIKIRI:continue
+		var release_age:float=(now-float(ev.tick))*0.05
+		if release_age<0.0 or release_age>=0.26:continue
+		var start:Vector2=projection.call(Vector2(ev.foot))-Vector2(0,30)
+		var end_at:Vector2=projection.call(Vector2(ev.point))-Vector2(0,30)
+		var v:Vector2=end_at-start
+		if v.length_squared()<0.01:continue
+		# Source thrust is directed right with native pivot below the blade.
+		var size_value:float=clampf(v.length()/100.0,0.55,1.15)
+		cel("thrust",int(meta.thrust.contact)+floori(release_age*48.0),start+Vector2(0,18),size_value,1.0-smoothstep(0.10,0.26,release_age),v.angle())
+		observed(RAIKIRI,"release")
 	var contacts:Array=[]
 	for raw in live_sim.art_events:
 		var e:Dictionary=raw
 		var age:float=(now-float(e.tick))*0.05
 		if age>=0.0 and age<0.78 and str(e.kind)=="contact" and str(e.skill) in IDS:contacts.append(e)
 	var drawn:Dictionary={}
+	var strike_centers:Array[Dictionary]=[]
 	for raw in live_sim.art_events:
 		var e:Dictionary=raw
 		var id:String=str(e.skill)
@@ -144,18 +172,27 @@ func _draw()->void:
 		if id==KIRIN:
 			# Target-anchored vertical source; no additional target or damage.
 			# The source peak is aligned to confirmed contact, not the cast.
-			var strike_start:int=maxi(0,int(meta.strike.peak)-2)
-			cel("strike",strike_start+floori(age*40.0),foot,1.20,1.0-smoothstep(0.45,0.77,age))
-			cel("shock",int(meta.shock.contact)+floori(age*42.0),foot,1.0,0.82*(1.0-smoothstep(0.25,0.75,age)))
-			cel("hit",floori(age*54.0),body,1.1,0.75*(1.0-smoothstep(0.10,0.30,age)))
+			var near_strike:bool=false
+			for previous in strike_centers:
+				if absi(int(previous.tick)-int(e.tick))<=2 and Vector2(previous.pos).distance_to(foot)<135.0:
+					near_strike=true
+					break
+			if not near_strike:
+				strike_centers.append({"tick":int(e.tick),"pos":foot})
+				var strike_start:int=maxi(0,int(meta.strike.peak)-2)
+				# Leave headroom inside the battlefield and keep the actor readable.
+				var strike_scale:float=clampf((foot.y-12.0)/230.0,0.62,1.10)
+				cel("strike",strike_start+floori(age*40.0),foot,strike_scale,1.0-smoothstep(0.35,0.68,age))
+				cel("shock",int(meta.shock.contact)+floori(age*42.0),foot,0.85,0.78*(1.0-smoothstep(0.22,0.70,age)))
+			# Secondary hit targets get small contact sparks, not cloned full columns.
+			cel("hit",floori(age*54.0),body,0.82,0.80*(1.0-smoothstep(0.10,0.27,age)))
 		elif id==RAIKIRI:
 			# Directional authored thrust, not a simulated extra dash.
-			cel("thrust",floori(age*48.0),body-d*38.0,0.92,1.0-smoothstep(0.14,0.35,age),d.angle())
 			cel("zap",floori(age*42.0),body,1.18,1.0-smoothstep(0.27,0.68,age),d.angle())
 			cel("hit",floori(age*54.0),body+d*4.0,1.04,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
 			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.78,0.65*(1.0-smoothstep(0.25,0.73,age)))
 		else:
-			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.63,0.72*(1.0-smoothstep(0.25,0.73,age)))
-			cel("zap",floori(age*42.0),body,1.02,1.0-smoothstep(0.30,0.69,age),d.angle())
+			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.56,0.60*(1.0-smoothstep(0.20,0.60,age)))
+			cel("zap",floori(age*42.0),body,1.10,1.0-smoothstep(0.24,0.58,age),d.angle())
 			cel("hit",floori(age*54.0),body+d*4.0,0.94,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
 		observed(id,"contact")

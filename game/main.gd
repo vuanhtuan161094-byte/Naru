@@ -1065,7 +1065,7 @@ func setup_combat_video_profile() -> bool:
 		video_team=["NIN-001","NIN-041","NIN-126","NIN-002","NIN-003","NIN-004"]
 		print("NARU_VFX01_VIDEO_TEAM ",video_team)
 	if "--vfx02-video" in OS.get_cmdline_user_args():
-		video_team=["NIN-002","NIN-004","NIN-042","NIN-001","NIN-041","NIN-126"]
+		video_team=["NIN-004","NIN-002","NIN-042","NIN-003","NIN-016","NIN-010"]
 		print("NARU_VFX02_VIDEO_TEAM ",video_team)
 	for id in video_team:store.grant(reg,id)
 	for stage_number in range(1,101):store.state.cleared["STG-%03d"%stage_number]=true
@@ -1671,6 +1671,7 @@ func draw_field() -> void:
 	var fallback_labels:Array[Dictionary]=[]
 	var actor_label_obstacles:Array[Dictionary]=[]
 	var vital_bars:Array[Dictionary]=[]
+	var source_fx_geometry:Dictionary={}
 	var recent_release:Dictionary={}
 	for e in sim.animation_events:
 		if str(e.phase)=="release" and sim.ticks-int(e.tick)<=4 and sim.ticks>=int(e.tick):
@@ -1720,6 +1721,7 @@ func draw_field() -> void:
 				vfx_review_actor_seen[record]=true
 				print("NARU_VFX_ACTOR ",record," tick=",sim.ticks)
 		var missing_sprite=sprite_top<=0
+		if not missing_sprite:source_fx_geometry[int(a.uid)]={"height":sprite_top}
 		if missing_sprite:
 			# Original generic geometric DEV actor, not an approved ninja sprite.
 			field.draw_set_transform(p,0,Vector2.ONE*visual_scale)
@@ -1757,7 +1759,7 @@ func draw_field() -> void:
 	# Text uses real sprite and bar rectangles, even with optional VFX disabled.
 	art.combat_text(field,sim,iso,actor_label_obstacles,bar_obstacles)
 	if is_instance_valid(source_pixel_vfx):
-		source_pixel_vfx.present(sim,iso,battle_visual_pos,clampf(accumulator/0.05,0.0,0.999),bool(store.state.get("settings",{}).get("cutin",true)),bool(store.state.get("settings",{}).get("projectiles",true)))
+		source_pixel_vfx.present(sim,iso,battle_visual_pos,clampf(accumulator/0.05,0.0,0.999),bool(store.state.get("settings",{}).get("cutin",true)),bool(store.state.get("settings",{}).get("projectiles",true)),source_fx_geometry)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
 	# Skill strips are in the HUD; do not obscure the battlefield with cooldown grids.
 
@@ -1779,10 +1781,20 @@ func _process(delta: float) -> void:
 		print("NARU_PRIVATE_TRACE tick=",sim.ticks," actors=",sim.primary_alive(0).size()+sim.primary_alive(1).size()," draws=",art.actor_draws," fallback=",art.fallback_draws," clone=",art.clone_draws," summon=",art.summon_draws," directional_pose=",art.directional_pose_draws)
 		print("NARU_SASUKE_CLIP_DRAWS ",art.character_clip_draws("NIN-002"))
 		print("NARU_E3_MOTION ",sim.e3_metrics)
+	if "--vfx02-video" in OS.get_cmdline_user_args():
+		for e in sim.art_events:
+			if not str(e.skill) in VFX_REVIEW_IDS or not str(e.kind) in ["interrupt","miss","release","contact"]:continue
+			var trace:String="%s %s %d %s"%[str(e.skill),str(e.kind),int(e.tick),str(e.pos)]
+			if vfx_review_actor_seen.has(trace):continue
+			vfx_review_actor_seen[trace]=true
+			print("NARU_VFX_EVENT ",trace)
 	if "--combat-video" in OS.get_cmdline_user_args() and sim.ticks>=60 and sim.ticks%40==0 and last_video_ult_tick!=sim.ticks:
 		last_video_ult_tick=sim.ticks
 		# Stagger actual manual requests so the sample does not queue every ultimate simultaneously.
 		var index=posmod(floori(float(sim.ticks)/40.0),6)
+		if "--vfx02-video" in OS.get_cmdline_user_args():
+			# Review requests only. Kakashi first, then the two Sasuke versions.
+			index=posmod(floori(float(sim.ticks)/40.0)-2,3)
 		if index<sim.actors.size():sim.ultimate(index)
 	if not paused:
 		accumulator+=minf(delta,0.25)*battle_speed*BATTLE_TEMPO

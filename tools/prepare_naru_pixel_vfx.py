@@ -1,7 +1,7 @@
 """Source-authored pixel VFX. Port of TND 8c33bb5 preparation and palette."""
 import hashlib,json,math,pathlib,re,sys,time,urllib.request
 from io import BytesIO
-from PIL import Image,ImageDraw
+from PIL import Image,ImageDraw,ImageFilter,ImageChops
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'art'/'external'))
 from convert_reuse import BASE,rects,get
@@ -57,6 +57,16 @@ def build(name,stem):
         dx=anchor[0]-x;dy=anchor[1]-y
         assert min(dx,dy)>=0 and dx+im.width<=cell and dy+im.height<=cell,(stem,i,'clip')
         cel=Image.new('RGBA',(cell,cell));cel.paste(im,(dx,dy))
+        if name in ('charge','zap','hit','thrust','strike'):
+            # Discrete 1-2 source-pixel outline derived only from original alpha.
+            # Retain the original authored pixels; no interpolation or new geometry.
+            a=cel.getchannel('A')
+            strong=a.point(lambda v: 255 if v>=118 else 0)
+            outer=strong.filter(ImageFilter.MaxFilter(5)).point(lambda v: round(v*.64))
+            inner=strong.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v*.84))
+            rim=Image.new('RGBA',cel.size,(22,28,67,0));rim.putalpha(outer)
+            blue=Image.new('RGBA',cel.size,(39,75,218,0));blue.putalpha(inner)
+            rim.alpha_composite(blue);rim.alpha_composite(cel);cel=rim
         if cel.getbbox():nonblank+=1
         distinct.add(sha(cel.tobytes()));atlas.paste(cel,((i%cols)*cell,(i//cols)*cell));cels.append(cel)
     assert nonblank>5 and len(distinct)>5,(stem,nonblank,len(distinct))
