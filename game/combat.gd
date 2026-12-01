@@ -32,7 +32,9 @@ var last_progress_tick=0
 var deadlock=false
 # M01 pacing candidate. Real encounters opt in via setup; direct legacy contract fixtures retain their original clocks.
 var use_product_pacing=false
-var pacing_hp_factor:float=2.0
+# Zero selects the encounter profile; benchmark callers may explicitly override.
+var pacing_hp_factor:float=0.0
+var pacing_profile:String="normal"
 var auto_player_ultimate=false
 var player_ultimate_overrides:Dictionary={}
 func player_ultimate_auto(actor:Dictionary)->bool:
@@ -109,6 +111,7 @@ var missed_casts=0
 func setup(reg,save,stage: Dictionary,seed_value: int,pacing:bool=true) -> void:
 	registry=reg
 	use_product_pacing=pacing
+	pacing_profile="capture" if stage.has("beast_id") else "boss" if stage.get("boss_id")!=null else "intro" if str(stage.get("id","")).begins_with("STG-") and int(str(stage.id).right(3))<=10 else "normal"
 	use_passives=bool(save.get("settings",{}).get("passives_dev",false))
 	use_passive_pilot=use_passives and bool(save.get("settings",{}).get("passive_pilot_dev",false))
 	use_passive_mixed=use_passive_pilot and bool(save.get("settings",{}).get("passive_mixed_dev",true))
@@ -154,7 +157,9 @@ func add_actor(id: String,side: int,level: int,quality: int,permanent: Dictionar
 	var gear_stats=snapshot.gear
 	var all_stats=snapshot.stats
 	# Apply durability before Passive.attach, so every passive refresh preserves the base.
-	if use_product_pacing:all_stats.hp=float(all_stats.hp)*pacing_hp_factor
+	if use_product_pacing:
+		var profile_hp=1.8 if pacing_profile=="intro" else 1.65 if pacing_profile=="boss" else 1.5 if pacing_profile=="capture" else 2.0
+		all_stats.hp=float(all_stats.hp)*(pacing_hp_factor if pacing_hp_factor>0.0 else profile_hp)
 	var hp=float(all_stats.hp)*mult
 	next_uid+=1
 	actors.append({"uid":next_uid,"summon":false,"owner":0,"ttl":0.0,"statuses":{},"immune":0.0,"counter":{},"stance":{},"element":str(n.chakra_elements[0]) if not n.chakra_elements.is_empty() else "neutral","last_element":"","element_tick":-1000,"reaction_tick":-1000,"id":id,"side":side,"hp":hp,"max_hp":hp,"patk":float(all_stats.patk)*mult,"natk":float(all_stats.natk)*mult,"armor":all_stats.armor,"nres":all_stats.nres,"chakra":0.0,"max_chakra":all_stats.chakra_max,"regen":all_stats.chakra_regen,"deployment_slot":slot,"pos":Formation.spawn(side,slot,map_width,map_height,float(registry.combat_v3.deployment.rank_spacing),float(registry.combat_v3.deployment.lane_spacing)),"cooldowns":{},"busy":0.0,"stun":0.0,"shield":0.0,"shield_time":0.0,"shield_sources":{},"skills":n.skills.duplicate()+progress.get("unlocked_skills",[]),"skill_levels":progress.get("skill_levels",{}).duplicate(true),"gear_stats":gear_stats,"stats":all_stats,"forms":progress.get("forms",[]).duplicate(),"active_form":{},"form_cooldowns":{},"contract":progress.get("summon_contract",""),"contract_level":int(progress.get("contract_level",0)),"contract_cd":0.0,"last":"","quality":quality,"realm":int(progress.get("realm",floori(float(level-1)/20.0))),"pending":{},"cast_left":0.0})
@@ -257,7 +262,7 @@ func rating(a: Dictionary,key: String) -> float:
 
 func effective_skill(a: Dictionary,id: String) -> Dictionary:
 	var base=skill_definition(id)
-	if a.summon:return product_skill_timing(base.duplicate(true)) if use_product_pacing else base
+	if a.summon:return product_skill_timing(base.duplicate(true),base) if use_product_pacing else base
 	var p=a.skill_levels.get(id,{"level":1,"grade":1,"branch":""})
 	var s=base.duplicate(true)
 	s.chakra=maxf(0.0,float(s.chakra)*(1.0-rating(a,"chakra_efficiency")))
@@ -304,22 +309,40 @@ func effective_skill(a: Dictionary,id: String) -> Dictionary:
 	Passive.modify_skill(self,a,s)
 	if use_depth and float(s.chakra)>0:s.chakra=maxf(1.0,ceilf(float(s.chakra)*100.0-0.0000001)/100.0)
 	if use_depth and registry.depth_ultimates.has(id):s.kind="ultimate"
-	return product_skill_timing(s) if use_product_pacing else s
+	return product_skill_timing(s,base) if use_product_pacing else s
 
-func product_skill_timing(s:Dictionary)->Dictionary:
-	# Preserve authored skill-specific timings and speed/CDR modifiers; add perceptible wind-up and recovery.
-	# All values are actual game seconds. No forced minimum battle duration.
+func product_skill_timing(s:Dictionary,base:Dictionary)->Dictionary:
+	# Apply the original stat/depth/passive speed ratio to the NEW authored windup.
+	# Floors cap extreme endgame reductions without making cast-speed equipment useless.
+	var speed_ratio=clampf(float(s.cast_s)/maxf(0.05,float(base.get("cast_s",s.cast_s))),0.48,1.60)
+	var mechanic=str(s.get("p2",{}).get("effect",{}).get("type",""))
+	var shape=str(s.get("shape","single"))
+	var physical=str(s.get("damage_type",""))=="physical"
+	var complex=shape in ["zone_target","circle_ground","wall","summon"] or mechanic in ["summon","wall","zone_damage","zone_drain","activate_form","directional_shield","ritual","seal","heal_pulse","area_damage","ground_damage"]
+	var windup:float
+	var floor_s:float
+	var recovery:float
+	var profile:String
 	match str(s.kind):
 		"basic":
-			s.cast_s=maxf(0.32,float(s.cast_s)*1.55)
-			s.recovery_s=maxf(0.58,float(s.get("recovery_s",0.0))*1.35)
+			profile="basic";windup=maxf(0.48,float(base.cast_s)*1.7);floor_s=0.32;recovery=0.60
 			s.cooldown_s=maxf(1.55,float(s.cooldown_s)*1.5)
 		"ultimate":
-			s.cast_s=maxf(1.05,float(s.cast_s)*1.3)
-			s.recovery_s=maxf(0.85,float(s.get("recovery_s",0.0))*1.2)
+			profile="ultimate";windup=maxf(1.9 if physical else 2.45 if complex else 2.05,float(base.cast_s)*1.55)
+			floor_s=1.25 if physical else 1.45;recovery=1.05
 		_:
-			s.cast_s=maxf(0.55,float(s.cast_s)*1.4)
-			s.recovery_s=maxf(0.62,float(s.get("recovery_s",0.0))*1.3)
+			if physical:
+				profile="physical";windup=maxf(0.72,float(base.cast_s)*1.35);floor_s=0.48;recovery=0.62
+			elif complex:
+				profile="complex";windup=maxf(1.65,float(base.cast_s)*1.55);floor_s=0.95;recovery=0.80
+			else:
+				profile="ninjutsu";windup=maxf(1.18,float(base.cast_s)*1.5);floor_s=0.70;recovery=0.72
+	s.cast_s=maxf(floor_s,windup*speed_ratio)
+	s.recovery_s=maxf(recovery,float(s.get("recovery_s",0.0))*1.2)
+	s["pacing_profile"]=profile
+	s["windup_floor_s"]=floor_s
+	# Presentation cue, not a claim that every canon technique requires hand seals.
+	s["preparation_label"]="Vào thế" if physical or profile=="basic" else "Tụ lực" if str(s.element)=="neutral" and not complex else "Kết ấn"
 	return s
 
 func utility(a: Dictionary,s: Dictionary,b: Dictionary) -> float:
@@ -409,19 +432,20 @@ func apply_status(a: Dictionary,b: Dictionary,e: Dictionary) -> bool:
 	if not registry.status_catalog.has(id):return false
 	var rule=registry.status_catalog[id]
 	if rule.hard_control and (b.immune>0 or has_status(b,"control_immunity")):
-		art_event("immune",b.pos,0.0,id)
-		art_event("resist",b.pos,0.0,id)
+		art_event("immune",b.pos,0.0,id,{"target_uid":int(b.uid)})
+		# Retain the legacy resist receipt for contract tests, but don't display it twice.
+		art_event("resist",b.pos,0.0,id,{"target_uid":int(b.uid),"silent_feedback":true})
 		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" miễn nhiễm "+str(rule.get("name_vi","hiệu ứng")))
 		return false
 	var chance=Formula.status_chance(registry,a,b,id,rule,e)
 	if rng.randf()>=chance:
-		art_event("seal_resist" if id=="chakra_lock" or bool(rule.get("seal",false)) else "resist",b.pos,0.0,id)
+		art_event("seal_resist" if id=="chakra_lock" or bool(rule.get("seal",false)) else "resist",b.pos,0.0,id,{"target_uid":int(b.uid)})
 		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+(" kháng phong ấn" if id=="chakra_lock" or bool(rule.get("seal",false)) else " kháng ")+str(rule.get("name_vi","hiệu ứng")))
 		return false
 	var chain_count=int(b.get("cc_chain_count",0)) if float(b.get("cc_chain_remaining",0.0))>0.0 else 0
 	var duration=Formula.status_duration(registry,a,b,id,rule,e,chain_count)
 	if duration<=0.0:
-		art_event("seal_resist" if id=="chakra_lock" or bool(rule.get("seal",false)) else "resist",b.pos,0.0,id)
+		art_event("seal_resist" if id=="chakra_lock" or bool(rule.get("seal",false)) else "resist",b.pos,0.0,id,{"target_uid":int(b.uid)})
 		return false
 	var key=id+":"+str(a.uid) if rule.stack=="per_source" else id
 	if e.has("fixed_dot_total_coefficient"):key=id+":"+str(a.uid)+":"+str(e.get("fixed_dot_skill",""))
@@ -440,7 +464,7 @@ func apply_status(a: Dictionary,b: Dictionary,e: Dictionary) -> bool:
 	if rule.stack=="max" and b.statuses.has(key):
 		duration=maxf(duration,float(b.statuses[key].remaining))
 		mag=maxf(mag,float(b.statuses[key].magnitude))
-	b.statuses[key]={"id":id,"source":a.uid,"remaining":duration,"magnitude":mag,"dot":float(e.get("tick_coefficient",0.0))*float(a.natk)*form_multiplier(a,"natk")*Formula.dot_multiplier(registry,a,b),"next_tick":1.0}
+	b.statuses[key]={"id":id,"source":a.uid,"remaining":duration,"magnitude":mag,"dot":float(e.get("tick_coefficient",0.0))*float(a.natk)*form_multiplier(a,"natk")*Formula.dot_multiplier(registry,a,b),"next_tick":1.0,"feedback_element":str(e.get("feedback_element","fire" if id=="burn" else "poison" if id=="poison" else "neutral")),"feedback_skill":str(e.get("feedback_skill",""))}
 	if e.has("fixed_dot_total_coefficient"):
 		var count=maxi(1,ceili(duration))
 		var total=maxi(0,roundi(float(e.fixed_dot_total_coefficient)*float(a.natk)*form_multiplier(a,"natk")*Formula.dot_multiplier(registry,a,b)))
@@ -450,14 +474,18 @@ func apply_status(a: Dictionary,b: Dictionary,e: Dictionary) -> bool:
 	if rule.hard_control:
 		b.cc_chain_count=mini(6,chain_count+1)
 		b.cc_chain_remaining=8.0
-	art_event("status_applied",b.pos,0,id)
+	art_event("status_applied",b.pos,0,id,{"target_uid":int(b.uid)})
 	if id=="chakra_lock":
 		art_event("seal",b.pos,mag,id)
 		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" bị phong tỏa chakra")
 	return true
 
-func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_skill: Dictionary={}) -> void:
-	if a.side!=b.side and int(b.get("teleport_safe_until",0))>ticks:return
+func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_skill: Dictionary={},critical:bool=false,is_dot:bool=false) -> void:
+	var skill_id=str(source_skill.get("skill_id",""))
+	var feedback={"target_uid":int(b.uid),"element":str(source_skill.get("element","neutral")),"critical":critical,"dot":is_dot}
+	if a.side!=b.side and int(b.get("teleport_safe_until",0))>ticks:
+		art_event("immune",b.pos,0.0,skill_id,feedback)
+		return
 	if b.has("p2_arc") and int(b.p2_arc.expires)>ticks and b.p2_arc.hp>0 and a.uid!=b.uid:
 		var facing=Vector2(b.p2_arc.facing)
 		var incoming=(Vector2(a.pos)-Vector2(b.pos)).normalized()
@@ -465,11 +493,12 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 			var absorbed=minf(dmg,float(b.p2_arc.hp))
 			b.p2_arc.hp=float(b.p2_arc.hp)-absorbed
 			credit(b,"absorbed",absorbed)
+			if absorbed>0:art_event("shield_absorb",b.pos,absorbed,skill_id,feedback)
 			dmg-=absorbed
 	if dmg<=0:return
 	if allow_counter and a.side!=b.side and b.has("p2_evade") and int(b.p2_evade.expires)>ticks and int(b.p2_evade.left)>0:
 		b.p2_evade.left=int(b.p2_evade.left)-1
-		art_event("miss",b.pos)
+		art_event("evasion",b.pos,0.0,skill_id,feedback)
 		if b.p2_evade.get("decoy_counter",false) and not b.counter.is_empty():
 			var response=b.counter
 			b.counter={}
@@ -479,8 +508,9 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 		return
 	if allow_counter and a.side!=b.side and rng.randf()<Formula.block_chance(registry,a,b):
 		var reduction=Formula.block_reduction(registry,a,b)
+		var blocked_by_guard=dmg*reduction
 		dmg*=1.0-reduction
-		art_event("block",b.pos,dmg*reduction)
+		art_event("block",b.pos,blocked_by_guard,skill_id,feedback)
 		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" đỡ đòn")
 	dmg*=1.0-Formula.damage_reduction(registry,a,b)
 	if use_passives:dmg*=1.0-clampf(float(b.get("passive_mods",{}).get("damage_reduction",0)),0,0.10)
@@ -489,7 +519,7 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 	var blocked=shield_damage/(1.0+shield_break)
 	if shield_damage>0:
 		credit(b,"absorbed",shield_damage)
-		art_event("shield_absorb",b.pos,shield_damage)
+		art_event("shield_absorb",b.pos,shield_damage,skill_id,feedback)
 		log.append(actor_name(str(b.id),bool(b.get("summon",false)))+" khiên hấp thụ %.0f" % shield_damage)
 	var remaining=shield_damage
 	for key in b.shield_sources.keys():
@@ -521,12 +551,14 @@ func hit(a: Dictionary,b: Dictionary,dmg: float,allow_counter: bool=true,source_
 		if b.hp<=0:
 			b.fall_started=ticks
 			animation_event(b,"fall",source_skill,a)
-		art_event("damage",b.pos,old-b.hp)
+		art_event("damage",b.pos,old-b.hp,skill_id,feedback)
 		last_progress_tick=ticks
 		if a.side!=b.side:award_action(b,"vitality")
 		if a.uid!=b.uid:
 			var leech=(old-b.hp)*rating(a,"lifesteal")*Formula.received_healing_multiplier(registry,a,magnitude(a,"antiheal"))
+			var before_leech=float(a.hp)
 			a.hp=minf(float(a.max_hp),float(a.hp)+leech)
+			if float(a.hp)>before_leech+0.01:art_event("lifesteal",a.pos,float(a.hp)-before_leech,skill_id,{"target_uid":int(a.uid)})
 	if allow_counter and b.hp>0 and b.side!=a.side and a.hp>0 and not hard_block(b):
 		if not b.counter.is_empty():
 			var counter=b.counter
@@ -655,7 +687,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 							var drain=minf(float(target.chakra),float(s.chakra)*rating(a,"chakra_drain")*(1.0-rating(target,"chakra_drain_resist")))
 							var taken=-cp_adjust(target,-drain,"hostile_drain")
 							if taken>0.01:
-								art_event("chakra_absorb",target.pos,taken,str(s.skill_id))
+								art_event("chakra_absorb",target.pos,taken,str(s.skill_id),{"target_uid":int(target.uid)})
 								log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" mất %.1f chakra" % taken)
 							if use_depth:refund_parent_cp(a,s,taken*rating(a,"chakra_conversion"),"conversion")
 							else:cp_adjust(a,taken*rating(a,"chakra_conversion"),"conversion")
@@ -663,9 +695,9 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 						var crit_chance=Formula.critical_chance(registry,a,target,physical) if e.damage_type!="genjutsu" else 0.0
 						var crit=1.5+rating(a,"crit_damage") if rng.randf()<crit_chance else 1.0
 						var packet=Formula.direct_damage(registry,a,target,{"attack":attack,"coefficient":float(e.coefficient),"defense":defense,"physical":physical,"damage_type":str(e.damage_type),"element":str(s.element),"realm_factor":realm_factor,"reaction_factor":reaction_factor,"environment_factor":environment_factor,"critical_multiplier":crit})
-						hit(a,target,float(packet.amount),true,s)
-						if crit>1.0:
-							art_event("critical",target.pos,float(packet.amount),str(s.skill_id))
+						hit(a,target,float(packet.amount),true,s,crit>1.0)
+						if crit>1.0 and before_hp-float(target.hp)>0.01:
+							art_event("critical",target.pos,before_hp-float(target.hp),str(s.skill_id),{"target_uid":int(target.uid),"element":str(s.element)})
 							log.append("Chí mạng • "+skill_name(s.skill_id))
 						if before_hp-float(target.hp)>0.01 and target.side!=a.side:
 							confirm_form_effect(a,s,"damage")
@@ -680,9 +712,10 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 								else:Passive.queue(self,a,target,s,"kill_confirmed")
 								if crit>1.0:Passive.queue(self,a,target,s,"critical_hit_confirmed")
 								Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
-						else:
-							art_event("evasion",target.pos,0.0,str(s.skill_id))
-							log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" né tránh "+skill_name(s.skill_id))
+					else:
+						# Accuracy roll failed. Absorption, invulnerability and shields are not evasion.
+						art_event("evasion",target.pos,0.0,str(s.skill_id),{"target_uid":int(target.uid),"element":str(s.element)})
+						log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" né tránh "+skill_name(s.skill_id))
 				"heal":
 					var before_hp=float(target.hp)
 					target.hp=minf(float(target.max_hp),float(target.hp)+float(a.natk)*form_multiplier(a,"natk")*float(e.coefficient)*Formula.healing_multiplier(registry,a,target,magnitude(target,"antiheal")))
@@ -692,7 +725,7 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 						award_action(a,"spirit")
 						record_typed_passives(a,s,"coefficient","heal")
 						credit(a,"heal",float(target.hp)-before_hp)
-						art_event("heal",target.pos,float(target.hp)-before_hp)
+						art_event("heal",target.pos,float(target.hp)-before_hp,str(s.skill_id),{"target_uid":int(target.uid),"element":str(s.element)})
 						log.append(actor_name(str(target.id),bool(target.get("summon",false)))+" hồi %.0f HP" % (float(target.hp)-before_hp))
 						Passive.queue(self,a,target,s,"heal_confirmed")
 						Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
@@ -705,7 +738,10 @@ func release(a: Dictionary,s: Dictionary,b: Dictionary,locked_targets: Array=[])
 						Passive.queue(self,a,target,s,"contact_or_effect_confirmed")
 				"apply_status":
 					var before_status=target.statuses.duplicate(true)
-					apply_status(a,target,e)
+					var status_effect=e.duplicate(true)
+					status_effect["feedback_element"]=str(s.element)
+					status_effect["feedback_skill"]=str(s.skill_id)
+					apply_status(a,target,status_effect)
 					if before_status!=target.statuses:
 						confirm_form_effect(a,s,"status")
 						if target.side!=a.side:combo_record(a,s,"contact_or_effect_confirmed",target,target.pos)
@@ -860,13 +896,13 @@ func update_status(a: Dictionary,dt: float) -> void:
 				if source.is_empty() or source.hp<=0 or a.hp<=0:break
 				budget.done=int(budget.done)+1
 				var portion=int(budget.unit) if int(budget.done)<int(budget.count) else int(budget.total)-int(budget.unit)*(int(budget.count)-1)
-				hit(source,a,float(portion),false)
+				hit(source,a,float(portion),false,{"skill_id":st.get("feedback_skill",""),"element":st.get("feedback_element","neutral")},false,true)
 		elif st.dot>0:
 			st.next_tick=float(st.next_tick)-dt
 			if st.next_tick<=0:
 				st.next_tick=1.0
 				var source=actor_by_uid(int(st.get("source",0)))
-				hit(a if source.is_empty() else source,a,float(st.dot),false)
+				hit(a if source.is_empty() else source,a,float(st.dot),false,{"skill_id":st.get("feedback_skill",""),"element":st.get("feedback_element","neutral")},false,true)
 		if st.remaining<=0:
 			if registry.status_catalog[st.id].hard_control:a.immune=2.0
 			a.statuses.erase(key)
@@ -1249,8 +1285,10 @@ func award_action(a: Dictionary,stat: String) -> void:
 	if not action_stats.has(a.id):action_stats[a.id]={}
 	action_stats[a.id][stat]=int(action_stats[a.id].get(stat,0))+1
 
-func art_event(kind: String,pos: Vector2,amount: float=0.0,skill: String="") -> void:
-	art_events.append({"kind":kind,"pos":pos,"amount":amount,"skill":skill,"tick":ticks})
+func art_event(kind: String,pos: Vector2,amount: float=0.0,skill: String="",feedback:Dictionary={}) -> void:
+	var event={"kind":kind,"pos":pos,"amount":amount,"skill":skill,"tick":ticks}
+	event.merge(feedback,false)
+	art_events.append(event)
 	if art_events.size()>128:art_events.pop_front()
 
 func move_actor(a: Dictionary,destination: Vector2,distance: float) -> void:

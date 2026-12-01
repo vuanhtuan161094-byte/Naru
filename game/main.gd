@@ -17,6 +17,7 @@ var selected_stage="STG-001"
 var clock_accumulator=0.0
 var web_qa=false
 const ReviewArt=preload("res://game/review_art.gd")
+const CombatFeedback=preload("res://game/combat_feedback.gd")
 var art=ReviewArt.new()
 const VillageMap=preload("res://game/village_map_r11.gd")
 var village_map=VillageMap.new()
@@ -1703,6 +1704,8 @@ func draw_field() -> void:
 				field.draw_circle(point,3.5,Color("#ffcf84"))
 	if bool(store.state.get("settings",{}).get("cutin",true)):art.effects(field,sim,iso)
 	draw_vital_bars(vital_bars,actor_label_obstacles)
+	# Text remains readable even when optional VFX are disabled.
+	art.combat_text(field,sim,iso)
 	# Keep the battlefield clear by default. Full skill timers remain in the allied cards and detail mode.
 	# Skill strips are in the HUD; do not obscure the battlefield with cooldown grids.
 
@@ -1748,20 +1751,24 @@ func _process(delta: float) -> void:
 	refresh_actor_skill_hud()
 	for side in [0,1]:
 		var headline=""
-		var chosen_tick=-1
 		var chosen_ultimate=false
-		for e in sim.animation_events:
-			if sim.ticks-int(e.tick)>24 or str(e.phase)!="cast":continue
-			var actor=sim.actor_by_uid(int(e.actor_uid))
-			if actor.is_empty() or int(actor.side)!=side or not reg.skills.has(e.skill_id):continue
-			var sk=sim.effective_skill(actor,str(e.skill_id))
+		var chosen_left=-1.0
+		var chosen_element="neutral"
+		for actor in sim.actors:
+			if actor.hp<=0 or int(actor.side)!=side or actor.pending.is_empty():continue
+			var sk:Dictionary=actor.pending.skill
+			if str(sk.kind)=="basic":continue
 			var ultimate=str(sk.kind)=="ultimate"
 			if chosen_ultimate and not ultimate:continue
-			if ultimate or int(e.tick)>=chosen_tick:
-				chosen_tick=int(e.tick)
+			if (ultimate and not chosen_ultimate) or float(actor.cast_left)>chosen_left:
 				chosen_ultimate=ultimate
-				headline=("TUYỆT KỸ • " if ultimate else "")+str(reg.ninjas.get(actor.id,{}).get("name_vi","Thông linh thú" if actor.get("summon",false) else "Ninja")).split(" (")[0]+"  /  "+sim.skill_name(str(e.skill_id))
-		if side<cast_callouts.size() and is_instance_valid(cast_callouts[side]):cast_callouts[side].text=headline
+				chosen_left=float(actor.cast_left)
+				chosen_element=str(sk.get("element","neutral"))
+				headline=("TUYỆT KỸ • " if ultimate else "")+str(reg.ninjas.get(actor.id,{}).get("name_vi","Thông linh thú" if actor.get("summon",false) else "Ninja")).split(" (")[0]+" / "+sim.skill_name(str(sk.skill_id))+" • "+str(sk.get("preparation_label","Tụ lực"))+" %.1fs"%chosen_left
+		if side<cast_callouts.size() and is_instance_valid(cast_callouts[side]):
+			cast_callouts[side].text=headline
+			cast_callouts[side].modulate=CombatFeedback.element_color(chosen_element)
+
 	if sim.deadlock:status.text+=" • Giằng co"
 	elif sim.pressure_mode:status.text+=" • Đổi chiến thuật"
 	if battle_details:status.tooltip_text=str(reg.formations.get(str(sim.side_formations.get(0,"")),{}).get("name_vi","Đội hình"))
@@ -4957,7 +4964,7 @@ func update_battle_inspector() -> void:
 			labels.append(sim.skill_name(id)+"  •  Tự động")
 			continue
 		var cd=float(a.cooldowns.get(id,0))
-		labels.append(sim.skill_name(id)+"  •  "+("CD %.1fs" % battle_seconds(cd) if cd>0 else "%.1f CP" % float(s.chakra)))
+		labels.append(sim.skill_name(id)+"  •  "+("CD %.1fs" % battle_seconds(cd) if cd>0 else "%.1f CP" % float(s.chakra))+" • "+str(s.get("preparation_label","Thi triển"))+" %.2fs"%float(s.cast_s))
 	var states=[]
 	for st in a.statuses.values():states.append(str(reg.status_catalog.get(str(st.id),{}).get("name_vi","Hiệu ứng"))+" %.1fs" % battle_seconds(float(st.remaining)))
 	for key in a.get("passive_mods",{}):

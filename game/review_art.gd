@@ -1,5 +1,6 @@
 extends RefCounted
 # Base public art pack plus independently validated optional character overlays. VFX and protected art remain untouched.
+const CombatFeedback=preload("res://game/combat_feedback.gd")
 const PATH="user://naru_private_art_v4.json"
 const MAX_BYTES=16000000
 # Independent R12 candidate; does not replace or mutate the approved 224-texture pack.
@@ -627,8 +628,9 @@ func effects(field: Control,sim,project: Callable) -> void:
 		var at: Vector2=project.call(a.pos)+Vector2(0,-32)
 		var progress=1.0-float(a.cast_left)/maxf(0.05,float(skill.cast_s))
 		if not sheet(field,"vfx/VFX-"+str(skill.skill_id)+"/charge.png",at,progress,92) and not external_sheet(field,str(factory_route(str(skill.skill_id)).get("charge","charge")),at,progress,92):
-			field.draw_arc(at,12+3*sin(float(sim.ticks)*0.35),0,TAU,24,Color(0.45,0.78,1,0.40),1.5)
-	var numbers=[]
+			var accent=CombatFeedback.element_color(str(skill.element))
+			accent.a=0.52
+			field.draw_arc(at,12+3*sin(float(sim.ticks)*0.35),0,TAU,24,accent,1.5)
 	for event in sim.art_events:
 		var elapsed=float(sim.ticks-int(event.tick))*0.05
 		if elapsed<0 or elapsed>=1.05:continue
@@ -643,6 +645,11 @@ func effects(field: Control,sim,project: Callable) -> void:
 			if str(route.get("group",""))=="FX-MELEE":extent=70.0
 			if family.begins_with("hd_"):extent=maxf(extent,130.0)
 			if elapsed<duration:
+				var sk:Dictionary=sim.skill_definition(str(event.skill)) if sim.registry.skills.has(str(event.skill)) or sim.registry.p2_skills.has(str(event.skill)) or sim.encounter_skills.has(str(event.skill)) else {}
+				if not sk.is_empty() and str(sk.get("element","neutral"))!="neutral" and elapsed<0.20:
+					var accent=CombatFeedback.element_color(str(sk.element))
+					accent.a=0.42*(1.0-elapsed/0.20)
+					field.draw_arc(at,14+elapsed*60.0,0,TAU,24,accent,2.0)
 				if not sheet(field,"vfx/VFX-"+str(event.skill)+"/impact.png",at,elapsed/duration,extent):
 					if not external_sheet(field,family,at,elapsed/duration,extent) and elapsed<0.24:
 						# Existing contact sprite, synchronized to a real simulation event.
@@ -660,21 +667,9 @@ func effects(field: Control,sim,project: Callable) -> void:
 			var family="hit" if event.kind=="damage" else "heal" if event.kind=="heal" else "smoke"
 			if event.kind!="damage" and elapsed<0.4 and not sheet(field,"vfx/families/"+family+".png",at,elapsed/0.4,64) and not external_sheet(field,family,at,elapsed/0.4,64):
 				field.draw_arc(at,8+22*progress,0,TAU,24,Color(1,0.72,0.38,1-progress),2)
-			if event.kind!="summon" and elapsed<0.55:
-				numbers.append({"at":at+Vector2(-14,-28-25*progress),"kind":event.kind,"amount":float(event.amount),"age":elapsed})
-	# Presentation only: keep the largest actual nearby hit readable. Full events
-	# remain in combat and contribution logs; no damage numbers are fabricated.
-	numbers.sort_custom(func(a,b):return a.amount>b.amount)
-	var used:Array[Vector2]=[]
-	for n in numbers:
-		if used.size()>=2:break
-		var point=Vector2(n.at)
-		if used.any(func(p):return absf(p.x-point.x)<78 and absf(p.y-point.y)<36):continue
-		used.append(point)
-		var text_value=("+" if n.kind=="heal" else "-")+str(roundi(n.amount))
-		var alpha=clampf(1.0-maxf(0.0,float(n.age)-0.33)*3.0,0.35,1.0)
-		field.draw_string_outline(ThemeDB.fallback_font,point,text_value,HORIZONTAL_ALIGNMENT_LEFT,-1,18,4,Color(0.08,0.10,0.10,alpha))
-		field.draw_string(ThemeDB.fallback_font,point,text_value,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color(0.56,1,0.63,alpha) if n.kind=="heal" else Color(1,0.83,0.58,alpha))
+
+func combat_text(field:Control,sim,project:Callable)->void:
+	CombatFeedback.draw(field,sim,project)
 
 func load_move_contract() -> void:
 	if not review_move_r3.is_empty():return
