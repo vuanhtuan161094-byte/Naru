@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'art'/'external'))
 from convert_reuse import BASE,rects,get
 OUT=ROOT/'assets'/'production'/'pixel_vfx'
 EVIDENCE=ROOT/'art'/'vfx'/'pixel_source_evidence'
-SOURCES={'charge':'lightning/charge-up','zap':'lightning/zap-hit','shock':'lightning/thunderclap','travel':'lightning/ball-lightning','hit':'impacts/hit-spark'}
+SOURCES={'charge':'lightning/charge-up','zap':'lightning/zap-hit','shock':'lightning/thunderclap','travel':'lightning/ball-lightning','hit':'impacts/hit-spark','thrust':'melee/thrust','storm':'lightning/storm-cloud','strike':'lightning/lightning-strike'}
 PALETTE=[(24,28,92),(58,45,158),(52,80,232),(19,156,246),(63,229,255),(230,251,255)]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def fetch(path):

@@ -1,8 +1,10 @@
 extends Node2D
 ## Authored source layers; presentation only.
 const ROOT="res://assets/production/pixel_vfx/"
-const IDS=["NIN-002-S5","NIN-002-S6","NIN-112-S5","NIN-112-S7","NIN-127-S1","NIN-127-S3"]
-const CLIPS=["charge","zap","shock","travel","hit"]
+const IDS=["NIN-002-S5","NIN-002-S6","NIN-112-S5","NIN-112-S7","NIN-127-S1","NIN-127-S3","NIN-004-S5","NIN-042-S5"]
+const RAIKIRI="NIN-004-S5"
+const KIRIN="NIN-042-S5"
+const CLIPS=["charge","zap","shock","travel","hit","thrust","storm","strike"]
 var meta:Dictionary={}
 var textures:Dictionary={}
 var pack_ready:bool=false
@@ -40,9 +42,14 @@ func present(sim,project:Callable,visual:Callable,subtick:float,show_cast:bool,s
 	projectiles_on=show_projectiles
 	queue_redraw()
 
+func family(id:String)->String:
+	if id==RAIKIRI:return "raikiri"
+	if id==KIRIN:return "kirin"
+	return "chidori"
+
 func observed(id:String,phase:String)->void:
 	var key:String=id+":"+phase
-	if not seen.has(key):print("NARU_SOURCE_PIXEL_DRAW chidori ",phase," ",id)
+	if not seen.has(key):print("NARU_SOURCE_PIXEL_DRAW ",family(id)," ",phase," ",id," tick=",live_sim.ticks)
 	seen[key]=true
 
 func cel(key:String,index:int,at:Vector2,scale_value:float,alpha:float=1.0,angle:float=0.0)->void:
@@ -84,7 +91,16 @@ func _draw()->void:
 			var d:Vector2=(aim-foot).normalized()
 			if d.length_squared()<0.01:d=Vector2.RIGHT
 			var end:int=clampi(int(meta.charge.contact)-1,1,int(meta.charge.frames)-1)
-			cel("charge",roundi(p*float(end)),foot+d*12.0,0.78)
+			if id==KIRIN:
+				# Cloud has its own authored lightning loop. Use the early cloud cels
+				# during casting and reserve the full strike for actual contact.
+				var cloud_end:int=mini(24,int(meta.storm.frames)-1)
+				cel("storm",roundi(p*float(cloud_end)),aim,1.0,0.9)
+				cel("charge",roundi(p*float(end)),foot+d*12.0,0.58,0.80)
+			elif id==RAIKIRI:
+				cel("charge",roundi(p*float(end)),foot+d*16.0,0.93)
+			else:
+				cel("charge",roundi(p*float(end)),foot+d*12.0,0.78)
 			observed(id,"charge")
 	if projectiles_on:
 		for raw in live_sim.projectiles:
@@ -124,8 +140,22 @@ func _draw()->void:
 		var foot:Vector2=projection.call(Vector2(e.pos))
 		var body:Vector2=foot-Vector2(0,34)
 		var d:Vector2=direction_at(e)
-		# Separate authored ground shock, electrical arcs, and hit flash.
-		cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.63,0.72*(1.0-smoothstep(0.25,0.73,age)))
-		cel("zap",floori(age*42.0),body,1.02,1.0-smoothstep(0.30,0.69,age),d.angle())
-		cel("hit",floori(age*54.0),body+d*4.0,0.94,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
+		# All three are built from independent, ordered authored source clips.
+		if id==KIRIN:
+			# Target-anchored vertical source; no additional target or damage.
+			# The source peak is aligned to confirmed contact, not the cast.
+			var strike_start:int=maxi(0,int(meta.strike.peak)-2)
+			cel("strike",strike_start+floori(age*40.0),foot,1.20,1.0-smoothstep(0.45,0.77,age))
+			cel("shock",int(meta.shock.contact)+floori(age*42.0),foot,1.0,0.82*(1.0-smoothstep(0.25,0.75,age)))
+			cel("hit",floori(age*54.0),body,1.1,0.75*(1.0-smoothstep(0.10,0.30,age)))
+		elif id==RAIKIRI:
+			# Directional authored thrust, not a simulated extra dash.
+			cel("thrust",floori(age*48.0),body-d*38.0,0.92,1.0-smoothstep(0.14,0.35,age),d.angle())
+			cel("zap",floori(age*42.0),body,1.18,1.0-smoothstep(0.27,0.68,age),d.angle())
+			cel("hit",floori(age*54.0),body+d*4.0,1.04,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
+			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.78,0.65*(1.0-smoothstep(0.25,0.73,age)))
+		else:
+			cel("shock",int(meta.shock.contact)+floori(age*43.0),foot,0.63,0.72*(1.0-smoothstep(0.25,0.73,age)))
+			cel("zap",floori(age*42.0),body,1.02,1.0-smoothstep(0.30,0.69,age),d.angle())
+			cel("hit",floori(age*54.0),body+d*4.0,0.94,0.90*(1.0-smoothstep(0.10,0.30,age)),d.angle())
 		observed(id,"contact")

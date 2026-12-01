@@ -146,10 +146,17 @@ jobs:
             grep -q "NARU_VFX01_DRAW $f " combat-video/VFX01_PHASES.txt || echo "VFX01_NOT_OBSERVED $f" | tee -a combat-video/VFX01_PHASES.txt
           done
           ! grep -E 'SCRIPT ERROR|Parse Error' /tmp/naru-ui-video.log
-          grep "NARU_SOURCE_PIXEL_DRAW" /tmp/naru-ui-video.log | sort -u | tee combat-video/CHIDORI_PHASES.txt || true
-          for phase in charge contact; do
-            grep -q "NARU_SOURCE_PIXEL_DRAW chidori $phase" combat-video/CHIDORI_PHASES.txt || echo "CHIDORI_NOT_OBSERVED $phase" | tee -a combat-video/CHIDORI_PHASES.txt
+          grep "NARU_SOURCE_PIXEL_DRAW" /tmp/naru-ui-video.log | sort -u | tee combat-video/LIGHTNING_PHASES.txt || true
+          grep "NARU_VFX_ACTOR " /tmp/naru-ui-video.log | sort -u | tee combat-video/ACTOR_ANIMATION_EVIDENCE.txt || true
+          for family in chidori raikiri kirin; do
+            for phase in charge contact; do
+              grep -q "NARU_SOURCE_PIXEL_DRAW $family $phase" combat-video/LIGHTNING_PHASES.txt || echo "NOT_OBSERVED $family $phase" | tee -a combat-video/LIGHTNING_PHASES.txt
+            done
           done
+          for pair in 'NIN-002-S5 NIN-002' 'NIN-004-S5 NIN-004' 'NIN-042-S5 NIN-042'; do
+            grep -q "NARU_VFX_ACTOR $pair " combat-video/ACTOR_ANIMATION_EVIDENCE.txt || echo "ACTOR_CAST_NOT_OBSERVED $pair" | tee -a combat-video/ACTOR_ANIMATION_EVIDENCE.txt
+          done
+          cp /tmp/naru-ui-video.log combat-video/RUNTIME_LOG.txt
           printf '%s\n' "$GITHUB_SHA" > combat-video/BUILD_SHA.txt
       - name: Upload native combat review
         if: always()

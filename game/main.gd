@@ -13,6 +13,8 @@ var status: Label
 var field: Control
 const SourcePixelVFX=preload("res://game/source_pixel_vfx.gd")
 var source_pixel_vfx:Node2D
+var vfx_review_actor_seen:Dictionary={}
+const VFX_REVIEW_IDS=["NIN-002-S5","NIN-002-S6","NIN-004-S5","NIN-042-S5"]
 var log_label: Label
 var ult_buttons: Array[Button]=[]
 var selected_stage="STG-001"
@@ -1083,6 +1085,7 @@ func battle_display_name() -> String:
 
 func battle_view() -> void:
 	art.reset_battle()
+	vfx_review_actor_seen.clear()
 	actor_skill_hud_cache.clear()
 	actor_skill_hud_tick=-1
 	accumulator=0
@@ -1702,7 +1705,20 @@ func draw_field() -> void:
 		presentation_state.render_id=art.presentation_id(a,sim.actor_by_uid(int(a.get("owner",0))))
 		if not a.get("summon",false):
 			visual_scale*=art.stable_body_scale(str(presentation_state.render_id))
+		var review_id:String=""
+		if "--vfx02-video" in OS.get_cmdline_user_args():
+			if not a.pending.is_empty():review_id=str(a.pending.skill.skill_id)
+			elif recent_release.has(int(a.uid)):review_id=str(recent_release[int(a.uid)].skill_id)
+		var review_cast:bool=review_id in VFX_REVIEW_IDS
+		var before_anim:int=art.authored_actor_draws
+		var before_d2:int=int(art.d2_draws.get(str(presentation_state.render_id),0))
 		var sprite_top=art.draw_actor(field,a,p,sim.ticks,visual_scale,presentation_state)
+		if review_cast:
+			var actor_mode:String="missing" if sprite_top<=0 else "animated" if art.authored_actor_draws>before_anim or int(art.d2_draws.get(str(presentation_state.render_id),0))>before_d2 else "static"
+			var record:String="%s %s %s %s %s"%[review_id,str(a.id),str(presentation_state.render_id),str(presentation_state.action),actor_mode]
+			if not vfx_review_actor_seen.has(record):
+				vfx_review_actor_seen[record]=true
+				print("NARU_VFX_ACTOR ",record," tick=",sim.ticks)
 		var missing_sprite=sprite_top<=0
 		if missing_sprite:
 			# Original generic geometric DEV actor, not an approved ninja sprite.
