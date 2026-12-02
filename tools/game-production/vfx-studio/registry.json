@@ -25,6 +25,16 @@
       "status": "candidate",
       "scope": "Naru runtime and focused review",
       "art_approval": false
+    },
+    {
+      "id": "naru-lightning-rebuild-v3",
+      "status": "candidate",
+      "scope": "12 unique Studio source clips, separate skill choreography",
+      "art_approval": false,
+      "holds": [
+        "kirin-dragon-master"
+      ],
+      "rejected": "V2 and V2.1 composition"
     }
   ],
   "rejected_methods": [

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "chidori",
-  "status": "candidate",
+  "status": "candidate-rebuild-v3",
   "source": {
     "url": "https://github.com/patch-gg/pixelfx.git",
     "sha": "5294518ce7c72e48b6100a744596e0acf57f2826",
@@ -19,43 +19,43 @@
   "fps": 30,
   "manifest": "atlas-manifest.json",
   "grade": {
-    "min_alpha": 15,
-    "min_value": 54,
+    "min_alpha": 22,
+    "min_value": 58,
     "cuts": [
       72,
-      106,
+      108,
       146,
       184,
-      226
+      224
     ],
     "ramp": [
       [
-        24,
-        28,
-        92
-      ],
-      [
-        58,
-        45,
-        158
-      ],
-      [
-        52,
-        80,
-        232
-      ],
-      [
         19,
-        156,
-        246
+        25,
+        62
       ],
       [
-        100,
-        235,
+        43,
+        62,
+        153
+      ],
+      [
+        41,
+        104,
+        237
+      ],
+      [
+        16,
+        187,
         255
       ],
       [
-        245,
+        115,
+        239,
+        255
+      ],
+      [
+        247,
         255,
         255
       ]
@@ -63,27 +63,28 @@
   },
   "effects": [
     {
-      "name": "charge",
+      "name": "chidori-charge",
       "recipe": "lightning/charge-up",
-      "frames": 43,
+      "frames": 42,
       "options": {
         "palette": [
-          "#161c43",
-          "#4239bb",
-          "#245cfa",
-          "#00baff",
-          "#50efff",
-          "#b6f5ff",
-          "#e8ffff"
+          "#142149",
+          "#3149b8",
+          "#136cf3",
+          "#00c8ff",
+          "#74eeff",
+          "#cefaff",
+          "#ffffff"
         ],
         "sparks": [
-          "#e8ffff",
-          "#50efff",
-          "#00baff",
-          "#4239bb"
+          "#ffffff",
+          "#b3f6ff",
+          "#29c8ff",
+          "#3575ef"
         ],
-        "seed": 4,
-        "charge": 1.45,
+        "seed": 17,
+        "light": 0.22,
+        "charge": 1.4,
         "actor": {
           "mask": {
             "w": 1,
@@ -101,72 +102,105 @@
           ]
         },
         "x": -15,
-        "y": 21,
-        "light": 0.32
+        "y": 21
       },
       "peak_window": [
         24,
-        43
-      ]
+        42
+      ],
+      "visual_contact_frame": 0
     },
     {
-      "name": "zap",
+      "name": "chidori-fork",
       "recipe": "lightning/zap-hit",
       "frames": 28,
       "options": {
         "palette": [
-          "#161c43",
-          "#4239bb",
-          "#245cfa",
-          "#00baff",
-          "#50efff",
-          "#b6f5ff",
-          "#e8ffff"
+          "#142149",
+          "#3149b8",
+          "#136cf3",
+          "#00c8ff",
+          "#74eeff",
+          "#cefaff",
+          "#ffffff"
         ],
         "sparks": [
-          "#e8ffff",
-          "#50efff",
-          "#00baff",
-          "#4239bb"
+          "#ffffff",
+          "#b3f6ff",
+          "#29c8ff",
+          "#3575ef"
         ],
-        "seed": 3,
-        "light": 0.25
+        "seed": 12,
+        "light": 0.22
       },
       "peak_window": [
         2,
-        10
-      ]
+        9
+      ],
+      "visual_contact_frame": 2
     },
     {
-      "name": "hit",
-      "recipe": "impacts/hit-spark",
-      "frames": 16,
+      "name": "chidori-flash",
+      "recipe": "impacts/crit-hit",
+      "frames": 27,
       "options": {
         "palette": [
-          "#161c43",
-          "#4239bb",
-          "#245cfa",
-          "#00baff",
-          "#50efff",
-          "#b6f5ff",
-          "#e8ffff"
+          "#142149",
+          "#3149b8",
+          "#136cf3",
+          "#00c8ff",
+          "#74eeff",
+          "#cefaff",
+          "#ffffff"
         ],
         "sparks": [
-          "#e8ffff",
-          "#50efff",
-          "#00baff",
-          "#4239bb"
+          "#ffffff",
+          "#b3f6ff",
+          "#29c8ff",
+          "#3575ef"
         ],
-        "seed": 4,
-        "height": 20,
-        "y": 20,
-        "aim": 0.1,
-        "light": 0.32
+        "seed": 13,
+        "light": 0.32,
+        "height": 26,
+        "y": 26,
+        "aim": 0.08
       },
       "peak_window": [
         0,
         4
-      ]
+      ],
+      "visual_contact_frame": 0
+    },
+    {
+      "name": "contact-spark",
+      "recipe": "impacts/hit-spark",
+      "frames": 16,
+      "options": {
+        "palette": [
+          "#142149",
+          "#3149b8",
+          "#136cf3",
+          "#00c8ff",
+          "#74eeff",
+          "#cefaff",
+          "#ffffff"
+        ],
+        "sparks": [
+          "#ffffff",
+          "#b3f6ff",
+          "#29c8ff",
+          "#3575ef"
+        ],
+        "seed": 4,
+        "light": 0.25,
+        "height": 20,
+        "y": 20
+      },
+      "peak_window": [
+        0,
+        4
+      ],
+      "visual_contact_frame": 0
     }
   ],
   "weapons": [],

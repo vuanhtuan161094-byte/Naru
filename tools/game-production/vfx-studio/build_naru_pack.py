@@ -23,7 +23,7 @@ def main():
  warm=studio.load(stage/'studio-batch-report.json')
  studio.require(warm['baked']==0 and warm['hits']==warm['effects'],'warm replay failed')
  studio.dump(EVIDENCE/'warm-report.json',warm)
- manifest={'schema':1,'studio':'TND-V2@a360a775c34cee6c90fbb73d7187bd0b66767b3e','source_pin':studio.PIN,'clips':{},'art_approval':False}
+ manifest={'schema':1,'studio':'TND-V2@a360a775c34cee6c90fbb73d7187bd0b66767b3e','profile':'naru-lightning-rebuild-v3','source_pin':studio.PIN,'clips':{},'art_approval':False,'holds':['kirin-dragon-master']}
  for job in studio.load(BATCH)['jobs']:
   c=studio.validate(studio.load(HERE/'presets'/(job['preset']+'.json')))
   dst=stage/job['output']
@@ -36,8 +36,10 @@ def main():
     continue
    studio.require(v['cell'][0]==v['cell'][1],'square Naru cel')
    cell=v['cell'][0];cols=v['columns'];peak=v['peak_frame'];n=v['frames']
+   recipe=next(e for e in c['effects'] if e['name']==name)
+   contact=int(recipe['visual_contact_frame']);studio.require(0<=contact<n,'contact out of range '+name)
    shutil.copyfile(source,OUT/(name+'.png'))
-   manifest['clips'][name]={'cell':cell,'columns':cols,'anchor':v['anchor'],'frames':n,'fps':c['fps'],'peak':peak,'contact':peak,'source':v['source'],'atlas_sha256':v['sha256'],'edge_frames':v['edge_frames'],'nonblank':v['nonblank']}
+   manifest['clips'][name]={'cell':cell,'columns':cols,'anchor':v['anchor'],'frames':n,'fps':c['fps'],'peak':peak,'contact':contact,'source':v['source'],'atlas_sha256':v['sha256'],'edge_frames':v['edge_frames'],'nonblank':v['nonblank']}
    with Image.open(source) as im:
     im=im.convert('RGBA');indices=list(dict.fromkeys([0,max(0,peak-2),peak,min(n-1,peak+3),n//2,n-1]))
     for bg,label in [('#111928','dark'),('#6b655a','mid')]:

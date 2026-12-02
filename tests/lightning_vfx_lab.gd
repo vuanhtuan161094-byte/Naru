@@ -8,11 +8,11 @@ var fx:Node2D
 var mode:String="chidori"
 var skill_id:String="NIN-002-S5"
 var ninja_id:String="NIN-002"
-var windup:float=1.35
+var windup:float=0.80
 var clock:float=0.0
 var slow:float=1.0
-var caster:Vector2=Vector2(415,470)
-var target:Vector2=Vector2(625,470)
+var caster:Vector2=Vector2(440,530)
+var target:Vector2=Vector2(720,530)
 var actor:Dictionary={}
 var enemy:Dictionary={}
 class Fixture:
@@ -28,9 +28,9 @@ func _ready()->void:
 		if arg in ["chidori","raikiri","kirin"]:mode=arg
 		if arg=="slow":slow=0.35
 	match mode:
-		"raikiri":ninja_id="NIN-004";skill_id="NIN-004-S5";windup=1.45
-		"kirin":ninja_id="NIN-042";skill_id="NIN-042-S5";windup=1.55
-	if mode=="kirin":target=Vector2(780,470)
+		"raikiri":ninja_id="NIN-004";skill_id="NIN-004-S5";windup=0.80
+		"kirin":ninja_id="NIN-042";skill_id="NIN-042-S5";windup=0.80
+	if mode=="kirin":target=Vector2(800,530)
 	var pack:String="res://assets/public/naru-art.json"
 	assert(FileAccess.file_exists(pack) and art.import_text(FileAccess.get_file_as_string(pack),false),"public art")
 	var overlay:String="res://assets/production/r13/NIN-002.json"
@@ -73,11 +73,11 @@ func _draw()->void:
 	var caster_state:Dictionary={"render_id":ninja_id,"direction":"SE","action":"Cast" if age>=0.0 and post<0.16 else "Idle","cast_progress":p,"started_tick":0,"fractional_tick":maxf(0.0,age)*20.0}
 	var enemy_state:Dictionary={"render_id":"NIN-003","direction":"SW","action":"Hit" if post>=0.0 and post<0.26 else "Idle","started_tick":impact_tick if post>=0.0 else 0}
 	var before:int=art.authored_actor_draws
-	var h:float=art.draw_actor(self,actor,caster,tick,1.5,caster_state)
+	var h:float=art.draw_actor(self,actor,caster,tick,2.15,caster_state)
 	if h<=0.0:
 		push_error("LAB_ACTOR_MISSING "+ninja_id)
-	var enemy_height:float=art.draw_actor(self,enemy,target,tick,1.5,enemy_state)
+	var enemy_height:float=art.draw_actor(self,enemy,target,tick,2.15,enemy_state)
 	fx.present(fixture,identity,position_of,clampf(maxf(0.0,age)*20.0-tick,0.0,0.999),true,false,{1:{"height":h},2:{"height":enemy_height}})
 	var font:Font=ThemeDB.fallback_font
 	draw_string(font,Vector2(28,38),mode.to_upper()+" | "+ninja_id+" | CONTROLLED VFX REVIEW",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color.WHITE)
-	draw_string(font,Vector2(28,65),"Studio V2.1 / close-range fixture, no gameplay claim",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))
+	draw_string(font,Vector2(28,65),"Studio rebuild V3 / close-up fixture, not live PvE",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))

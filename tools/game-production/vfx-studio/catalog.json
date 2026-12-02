@@ -41,29 +41,35 @@
     {
       "id": "chidori",
       "shape": "contact",
-      "recipes": [
-        "lightning/charge-up",
-        "lightning/zap-hit",
-        "impacts/hit-spark"
+      "clips": [
+        "chidori-charge",
+        "chidori-fork",
+        "chidori-flash",
+        "contact-spark"
       ]
     },
     {
       "id": "raikiri",
       "shape": "directional",
-      "recipes": [
-        "lightning/charge-up",
-        "melee/thrust",
-        "lightning/zap-hit"
+      "clips": [
+        "raikiri-charge",
+        "raikiri-edge",
+        "raikiri-arc",
+        "raikiri-flash",
+        "contact-spark"
       ]
     },
     {
       "id": "kirin",
       "shape": "ground-target",
-      "recipes": [
-        "lightning/storm-cloud",
-        "lightning/lightning-strike",
-        "lightning/thunderclap"
-      ]
+      "clips": [
+        "kirin-cloud",
+        "kirin-channel",
+        "kirin-slam",
+        "kirin-thunder",
+        "contact-spark"
+      ],
+      "hold": "dragon-master"
     }
   ],
   "note": "Naru skill IDs, cast, targets and mechanics are owned by the existing registry. No invented hits or skill timings."
