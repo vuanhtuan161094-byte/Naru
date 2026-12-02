@@ -39,6 +39,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-pil
           P=tools/game-production/vfx-studio
+          /usr/bin/python3 "$P/test_authored_intake.py"
           /usr/bin/python3 "$P/studio.py" check-presets
           /usr/bin/python3 "$P/batch.py" plan --batch "$P/batches/lightning-production.json"
           git clone --quiet https://github.com/patch-gg/pixelfx.git "$RUNNER_TEMP/naru-pixelfx"

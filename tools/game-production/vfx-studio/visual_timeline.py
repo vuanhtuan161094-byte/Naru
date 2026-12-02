@@ -25,6 +25,8 @@ def compile_tracks(spec, clips, authority):
    studio.require(t['id'] not in names,'duplicate track '+t['id']);names.add(t['id'])
    studio.require(t['phase'] in PHASES and t['anchor'] in ANCHORS and t['mode'] in MODES and t['scale_by'] in SCALES,'invalid track '+t['id'])
    studio.require(t['clip'] in clips,'unknown clip '+t['clip'])
+   asset=clips[t['clip']]
+   studio.require(asset.get('kind')!='authored-master' or asset.get('runtime_allowed') is True,'unapproved authored master '+t['clip'])
    a,b=t['frames'];n=clips[t['clip']]['frames']
    studio.require(0<=a<=b<n,'frame range '+t['id'])
    x,y=t['window'];studio.require(0<=x<y and (y<=1 if t['phase']=='cast' else y<=2.0),'window '+t['id'])

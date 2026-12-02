@@ -27,8 +27,8 @@
         76,
         82
       ],
-      "status": "candidate-original-pixel",
-      "notes": "One original native 96px raster master, manually specified pixel clusters; not frame-by-frame animation. Head silhouette still needs visual approval. No concept-poster crop."
+      "status": "rejected-owner",
+      "notes": "Owner explicitly rejected the code-drawn dragon. Review archive only; never ship."
     }
   ]
 }

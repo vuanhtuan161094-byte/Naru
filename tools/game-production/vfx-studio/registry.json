@@ -57,6 +57,18 @@
         "unmarked-actor-frames",
         "missing-release-strips"
       ]
+    },
+    {
+      "id": "naru-v5-art-gate",
+      "status": "candidate",
+      "art_approval": false,
+      "rejected": [
+        "kirin-master"
+      ],
+      "holds": [
+        "kirin-authored-dragon-missing",
+        "new-master-art-review"
+      ]
     }
   ],
   "rejected_methods": [

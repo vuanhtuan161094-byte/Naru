@@ -70,9 +70,11 @@ def compile_masters(here, spec, clips, output, evidence):
         studio.require(im.size==(cell,cell),'master size '+name)
         studio.require(0<=anchor[0]<cell and 0<=anchor[1]<cell,'master anchor '+name)
         alpha=im.getchannel('A');studio.require(alpha.getextrema()[0]==0 and alpha.getbbox() is not None,'master needs actual transparency '+name)
-        dest=output/(name+'.png');im.save(dest,optimize=True)
-        clips[name]={'cell':cell,'columns':1,'anchor':anchor,'frames':1,'fps':30,'peak':0,'contact':0,'source':source,'atlas_sha256':studio.digest(dest),'edge_frames':0,'nonblank':1,'kind':'master','status':row['status']}
-        index[name]={'source':source,'status':row['status'],'atlas_sha256':studio.digest(dest),'notes':row['notes'],'art_approval':False}
+        # Legacy keyposes and static masters are reference-only. Never publish them.
+        dest=review/(name+'.png');im.save(dest,optimize=True)
+        stale=output/(name+'.png')
+        if stale.exists():stale.unlink()
+        index[name]={'source':source,'status':row['status'],'atlas_sha256':studio.digest(dest),'notes':row['notes'],'art_approval':False,'runtime_allowed':False}
         for bg,label in [('#182333','dark'),('#746b58','mid')]:
             canvas=Image.new('RGBA',im.size,bg);canvas.alpha_composite(im)
             canvas.resize((cell*3,cell*3),Image.Resampling.NEAREST).convert('RGB').save(review/(name+'-'+label+'.png'))

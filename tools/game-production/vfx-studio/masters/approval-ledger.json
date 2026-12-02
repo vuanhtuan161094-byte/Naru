@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "approvals": {},
+  "note": "Only explicit owner approval of exact review_hash, evidence and decision_reference. Empty intentionally."
+}

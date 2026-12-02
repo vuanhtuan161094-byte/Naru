@@ -4,7 +4,7 @@ const ROOT="res://assets/production/pixel_vfx/"
 const IDS=["NIN-002-S5","NIN-002-S6","NIN-112-S5","NIN-112-S7","NIN-127-S1","NIN-127-S3","NIN-004-S5","NIN-042-S5"]
 const RAIKIRI="NIN-004-S5"
 const KIRIN="NIN-042-S5"
-const CLIPS=["chidori-charge","chidori-fork","chidori-flash","contact-spark","raikiri-charge","raikiri-edge","raikiri-arc","raikiri-flash","kirin-cloud","kirin-channel","kirin-slam","kirin-thunder","kirin-master"]
+const CLIPS=["chidori-charge","chidori-fork","chidori-flash","contact-spark","raikiri-charge","raikiri-edge","raikiri-arc","raikiri-flash","kirin-cloud","kirin-channel","kirin-slam","kirin-thunder"]
 var meta:Dictionary={}
 var choreography:Dictionary={}
 var actor_anchors:Dictionary={}
@@ -26,20 +26,25 @@ func load_pack()->bool:
 	if not FileAccess.file_exists(ROOT+"manifest.json"):return false
 	var doc=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if not doc is Dictionary or int(doc.get("schema",0))!=1 or not str(doc.get("studio","")).begins_with("TND-V2@"):return false
-	if str(doc.get("profile",""))!="naru-studio-v5":return false
+	if str(doc.get("profile",""))!="naru-studio-v5-art-gate":return false
 	actor_anchors=doc.get("actor_anchors",{})
 	choreography=doc.get("choreography",{})
 	if choreography.size()!=3:return false
 	meta=doc.get("clips",{})
-	for key in CLIPS:
+	var required:Array=CLIPS.duplicate()
+	for group in choreography.values():
+		for track in group.get("tracks",[]):
+			if not str(track.clip) in required:required.append(str(track.clip))
+	for key in required:
 		if not meta.has(key) or not ResourceLoader.exists(ROOT+key+".png"):return false
 		var tex:Texture2D=load(ROOT+key+".png") as Texture2D
 		var m:Dictionary=meta[key]
-		if tex==null or int(m.frames)<(1 if str(m.get("kind",""))=="master" else 6) or int(m.columns)<1 or int(m.cell)<1:return false
+		if str(m.get("kind",""))=="authored-master" and not bool(m.get("runtime_allowed",false)):return false
+		if tex==null or int(m.frames)<(2 if str(m.get("kind",""))=="authored-master" else 6) or int(m.columns)<1 or int(m.cell)<1:return false
 		if tex.get_width()!=int(m.columns)*int(m.cell) or tex.get_height()<ceili(float(m.frames)/float(m.columns))*int(m.cell):return false
 		textures[key]=tex
 	pack_ready=true
-	print("NARU_SOURCE_PIXEL_READY ",CLIPS.size())
+	print("NARU_SOURCE_PIXEL_READY ",required.size())
 	return true
 
 func present(sim,project:Callable,visual:Callable,subtick:float,show_cast:bool,show_projectiles:bool,geometry:Dictionary={})->void:
@@ -147,6 +152,17 @@ func play_phase(id:String,phase:String,u:float,now:float,ctx:Dictionary)->void:
 			"progress":idx=clampi(start+floori(p*float(end-start+1)),start,end)
 			"loop":idx=start+posmod(floori(now*1.5),end-start+1)
 			"age":idx=start+floori((u-lo)*float(meta[str(t.clip)].fps))
+		var durations:Array=meta[str(t.clip)].get("duration_ms",[])
+		if durations.size()>end:
+			var total:float=0.0
+			for j in range(start,end+1):total+=float(durations[j])
+			var ms:float=p*total
+			if str(t.mode)=="age":ms=(u-lo)*1000.0
+			elif str(t.mode)=="loop":ms=fmod(now*50.0,total)
+			idx=start
+			while idx<=end and ms>=float(durations[idx]):
+				ms-=float(durations[idx])
+				idx+=1
 		if idx>end:continue
 		var at:Vector2=ctx.get(str(t.anchor),Vector2.ZERO)
 		var d:Vector2=ctx.get("direction",Vector2.RIGHT)
