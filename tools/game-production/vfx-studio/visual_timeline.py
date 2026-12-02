@@ -30,6 +30,8 @@ def compile_tracks(spec, clips, authority):
    x,y=t['window'];studio.require(0<=x<y and (y<=1 if t['phase']=='cast' else y<=2.0),'window '+t['id'])
    studio.require(0<t['scale']<=3 and 0<=t['alpha']<=1 and t['rotation'] in ('none','direction'),'scale/rotation '+t['id'])
    studio.require(0<=t.get('fade_in',0)<=1 and 0<=t.get('fade_out',0)<=1,'fade range')
+   for k in ('offset_y','offset_y_from','offset_y_to'):
+    studio.require(-512<=t.get(k,0)<=512,'anchor offset '+t['id'])
    studio.require(not(t['phase']=='cast' and t['clip'] in ('kirin-channel',) and b>=clips[t['clip']]['contact']),'early ground impact')
   result[family]={'skill_ids':ids,'tracks':tracks,'pose_requirements':definition['pose_requirements'],'holds':definition.get('holds',[]),'authority':{sid:{'cast_s':authority[sid].get('cast_s'),'target':authority[sid].get('target'),'range_m':authority[sid].get('range_m')} for sid in ids}}
  return result

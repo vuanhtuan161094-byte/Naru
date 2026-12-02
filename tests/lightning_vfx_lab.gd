@@ -67,17 +67,20 @@ func _draw()->void:
 		actor.cast_left=windup-age
 	if post>=0.0:
 		fixture.art_events=[{"kind":"contact","skill":skill_id,"tick":impact_tick,"pos":target,"amount":0.0}]
-		fixture.animation_events=[{"phase":"release","skill_id":skill_id,"tick":impact_tick,"foot":caster,"point":target,"facing":Vector2.RIGHT},{"phase":"contact","skill_id":skill_id,"tick":impact_tick,"foot":caster,"point":target,"facing":Vector2.RIGHT}]
+		fixture.animation_events=[{"phase":"release","skill_id":skill_id,"actor_uid":1,"tick":impact_tick,"foot":caster,"point":target,"facing":Vector2.RIGHT},{"phase":"contact","skill_id":skill_id,"tick":impact_tick,"foot":caster,"point":target,"facing":Vector2.RIGHT}]
 	fixture.actors=[actor,enemy]
 	art.background(self,"")
 	var caster_state:Dictionary={"render_id":ninja_id,"direction":"SE","action":"Cast" if age>=0.0 and post<0.16 else "Idle","cast_progress":p,"started_tick":0,"fractional_tick":maxf(0.0,age)*20.0}
 	var enemy_state:Dictionary={"render_id":"NIN-003","direction":"SW","action":"Hit" if post>=0.0 and post<0.26 else "Idle","started_tick":impact_tick if post>=0.0 else 0}
+	if post>=0.0 and post<0.22 and mode!="kirin" and art.release_clip_available(ninja_id,"SE"):
+		caster_state.action="Attack"
+		caster_state.cast_progress=clampf(post/0.22,0.0,0.999)
 	var before:int=art.authored_actor_draws
 	var h:float=art.draw_actor(self,actor,caster,tick,2.15,caster_state)
 	if h<=0.0:
 		push_error("LAB_ACTOR_MISSING "+ninja_id)
 	var enemy_height:float=art.draw_actor(self,enemy,target,tick,2.15,enemy_state)
-	fx.present(fixture,identity,position_of,clampf(maxf(0.0,age)*20.0-tick,0.0,0.999),true,false,{1:{"height":h},2:{"height":enemy_height}})
+	fx.present(fixture,identity,position_of,clampf(maxf(0.0,age)*20.0-tick,0.0,0.999),true,false,{1:art.frame_geometry(1,h),2:art.frame_geometry(2,enemy_height)})
 	var font:Font=ThemeDB.fallback_font
 	draw_string(font,Vector2(28,38),mode.to_upper()+" | "+ninja_id+" | CONTROLLED VFX REVIEW",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color.WHITE)
-	draw_string(font,Vector2(28,65),"Studio rebuild V3 / close-up fixture, not live PvE",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))
+	draw_string(font,Vector2(28,65),"Studio V5 / master + frame-bound anchor fixture, not live PvE",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))

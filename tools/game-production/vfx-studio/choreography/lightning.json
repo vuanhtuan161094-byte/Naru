@@ -345,7 +345,7 @@
         "Hit"
       ],
       "holds": [
-        "kirin-dragon-master"
+        "kirin-master-art-approval"
       ],
       "tracks": [
         {
@@ -387,6 +387,51 @@
           "alpha": 0.75,
           "rotation": "none",
           "fade_in": 0.3
+        },
+        {
+          "id": "dragon-form",
+          "phase": "cast",
+          "clip": "kirin-master",
+          "anchor": "target-ground",
+          "mode": "progress",
+          "frames": [
+            0,
+            0
+          ],
+          "window": [
+            0.42,
+            1
+          ],
+          "scale": 1.1,
+          "scale_by": "sky",
+          "alpha": 0.93,
+          "rotation": "none",
+          "offset_y_from": -128,
+          "offset_y_to": -17,
+          "fade_in": 0.25
+        },
+        {
+          "id": "dragon-contact",
+          "phase": "contact",
+          "clip": "kirin-master",
+          "anchor": "target-ground",
+          "mode": "progress",
+          "frames": [
+            0,
+            0
+          ],
+          "window": [
+            0,
+            0.18
+          ],
+          "scale": 1.1,
+          "scale_by": "sky",
+          "alpha": 0.98,
+          "rotation": "none",
+          "offset_y_from": -17,
+          "offset_y_to": 0,
+          "fade_out": 0.85,
+          "primary_only": true
         },
         {
           "id": "channel",

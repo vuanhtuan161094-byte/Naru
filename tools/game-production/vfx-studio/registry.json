@@ -46,6 +46,17 @@
         "frame-specific-hand-pivots",
         "authored-release-poses"
       ]
+    },
+    {
+      "id": "naru-studio-v5",
+      "status": "candidate",
+      "scope": "master intake, manual frame anchors, actual release pose",
+      "art_approval": false,
+      "holds": [
+        "kirin-master-art-approval",
+        "unmarked-actor-frames",
+        "missing-release-strips"
+      ]
     }
   ],
   "rejected_methods": [

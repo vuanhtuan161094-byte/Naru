@@ -2,6 +2,7 @@
 import argparse, hashlib, json, pathlib, shutil, subprocess, sys
 import studio
 import visual_timeline
+import master_authoring
 from PIL import Image, ImageDraw
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -24,7 +25,7 @@ def main():
  warm=studio.load(stage/'studio-batch-report.json')
  studio.require(warm['baked']==0 and warm['hits']==warm['effects'],'warm replay failed')
  studio.dump(EVIDENCE/'warm-report.json',warm)
- manifest={'schema':1,'studio':'TND-V2@a360a775c34cee6c90fbb73d7187bd0b66767b3e','profile':'naru-studio-v4','source_pin':studio.PIN,'clips':{},'art_approval':False,'holds':['kirin-dragon-master']}
+ manifest={'schema':1,'studio':'TND-V2@a360a775c34cee6c90fbb73d7187bd0b66767b3e','profile':'naru-studio-v5','source_pin':studio.PIN,'clips':{},'art_approval':False,'holds':['master-art-approval','unmarked-actor-frames','release-art-coverage']}
  for job in studio.load(BATCH)['jobs']:
   c=studio.validate(studio.load(HERE/'presets'/(job['preset']+'.json')))
   dst=stage/job['output']
@@ -52,6 +53,9 @@ def main():
     for i in range(n):
      x=(i%cols)*cell;y=(i//cols)*cell;cel=im.crop((x,y,x+cell,y+cell));bg=Image.new('RGBA',(cell,cell),'#56504b');bg.alpha_composite(cel);frames.append(bg.convert('RGB'))
     frames[0].save(EVIDENCE/(name+'.gif'),save_all=True,append_images=frames[1:],duration=round(1000/c['fps']),loop=0,disposal=2)
+ manifest['masters']=master_authoring.compile_masters(HERE,studio.load(HERE/'masters'/'master-spec.json'),manifest['clips'],OUT,EVIDENCE)
+ manifest['actor_anchors'],anchor_report=master_authoring.compile_anchors(ROOT,studio.load(HERE/'anchors'/'lightning.json'),EVIDENCE)
+ print('NARU_V5_ANCHORS',anchor_report['marked_frames'],anchor_report['requested_frames'],flush=True)
  authority={}
  for path in ('data/skills.json','data/additional_skills.json'):
   for item in studio.load(ROOT/path):authority[item['id']]=item

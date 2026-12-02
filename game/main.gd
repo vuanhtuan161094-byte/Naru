@@ -1704,6 +1704,7 @@ func draw_field() -> void:
 		# Orthographic presentation: moving across the arena never changes body size.
 		var visual_scale=q*(0.74 if a.get("summon",false) else 0.94 if a.get("clone",false) else 1.0)
 		var presentation_state=sim.animation_state(a)
+		var release_pose_requested:bool=false
 		if str(presentation_state.action)=="Idle" and recent_release.has(int(a.uid)):
 			var e:Dictionary=recent_release[int(a.uid)]
 			var sid=str(e.skill_id)
@@ -1712,6 +1713,7 @@ func draw_field() -> void:
 				presentation_state.action="Attack" if str(sk.kind)=="basic" else "Cast"
 				presentation_state.started_tick=int(e.tick)
 				presentation_state["cast_progress"]=1.0
+				release_pose_requested=sid in ["NIN-002-S5","NIN-002-S6","NIN-004-S5"]
 		presentation_state["fractional_tick"]=float(sim.ticks)+clampf(accumulator/0.05,0.0,0.999)
 		if not a.pending.is_empty() and str(presentation_state.action) in ["Attack","Cast"]:
 			presentation_state["cast_progress"]=clampf(1.0-maxf(0.0,float(a.cast_left)-accumulator)/maxf(0.05,float(a.pending.skill.cast_s)),0.0,1.0)
@@ -1719,6 +1721,10 @@ func draw_field() -> void:
 		# V3: four move directions, two authored combat-facing directions. Simulation facing is unchanged.
 		presentation_state.direction=BattleCamera.sprite_direction(face,int(a.side),str(presentation_state.get("action","Idle")))
 		presentation_state.render_id=art.presentation_id(a,sim.actor_by_uid(int(a.get("owner",0))))
+		# Use an existing attack strip only during the actual release pose; never move the actor.
+		if release_pose_requested and art.release_clip_available(str(presentation_state.render_id),str(presentation_state.direction)):
+			presentation_state.action="Attack"
+			presentation_state["cast_progress"]=clampf((float(sim.ticks)-float(recent_release[int(a.uid)].tick)+clampf(accumulator/0.05,0.0,0.999))/4.0,0.0,0.999)
 		if not a.get("summon",false):
 			visual_scale*=art.stable_body_scale(str(presentation_state.render_id))
 		var review_id:String=""
@@ -1736,7 +1742,7 @@ func draw_field() -> void:
 				vfx_review_actor_seen[record]=true
 				print("NARU_VFX_ACTOR ",record," tick=",sim.ticks)
 		var missing_sprite=sprite_top<=0
-		if not missing_sprite:source_fx_geometry[int(a.uid)]={"height":sprite_top}
+		if not missing_sprite:source_fx_geometry[int(a.uid)]=art.frame_geometry(int(a.uid),sprite_top)
 		if missing_sprite:
 			# Original generic geometric DEV actor, not an approved ninja sprite.
 			field.draw_set_transform(p,0,Vector2.ONE*visual_scale)

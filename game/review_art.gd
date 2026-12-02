@@ -133,6 +133,7 @@ var review_clip_hashes: Dictionary={}
 var review_move_draws=0
 var clip_metadata: Dictionary={}
 var clip_draws: Dictionary={}
+var rendered_frame_binding:Dictionary={}
 var fallback_draws=0
 var directional_pose_draws=0
 var clone_draws=0
@@ -365,6 +366,7 @@ func product_coverage() -> Dictionary:
 	return counts
 
 func reset_battle() -> void:
+	rendered_frame_binding.clear()
 	body_scale_cache.clear()
 	d2_draws.clear()
 	d2_action_draws.clear()
@@ -445,7 +447,19 @@ func stable_body_scale(id:String)->float:
 	body_scale_cache[id]=factor
 	return factor
 
+func frame_geometry(uid:int,height:float)->Dictionary:
+	return {"height":height,"binding":rendered_frame_binding.get(uid,{}).duplicate()}
+
+func release_clip_available(id:String,dir:String)->bool:
+	var direction:String=dir.to_lower()
+	if character_overlay_revisions.get(id,"")=="v4":
+		if direction=="ne":direction="se"
+		elif direction=="nw":direction="sw"
+	var t:Texture2D=texture("animation/"+id+"/attack_"+direction+".png")
+	return t!=null and t.get_height()==112 and t.get_width()%96==0
+
 func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale: float=1.0,state: Dictionary={}) -> float:
+	rendered_frame_binding.erase(int(a.uid))
 	var id=str(state.get("render_id",a.id))
 	if bool(a.get("summon",false)) and SUMMON_ART.has(str(a.get("summon_skill",""))):
 		var prop:Texture2D=SUMMON_ART[str(a.summon_skill)]
@@ -509,6 +523,7 @@ func draw_actor(field: Control,a: Dictionary,p: Vector2,ticks: int,display_scale
 		elif not meta.is_empty():frame=frame_at(meta.frames,age,action in ["idle","move"])
 		field.draw_texture_rect_region(authored,dest,Rect2(frame*96,0,96,112))
 		record_clip(clip_path,frame)
+		rendered_frame_binding[int(a.uid)]={"path":clip_path,"sha256":str(review_clip_hashes.get(clip_path,"")),"frame":frame,"scale":scale_value,"foot":p}
 		authored_actor_draws+=1
 	elif action=="move" and walk!=null and bool(moving.get("right",false)) and int(moving.get("until",0))>=ticks and walk.get_width()==384 and walk.get_height()==112:
 		var frame=posmod(floori(float(ticks)/2.0),4)

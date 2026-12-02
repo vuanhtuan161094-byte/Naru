@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "masters": [
+    {
+      "id": "chidori-master",
+      "kind": "atlas-keypose",
+      "clip": "chidori-fork",
+      "frame": "peak",
+      "status": "candidate-source-keypose",
+      "notes": "Existing source recipe key pose, not original hand-drawn master. For visual selection and future replacement."
+    },
+    {
+      "id": "raikiri-master",
+      "kind": "atlas-keypose",
+      "clip": "raikiri-edge",
+      "frame": "peak",
+      "status": "candidate-source-keypose",
+      "notes": "Existing source recipe key pose, not original hand-drawn master."
+    },
+    {
+      "id": "kirin-master",
+      "kind": "transparent-png",
+      "path": "masters/kirin-master.png",
+      "sha256": "320a82ec036164b5b08c9f5a5adac84ceb050dcb266d9e5bd776662e0e3443ae",
+      "cell": 96,
+      "anchor": [
+        76,
+        82
+      ],
+      "status": "candidate-original-pixel",
+      "notes": "One original native 96px raster master, manually specified pixel clusters; not frame-by-frame animation. Head silhouette still needs visual approval. No concept-poster crop."
+    }
+  ]
+}
