@@ -85,11 +85,29 @@ func hand_charge(a:Dictionary,foot:Vector2,d:Vector2,p:float,heavy:bool)->void:
 	var sign_x:float=-1.0 if d.x<0.0 else 1.0
 	var now:float=float(live_sim.ticks)+fraction
 	var strength:float=smoothstep(0.04,0.55,p)
-	var scale_value:float=1.06 if heavy else 0.88
+	var height:float=float(actor_geometry.get(int(a.uid),{}).get("height",80.0))
+	var scale_value:float=clampf(height/83.0,0.82,1.8)*(1.12 if heavy else 1.0)
 	# The inward charge is subordinate to the bright forked contact arc.
-	cel("charge",clip_index("charge",p),hand,0.80*scale_value,0.70,0.0,sign_x<0.0)
-	var arc_i:int=2+posmod(floori(now*1.5),8)
-	cel("zap",arc_i,hand,lerpf(0.35,0.72,strength)*scale_value,0.85*strength,0.0,sign_x<0.0)
+	cel("charge",clip_index("charge",p),hand,0.90*scale_value,0.70,0.0,sign_x<0.0)
+	# Two independent authored forked arcs converge on the hand, with different
+	# phase/angle. Keep their ends rooted at the hand, not floating away.
+	var arc_i:int=2+posmod(floori(now*1.5),7)
+	var arc_j:int=2+posmod(floori(now*1.5)+3,7)
+	var arc_scale:float=lerpf(0.38,0.90,strength)*scale_value
+	cel("zap",arc_i,hand,arc_scale,0.98*strength,-0.53*sign_x,sign_x<0.0)
+	cel("zap",arc_j,hand,arc_scale*0.74,0.72*strength,0.85*sign_x,sign_x<0.0)
+
+func contact_body(world_point:Vector2)->Vector2:
+	var foot:Vector2=projection.call(world_point)
+	var nearest:float=1.5
+	var h:float=70.0
+	for raw in live_sim.actors:
+		var a:Dictionary=raw
+		var distance:float=Vector2(a.pos).distance_to(world_point)
+		if distance<nearest:
+			nearest=distance
+			h=float(actor_geometry.get(int(a.uid),{}).get("height",70.0))
+	return foot-Vector2(0,h*0.53)
 
 func direction_at(ev:Dictionary)->Vector2:
 	for j in range(live_sim.animation_events.size()-1,-1,-1):
@@ -145,17 +163,19 @@ func _draw()->void:
 		var age:float=(now-float(ev.tick))*0.05
 		if age<0.0 or age>=0.26:continue
 		var start:Vector2=projection.call(Vector2(ev.foot))-Vector2(0,30)
-		var end_at:Vector2=projection.call(Vector2(ev.point))-Vector2(0,30)
+		var end_at:Vector2=contact_body(Vector2(ev.point))
 		var v:Vector2=end_at-start
 		if v.length_squared()<0.01:continue
 		var d:Vector2=v.normalized()
-		var span:float=minf(v.length(),104.0 if id==RAIKIRI else 55.0)
+		var span:float=minf(v.length(),208.0 if id==RAIKIRI else 108.0)
 		var origin:Vector2=end_at-d*span
-		var opacity:float=1.0-smoothstep(0.11,0.26,age)
+		var opacity:float=1.0-smoothstep(0.10,0.26,age)
 		if id==RAIKIRI:
-			cel("thrust",contact_index("thrust",age,36.0),origin,clampf(span/96.0,0.35,1.20),opacity,v.angle())
+			# The authored source thrust is offset to a hand-origin. Scale uniformly
+			# to actual screen reach; keep its tip at the resolved target.
+			cel("thrust",contact_index("thrust",age,30.0),origin,clampf(span/112.0,0.35,1.86),opacity,v.angle())
 		else:
-			cel("zap",2+floori(age*30.0),origin.lerp(end_at,smoothstep(0.0,0.12,age)),0.64,0.72*opacity,v.angle())
+			cel("zap",2+floori(age*30.0),end_at,clampf(span/60.0,0.60,1.80),0.94*opacity,v.angle())
 		observed(id,"release")
 	var contacts:Array=[]
 	for raw in live_sim.art_events:
@@ -182,7 +202,7 @@ func _draw()->void:
 		if drawn.has(key):continue
 		drawn[key]=true
 		var foot:Vector2=projection.call(Vector2(ev.pos))
-		var body:Vector2=foot-Vector2(0,34)
+		var body:Vector2=contact_body(Vector2(ev.pos))
 		var d:Vector2=direction_at(ev)
 		if id==KIRIN:
 			var near_strike:bool=false
@@ -194,10 +214,11 @@ func _draw()->void:
 				strikes.append({"tick":int(ev.tick),"pos":foot})
 				var s:float=clampf((foot.y-8.0)/230.0,0.60,1.22)
 				cel("strike",contact_index("strike",age,30.0),foot,s,1.0-smoothstep(0.34,0.70,age))
-				cel("shock",contact_index("shock",age,30.0),foot,0.78,0.82*(1.0-smoothstep(0.22,0.68,age)))
+				cel("shock",contact_index("shock",age,30.0),foot,1.06,0.95*(1.0-smoothstep(0.20,0.68,age)))
 			cel("hit",floori(age*30.0),body,0.82,1.0-smoothstep(0.10,0.30,age))
 		else:
-			var scale_value:float=1.12 if id==RAIKIRI else 0.94
+			var scale_value:float=1.55 if id==RAIKIRI else 1.32
 			cel("zap",contact_index("zap",age,30.0),body,scale_value,1.0-smoothstep(0.22,0.64,age),d.angle())
 			cel("hit",floori(age*30.0),body,scale_value,1.0-smoothstep(0.10,0.30,age),d.angle())
+			if age<0.34:cel("shock",contact_index("shock",age,30.0),foot,0.64 if id==RAIKIRI else 0.46,0.44*(1.0-smoothstep(0.08,0.34,age)))
 		observed(id,"contact")
