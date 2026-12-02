@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "repository": "open-duelyst/duelyst",
+  "commit": "df697549cad25dae6f7a2a863989e2e380841a5b",
+  "license": "CC0-1.0",
+  "timing_source": "https://github.com/open-duelyst/duelyst/blob/df697549cad25dae6f7a2a863989e2e380841a5b/app/data/resources.js",
+  "notes": "Source frameDelay exact; candidate pivot and contact marker selected for review, not source gameplay markers. No approved runtime imports.",
+  "sources": [
+    {
+      "id": "mist-dragon-source",
+      "stem": "fx_f2_mistdragonseal",
+      "duration_ms": 80,
+      "pivot": [
+        90,
+        90
+      ],
+      "contact_frame": 16,
+      "frames": 31,
+      "png_git_sha": "a86303cd164510324e6816aaa9633a2da9555fd6",
+      "plist_git_sha": "baafad12229e605ee2c971d56fb20df21dfb3c82",
+      "note": "Kirin candidate: red seals and curled water-dragon silhouette; not canon lightning dragon. Full authored sequence."
+    },
+    {
+      "id": "blue-chain-source",
+      "stem": "fx_chainlightning",
+      "duration_ms": 40,
+      "pivot": [
+        0,
+        8
+      ],
+      "contact_frame": 2,
+      "frames": 6,
+      "png_git_sha": "8f60c7a1d822cad1404b9ed2836eaf56b36ed61f",
+      "plist_git_sha": "71ed71ca081d5a691781663badf8bd018c3bb9e0",
+      "note": "Raikiri directional support; small native bolt, not complete attack."
+    },
+    {
+      "id": "blue-plasma-source",
+      "stem": "fx_blueplasma_vertical",
+      "duration_ms": 80,
+      "pivot": [
+        23,
+        24
+      ],
+      "contact_frame": 2,
+      "frames": 8,
+      "png_git_sha": "e44472f9a762cc24afc1440e8e1b4e453715d487",
+      "plist_git_sha": "4a32f18021707bf04c7c2cda75ac940f48ed3cf0",
+      "note": "Chidori contact support; not complete hand-charge master."
+    }
+  ]
+}

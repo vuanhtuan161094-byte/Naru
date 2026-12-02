@@ -1,0 +1,31 @@
+name: Naru premium authored art acquisition
+on:
+  push:
+    branches: ['product/total-game-completion']
+    paths:
+      - 'tools/game-production/vfx-studio/masters/acquired/**'
+      - 'tools/game-production/vfx-studio/acquire_duelyst.py'
+      - '.github/workflows/naru-art-acquisition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import exact authored source animations into review only
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil
+          mkdir -p acquired-review
+          /usr/bin/python3 tools/game-production/vfx-studio/acquire_duelyst.py --out acquired-review
+          printf '%s\n' "$GITHUB_SHA" > acquired-review/BUILD_SHA.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NARU-Premium-Art-Source-Review
+          path: acquired-review/
+          if-no-files-found: warn
+          retention-days: 30
