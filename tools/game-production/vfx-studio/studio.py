@@ -26,6 +26,7 @@ def validate(c):
   require(re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+",e["recipe"]),"invalid recipe")
   require(6<=n<=240 and ((n+cols-1)//cols)*h<=8192 and 0<=lo<hi<=n,"invalid frame/peak range")
   require(isinstance(e["options"].get("seed"),int),"deterministic seed required")
+  require(e.get("render_mode","graded") in ("graded","native-ink"),"invalid render mode")
   names.add(name)
  require(names,"empty effects")
  for e in c.get("weapons",[]):

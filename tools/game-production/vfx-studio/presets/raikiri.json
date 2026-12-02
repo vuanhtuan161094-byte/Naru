@@ -108,7 +108,8 @@
         22,
         36
       ],
-      "visual_contact_frame": 0
+      "visual_contact_frame": 0,
+      "render_mode": "native-ink"
     },
     {
       "name": "raikiri-edge",
@@ -140,7 +141,8 @@
         1,
         7
       ],
-      "visual_contact_frame": 2
+      "visual_contact_frame": 2,
+      "render_mode": "native-ink"
     },
     {
       "name": "raikiri-arc",
@@ -169,7 +171,8 @@
         2,
         9
       ],
-      "visual_contact_frame": 2
+      "visual_contact_frame": 2,
+      "render_mode": "native-ink"
     },
     {
       "name": "raikiri-flash",
@@ -201,7 +204,8 @@
         0,
         4
       ],
-      "visual_contact_frame": 0
+      "visual_contact_frame": 0,
+      "render_mode": "native-ink"
     },
     {
       "name": "contact-spark",
@@ -232,7 +236,8 @@
         0,
         4
       ],
-      "visual_contact_frame": 0
+      "visual_contact_frame": 0,
+      "render_mode": "native-ink"
     }
   ],
   "weapons": [],

@@ -12,16 +12,22 @@ for(const e of cfg.effects){
  const {name,recipe:p,frames:n,options:opts}=e;
  const mod=await load("src/fx/"+p+".js"),fx=createFx(mod,opts);
  const f=createFrame(W,H,-AX,-AY),aw=COLS*W,ah=Math.ceil(n/COLS)*H;
- const result=Buffer.alloc(aw*ah*4),buf=new Uint8ClampedArray(W*H*4),energies=[];
+ const result=Buffer.alloc(aw*ah*4),buf=new Uint8ClampedArray(W*H*4),ink=new Uint8ClampedArray(W*H*4),energies=[];
  let nonblank=0,edgeFrames=0;
  for(let i=0;i<n;i++){
-  clearFrame(f);fx.draw(f);composite(f,buf,null,1);
+  clearFrame(f);fx.draw(f);composite(f,buf,null,1);if(e.render_mode==="native-ink")composite(f,ink,null,0);
   let energy=0,visible=0,edge=false;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
    const k=(y*W+x)*4,c=f.color[y*W+x],ca=c>>>24;
    let r=buf[k],g=buf[k+1],b=buf[k+2],a=buf[k+3];
    const v=Math.max(r,g,b),preserveDark=e.preserve_dark&&ca>=128&&v<75;
-   if(!preserveDark&&(a<cfg.grade.min_alpha||v<cfg.grade.min_value)){r=g=b=a=0;}
+   if(e.render_mode==="native-ink"){
+    // Only the authored color buffer defines the solid silhouette. Light-only pixels
+    // are a restricted translucent halo, never promoted to six-grade solid ink.
+    if(ca>=cfg.grade.min_alpha){r=ink[k];g=ink[k+1];b=ink[k+2];a=ca;}
+    else if(a>=cfg.grade.min_alpha&&v>=cfg.grade.min_value){a=Math.min(Math.round(a*0.32),58);}
+    else{r=g=b=a=0;}
+   }else if(!preserveDark&&(a<cfg.grade.min_alpha||v<cfg.grade.min_value)){r=g=b=a=0;}
    else if(!preserveDark){
     const signal=.55*v+.45*(r*54+g*183+b*19)/256;
     const q=cfg.grade.cuts.filter(t=>signal>=t).length;

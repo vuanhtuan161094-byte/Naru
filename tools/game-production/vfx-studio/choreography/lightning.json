@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "families": {
+    "chidori": {
+      "skill_ids": [
+        "NIN-002-S5",
+        "NIN-002-S6",
+        "NIN-112-S5",
+        "NIN-112-S7",
+        "NIN-127-S1",
+        "NIN-127-S3"
+      ],
+      "pose_requirements": [
+        "Cast",
+        "release/Attack",
+        "Hit"
+      ],
+      "tracks": [
+        {
+          "id": "gather",
+          "phase": "cast",
+          "clip": "chidori-charge",
+          "anchor": "hand",
+          "mode": "progress",
+          "frames": [
+            0,
+            41
+          ],
+          "window": [
+            0,
+            1
+          ],
+          "scale": 1.05,
+          "scale_by": "actor",
+          "alpha": 0.9,
+          "rotation": "none",
+          "mirror": true
+        },
+        {
+          "id": "fork-a",
+          "phase": "cast",
+          "clip": "chidori-fork",
+          "anchor": "hand",
+          "mode": "loop",
+          "frames": [
+            2,
+            8
+          ],
+          "window": [
+            0.15,
+            1
+          ],
+          "scale": 1.25,
+          "scale_by": "actor",
+          "alpha": 0.98,
+          "rotation": "none",
+          "angle": -0.7,
+          "mirror": true,
+          "fade_in": 0.25
+        },
+        {
+          "id": "fork-b",
+          "phase": "cast",
+          "clip": "chidori-fork",
+          "anchor": "hand",
+          "mode": "loop",
+          "frames": [
+            3,
+            9
+          ],
+          "window": [
+            0.35,
+            1
+          ],
+          "scale": 0.84,
+          "scale_by": "actor",
+          "alpha": 0.8,
+          "rotation": "none",
+          "angle": 1.25,
+          "mirror": true,
+          "fade_in": 0.2
+        },
+        {
+          "id": "surge",
+          "phase": "release",
+          "clip": "chidori-fork",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            2,
+            11
+          ],
+          "window": [
+            0,
+            0.3
+          ],
+          "scale": 1.25,
+          "scale_by": "reach",
+          "alpha": 0.98,
+          "rotation": "direction",
+          "fade_out": 0.55,
+          "reach": 125
+        },
+        {
+          "id": "flight",
+          "phase": "travel",
+          "clip": "chidori-fork",
+          "anchor": "projectile",
+          "mode": "loop",
+          "frames": [
+            2,
+            8
+          ],
+          "window": [
+            0,
+            1
+          ],
+          "scale": 0.84,
+          "scale_by": "fixed",
+          "alpha": 0.93,
+          "rotation": "none"
+        },
+        {
+          "id": "flash",
+          "phase": "contact",
+          "clip": "chidori-flash",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            0,
+            14
+          ],
+          "window": [
+            0,
+            0.52
+          ],
+          "scale": 1.45,
+          "scale_by": "fixed",
+          "alpha": 0.99,
+          "rotation": "direction",
+          "fade_out": 0.55
+        },
+        {
+          "id": "contact",
+          "phase": "contact",
+          "clip": "chidori-fork",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            2,
+            20
+          ],
+          "window": [
+            0,
+            0.6
+          ],
+          "scale": 1.35,
+          "scale_by": "fixed",
+          "alpha": 0.96,
+          "rotation": "direction",
+          "fade_out": 0.5
+        },
+        {
+          "id": "sparks",
+          "phase": "contact",
+          "clip": "contact-spark",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            0,
+            7
+          ],
+          "window": [
+            0,
+            0.25
+          ],
+          "scale": 0.9,
+          "scale_by": "fixed",
+          "alpha": 0.95,
+          "rotation": "direction",
+          "fade_out": 0.5
+        }
+      ]
+    },
+    "raikiri": {
+      "skill_ids": [
+        "NIN-004-S5"
+      ],
+      "pose_requirements": [
+        "Cast",
+        "release/Attack",
+        "Hit"
+      ],
+      "tracks": [
+        {
+          "id": "gather",
+          "phase": "cast",
+          "clip": "raikiri-charge",
+          "anchor": "hand",
+          "mode": "progress",
+          "frames": [
+            0,
+            35
+          ],
+          "window": [
+            0,
+            1
+          ],
+          "scale": 1,
+          "scale_by": "actor",
+          "alpha": 0.88,
+          "rotation": "none",
+          "mirror": true
+        },
+        {
+          "id": "directional",
+          "phase": "cast",
+          "clip": "raikiri-arc",
+          "anchor": "hand",
+          "mode": "loop",
+          "frames": [
+            2,
+            8
+          ],
+          "window": [
+            0.2,
+            1
+          ],
+          "scale": 1.15,
+          "scale_by": "actor",
+          "alpha": 0.98,
+          "rotation": "direction",
+          "fade_in": 0.35
+        },
+        {
+          "id": "lance",
+          "phase": "release",
+          "clip": "raikiri-edge",
+          "anchor": "release-origin",
+          "mode": "age",
+          "frames": [
+            2,
+            11
+          ],
+          "window": [
+            0,
+            0.3
+          ],
+          "scale": 1,
+          "scale_by": "reach",
+          "alpha": 1,
+          "rotation": "direction",
+          "reach": 245,
+          "fade_out": 0.6
+        },
+        {
+          "id": "surge",
+          "phase": "release",
+          "clip": "raikiri-arc",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            2,
+            10
+          ],
+          "window": [
+            0,
+            0.28
+          ],
+          "scale": 1.2,
+          "scale_by": "reach",
+          "alpha": 0.9,
+          "rotation": "direction",
+          "reach": 245,
+          "fade_out": 0.55
+        },
+        {
+          "id": "flight",
+          "phase": "travel",
+          "clip": "raikiri-arc",
+          "anchor": "projectile",
+          "mode": "loop",
+          "frames": [
+            2,
+            8
+          ],
+          "window": [
+            0,
+            1
+          ],
+          "scale": 0.85,
+          "scale_by": "fixed",
+          "alpha": 0.93,
+          "rotation": "none"
+        },
+        {
+          "id": "flash",
+          "phase": "contact",
+          "clip": "raikiri-flash",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            0,
+            20
+          ],
+          "window": [
+            0,
+            0.7
+          ],
+          "scale": 1.62,
+          "scale_by": "fixed",
+          "alpha": 0.98,
+          "rotation": "direction",
+          "fade_out": 0.6
+        },
+        {
+          "id": "contact",
+          "phase": "contact",
+          "clip": "raikiri-arc",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            2,
+            20
+          ],
+          "window": [
+            0,
+            0.62
+          ],
+          "scale": 1.44,
+          "scale_by": "fixed",
+          "alpha": 0.94,
+          "rotation": "direction",
+          "fade_out": 0.5
+        }
+      ]
+    },
+    "kirin": {
+      "skill_ids": [
+        "NIN-042-S5"
+      ],
+      "pose_requirements": [
+        "Cast",
+        "release",
+        "Hit"
+      ],
+      "holds": [
+        "kirin-dragon-master"
+      ],
+      "tracks": [
+        {
+          "id": "cloud",
+          "phase": "cast",
+          "clip": "kirin-cloud",
+          "anchor": "target-ground",
+          "mode": "progress",
+          "frames": [
+            0,
+            49
+          ],
+          "window": [
+            0,
+            1
+          ],
+          "scale": 1.35,
+          "scale_by": "sky",
+          "alpha": 0.95,
+          "rotation": "none",
+          "offset_y": -28
+        },
+        {
+          "id": "leader",
+          "phase": "cast",
+          "clip": "kirin-channel",
+          "anchor": "target-ground",
+          "mode": "progress",
+          "frames": [
+            8,
+            21
+          ],
+          "window": [
+            0.45,
+            1
+          ],
+          "scale": 1,
+          "scale_by": "sky",
+          "alpha": 0.75,
+          "rotation": "none",
+          "fade_in": 0.3
+        },
+        {
+          "id": "channel",
+          "phase": "contact",
+          "clip": "kirin-channel",
+          "anchor": "target-ground",
+          "mode": "age",
+          "frames": [
+            23,
+            45
+          ],
+          "window": [
+            0,
+            0.75
+          ],
+          "scale": 1,
+          "scale_by": "sky",
+          "alpha": 1,
+          "rotation": "none",
+          "fade_out": 0.5,
+          "primary_only": true
+        },
+        {
+          "id": "ground",
+          "phase": "contact",
+          "clip": "kirin-slam",
+          "anchor": "target-ground",
+          "mode": "age",
+          "frames": [
+            0,
+            25
+          ],
+          "window": [
+            0,
+            0.85
+          ],
+          "scale": 1.25,
+          "scale_by": "fixed",
+          "alpha": 0.94,
+          "rotation": "none",
+          "fade_out": 0.4,
+          "primary_only": true
+        },
+        {
+          "id": "thunder",
+          "phase": "contact",
+          "clip": "kirin-thunder",
+          "anchor": "target-ground",
+          "mode": "age",
+          "frames": [
+            4,
+            25
+          ],
+          "window": [
+            0,
+            0.73
+          ],
+          "scale": 1.1,
+          "scale_by": "fixed",
+          "alpha": 0.88,
+          "rotation": "none",
+          "fade_out": 0.5,
+          "primary_only": true
+        },
+        {
+          "id": "spark",
+          "phase": "contact",
+          "clip": "contact-spark",
+          "anchor": "target-body",
+          "mode": "age",
+          "frames": [
+            0,
+            8
+          ],
+          "window": [
+            0,
+            0.3
+          ],
+          "scale": 1,
+          "scale_by": "fixed",
+          "alpha": 0.95,
+          "rotation": "none",
+          "fade_out": 0.6
+        }
+      ]
+    }
+  }
+}

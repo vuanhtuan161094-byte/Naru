@@ -35,6 +35,17 @@
         "kirin-dragon-master"
       ],
       "rejected": "V2 and V2.1 composition"
+    },
+    {
+      "id": "naru-studio-v4",
+      "status": "candidate",
+      "scope": "native ink, compiled visual timeline and frame diagnostics",
+      "art_approval": false,
+      "holds": [
+        "kirin-dragon-master",
+        "frame-specific-hand-pivots",
+        "authored-release-poses"
+      ]
     }
   ],
   "rejected_methods": [

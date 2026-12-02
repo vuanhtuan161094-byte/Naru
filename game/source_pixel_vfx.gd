@@ -6,6 +6,7 @@ const RAIKIRI="NIN-004-S5"
 const KIRIN="NIN-042-S5"
 const CLIPS=["chidori-charge","chidori-fork","chidori-flash","contact-spark","raikiri-charge","raikiri-edge","raikiri-arc","raikiri-flash","kirin-cloud","kirin-channel","kirin-slam","kirin-thunder"]
 var meta:Dictionary={}
+var choreography:Dictionary={}
 var textures:Dictionary={}
 var pack_ready:bool=false
 var seen:Dictionary={}
@@ -23,7 +24,9 @@ func load_pack()->bool:
 	if not FileAccess.file_exists(ROOT+"manifest.json"):return false
 	var doc=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if not doc is Dictionary or int(doc.get("schema",0))!=1 or not str(doc.get("studio","")).begins_with("TND-V2@"):return false
-	if str(doc.get("profile",""))!="naru-lightning-rebuild-v3":return false
+	if str(doc.get("profile",""))!="naru-studio-v4":return false
+	choreography=doc.get("choreography",{})
+	if choreography.size()!=3:return false
 	meta=doc.get("clips",{})
 	for key in CLIPS:
 		if not meta.has(key) or not ResourceLoader.exists(ROOT+key+".png"):return false
@@ -104,35 +107,45 @@ func direction_at(ev:Dictionary)->Vector2:
 		if d.length_squared()>0.01:return d.normalized()
 	return Vector2.RIGHT
 
-func charge_chidori(a:Dictionary,foot:Vector2,d:Vector2,p:float,now:float)->void:
-	var hand:Vector2=hand_point(a,foot,d)
-	var s:float=ratio(a)
-	var gain:float=smoothstep(0.07,0.52,p)
-	var n:int=2+posmod(floori(now*1.4),7)
-	# Charged fingers: a dense central core and two asymmetric fork channels.
-	# Three individually animated source cels, not an enlarged circular orb.
-	cel("chidori-charge",clip_index("chidori-charge",p),hand,1.14*s,0.83,0.0,d.x<0.0)
-	cel("chidori-fork",n,hand,(0.48+0.70*gain)*s,0.94*gain,-0.72 if d.x>=0 else 0.72,d.x<0)
-	cel("chidori-fork",2+posmod(n+3,7),hand,(0.35+0.60*gain)*s,0.73*gain,1.45 if d.x>=0 else -1.45,d.x<0)
-
-func charge_raikiri(a:Dictionary,foot:Vector2,d:Vector2,p:float,now:float)->void:
-	var hand:Vector2=hand_point(a,foot,d)
-	var s:float=ratio(a)
-	var gain:float=smoothstep(0.20,0.72,p)
-	# Tight energy at the hand, directional electric channels instead of
-	# Chidori's radially splayed silhouette.
-	cel("raikiri-charge",clip_index("raikiri-charge",p),hand,0.96*s,0.87,0.0,d.x<0)
-	var n:int=2+posmod(floori(now*1.5),6)
-	cel("raikiri-arc",n,hand,1.12*s,0.96*gain,d.angle())
-	cel("raikiri-arc",2+posmod(n+2,6),hand,0.74*s,0.75*gain,d.angle()+0.30)
-
-func charge_kirin(aim:Vector2,p:float)->void:
-	var s:float=clampf((aim.y-10.0)/230.0,0.55,1.65)
-	# Wide boiling cloud and pre-contact leader, both from Studio. No bolt hit
-	# or ground explosion occurs in this phase. Dragon master remains HOLD.
-	cel("kirin-cloud",clip_index("kirin-cloud",p),aim-Vector2(0,32)*s,s*1.55,0.92)
-	var leader:float=smoothstep(0.45,1.0,p)
-	if leader>0.0:cel("kirin-channel",clampi(8+roundi(leader*13.0),8,21),aim,s,0.68*leader)
+# Declarative visual tracks compiled and checked by Studio. No gameplay writes.
+func play_phase(id:String,phase:String,u:float,now:float,ctx:Dictionary)->void:
+	var group:Dictionary=choreography.get(family(id),{})
+	for raw in group.get("tracks",[]):
+		var t:Dictionary=raw
+		if str(t.phase)!=phase:continue
+		if bool(t.get("primary_only",false)) and not bool(ctx.get("primary",true)):continue
+		var lo:float=float(t.window[0])
+		var hi:float=float(t.window[1])
+		if u<lo or u>=hi:continue
+		var p:float=clampf((u-lo)/(hi-lo),0.0,0.999)
+		var start:int=int(t.frames[0])
+		var end:int=int(t.frames[1])
+		var idx:int=start
+		match str(t.mode):
+			"progress":idx=clampi(start+floori(p*float(end-start+1)),start,end)
+			"loop":idx=start+posmod(floori(now*1.5),end-start+1)
+			"age":idx=start+floori((u-lo)*float(meta[str(t.clip)].fps))
+		if idx>end:continue
+		var at:Vector2=ctx.get(str(t.anchor),Vector2.ZERO)
+		var d:Vector2=ctx.get("direction",Vector2.RIGHT)
+		var scale_value:float=float(t.scale)
+		match str(t.scale_by):
+			"actor":scale_value*=float(ctx.get("actor_scale",1.0))
+			"sky":scale_value*=clampf((at.y-10.0)/230.0,0.55,1.65)
+			"reach":
+				var length_px:float=minf(float(ctx.get("reach",100.0)),float(t.get("reach",125.0)))
+				scale_value*=clampf(length_px/(118.0 if id==RAIKIRI else 65.0),0.45,2.0)
+				if str(t.anchor)=="release-origin":at=Vector2(ctx.get("target-body",at))-d*length_px
+		var angle:float=float(t.get("angle",0.0))
+		if str(t.rotation)=="direction":angle+=d.angle()
+		elif d.x<0.0:angle=-angle
+		at.y+=float(t.get("offset_y",0.0))*scale_value
+		var alpha:float=float(t.alpha)
+		var fi:float=float(t.get("fade_in",0.0))
+		var fo:float=float(t.get("fade_out",0.0))
+		if fi>0.0:alpha*=smoothstep(0.0,fi,p)
+		if fo>0.0:alpha*=1.0-smoothstep(1.0-fo,1.0,p)
+		cel(str(t.clip),idx,at,scale_value,alpha,angle,bool(t.get("mirror",false)) and d.x<0.0)
 
 func release_visual(ev:Dictionary,now:float)->void:
 	var id:String=str(ev.skill_id)
@@ -140,21 +153,10 @@ func release_visual(ev:Dictionary,now:float)->void:
 	var age:float=(now-float(ev.tick))*0.05
 	if age<0.0 or age>=0.30:return
 	var target:Vector2=contact_body(Vector2(ev.point))
-	var start:Vector2=Vector2(projection.call(Vector2(ev.foot)))-Vector2(0,34)
-	var v:Vector2=target-start
+	var origin:Vector2=Vector2(projection.call(Vector2(ev.foot)))-Vector2(0,34)
+	var v:Vector2=target-origin
 	if v.length_squared()<0.01:return
-	var d:Vector2=v.normalized()
-	var opacity:float=1.0-smoothstep(0.13,0.30,age)
-	if id==RAIKIRI:
-		# One source lance, aligned from the real release toward the target.
-		var span:float=minf(v.length(),245.0)
-		var origin:Vector2=target-d*span
-		cel("raikiri-edge",timed("raikiri-edge",age),origin,clampf(span/118.0,0.42,2.08),opacity,v.angle())
-		cel("raikiri-arc",2+floori(age*30.0),target,clampf(span/72.0,0.82,2.2),0.83*opacity,v.angle())
-	else:
-		# Compact jagged electrical surge. The tip ends at the real target.
-		var span:float=minf(v.length(),125.0)
-		cel("chidori-fork",2+floori(age*30.0),target,clampf(span/65.0,0.65,1.9),opacity,v.angle())
+	play_phase(id,"release",age,now,{"target-body":target,"release-origin":origin,"direction":v.normalized(),"reach":v.length()})
 	observed(id,"release")
 
 func _draw()->void:
@@ -172,9 +174,7 @@ func _draw()->void:
 			var aim:Vector2=projection.call(Vector2(a.pending.get("aim",a.pos)))
 			var d:Vector2=(aim-foot).normalized()
 			if d.length_squared()<0.01:d=Vector2.RIGHT
-			if id==KIRIN:charge_kirin(aim,p)
-			elif id==RAIKIRI:charge_raikiri(a,foot,d,p,now)
-			else:charge_chidori(a,foot,d,p,now)
+			play_phase(id,"cast",minf(p,0.999),now,{"hand":hand_point(a,foot,d),"target-ground":aim,"target-body":contact_body(Vector2(a.pending.get("aim",a.pos))),"direction":d,"actor_scale":ratio(a)})
 			observed(id,"charge")
 	if projectiles_on:
 		for raw in live_sim.projectiles:
@@ -184,8 +184,7 @@ func _draw()->void:
 			var a:Dictionary=live_sim.actor_by_uid(int(q.source))
 			if a.is_empty():continue
 			var point:Vector2=projection.call(Vector2(q.get("pos",a.pos)))-Vector2(0,16)
-			var name:String="raikiri-arc" if id==RAIKIRI else "chidori-fork"
-			cel(name,2+posmod(floori(now*1.5),7),point,0.85,0.93)
+			play_phase(id,"travel",0.0,now,{"projectile":point,"direction":Vector2.RIGHT})
 			observed(id,"travel")
 	if not casts:return
 	for raw in live_sim.animation_events:
@@ -218,26 +217,12 @@ func _draw()->void:
 		var foot:Vector2=projection.call(Vector2(ev.pos))
 		var body:Vector2=contact_body(Vector2(ev.pos))
 		var d:Vector2=direction_at(ev)
+		var primary:bool=true
 		if id==KIRIN:
-			var near_strike:bool=false
 			for previous in strikes:
 				if absi(int(previous.tick)-int(ev.tick))<=4 and Vector2(previous.pos).distance_to(foot)<160.0:
-					near_strike=true
+					primary=false
 					break
-			if not near_strike:
-				strikes.append({"tick":int(ev.tick),"pos":foot})
-				var s:float=clampf((foot.y-10.0)/230.0,0.55,1.65)
-				# A single electric channel and layered ground discharge, rubble,
-				# residual arcs. Ground effects begin only on confirmed contact.
-				cel("kirin-slam",timed("kirin-slam",age),foot,1.25,0.90*(1.0-smoothstep(0.50,0.85,age)))
-				cel("kirin-thunder",timed("kirin-thunder",age),foot,1.15,0.82*(1.0-smoothstep(0.28,0.73,age)))
-				cel("kirin-channel",timed("kirin-channel",age),foot,s,1.0-smoothstep(0.40,0.75,age))
-			cel("contact-spark",floori(age*30.0),body,1.0,1.0-smoothstep(0.10,0.30,age))
-		elif id==RAIKIRI:
-			cel("raikiri-flash",timed("raikiri-flash",age),body,1.62,0.96*(1.0-smoothstep(0.28,0.70,age)),d.angle())
-			cel("raikiri-arc",timed("raikiri-arc",age),body,1.44,0.94*(1.0-smoothstep(0.22,0.62,age)),d.angle())
-		else:
-			cel("chidori-flash",timed("chidori-flash",age),body,1.25,0.95*(1.0-smoothstep(0.18,0.52,age)),d.angle())
-			cel("chidori-fork",timed("chidori-fork",age),body,1.34,0.95*(1.0-smoothstep(0.20,0.60,age)),d.angle())
-			cel("contact-spark",floori(age*30.0),body,0.85,0.90*(1.0-smoothstep(0.08,0.25,age)),d.angle())
+			if primary:strikes.append({"tick":int(ev.tick),"pos":foot})
+		play_phase(id,"contact",age,now,{"target-ground":foot,"target-body":body,"direction":d,"primary":primary})
 		observed(id,"contact")
