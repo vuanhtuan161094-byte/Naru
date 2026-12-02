@@ -1,0 +1,69 @@
+name: P2 six jutsu visual review
+on:
+  push:
+    branches: [art/vfx-factory-fast]
+    paths:
+      - 'art/external/p2_six_jutsu_composition.html'
+      - '.github/workflows/p2-six-jutsu-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare browser and encoder
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
+      - name: Capture actual browser canvas
+        run: |
+          mkdir -p p2-evidence
+          printf '%s\n' "$GITHUB_SHA" > p2-evidence/BUILD_SHA.txt
+          python3 - <<'PY'
+          import base64,json,pathlib,subprocess,tempfile,math
+          from playwright.sync_api import sync_playwright
+          out=pathlib.Path("p2-evidence").resolve()
+          uri=pathlib.Path("art/external/p2_six_jutsu_composition.html").resolve().as_uri()
+          report={}
+          fps=20
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+              page=browser.new_page(viewport={"width":1100,"height":720})
+              errors=[]
+              page.on("pageerror",lambda e:errors.append(str(e)))
+              page.goto(uri)
+              page.wait_for_function("window.P2 && window.P2.ready()",timeout=30000)
+              skills=page.evaluate("window.P2.skills")
+              for skill,spec in skills.items():
+                  with tempfile.TemporaryDirectory() as d:
+                      path=pathlib.Path(d)
+                      count=math.ceil(spec["duration"]*fps)
+                      captures=[]
+                      for i in range(count):
+                          t=i/fps
+                          r=page.evaluate("""([id,t])=>{const status=window.P2.frame(id,t);return {status,png:document.getElementById('c').toDataURL('image/png').split(',')[1]}}""",[skill,t])
+                          data=base64.b64decode(r["png"])
+                          (path/f"{i:04d}.png").write_bytes(data)
+                          captures.append(r["status"])
+                      subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-framerate",str(fps),"-i",str(path/"%04d.png"),"-c:v","libx264","-pix_fmt","yuv420p","-crf","18",str(out/f"{skill}.mp4")],check=True)
+                      sample={"chidori":2.30,"raikiri":1.84,"gokakyu":2.02,"kirin":3.10,"suiryudan":2.40,"kamui":2.50}[skill]
+                      (out/f"{skill}.png").write_bytes((path/f"{min(count-1,round(sample*fps)):04d}.png").read_bytes())
+                      report[skill]={"frames":count,"fps":fps,"duration":spec["duration"],"grade":spec["grade"],"status":"BROWSER_CAPTURED","unique_statuses":sorted(set(captures))}
+              browser.close()
+              if errors: raise RuntimeError(errors)
+          (out/"REPORT.json").write_text(json.dumps({"skills":report,"note":"Browser choreography capture only, not Godot or Studio acceptance."},indent=2))
+          with (out/"concat.txt").open("w") as f:
+              for s in report:f.write("file '"+s+".mp4'\n")
+          subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(out/"concat.txt"),"-c","copy",str(out/"P2-six-jutsu.mp4")],check=True)
+          (out/"concat.txt").unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NARU-P2-SIX-JUTSU-BROWSER-REVIEW
+          path: p2-evidence/
+          if-no-files-found: warn
