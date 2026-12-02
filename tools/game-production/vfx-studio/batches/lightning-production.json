@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "lightning-production",
+  "jobs": [
+    {
+      "preset": "chidori",
+      "output": "chidori"
+    },
+    {
+      "preset": "raikiri",
+      "output": "raikiri"
+    },
+    {
+      "preset": "kirin",
+      "output": "kirin"
+    }
+  ]
+}

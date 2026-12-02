@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "id": "kirin",
+  "status": "candidate",
+  "source": {
+    "url": "https://github.com/patch-gg/pixelfx.git",
+    "sha": "5294518ce7c72e48b6100a744596e0acf57f2826",
+    "license": "MIT"
+  },
+  "cell": [
+    320,
+    320
+  ],
+  "anchor": [
+    160,
+    264
+  ],
+  "columns": 8,
+  "fps": 30,
+  "manifest": "atlas-manifest.json",
+  "grade": {
+    "min_alpha": 15,
+    "min_value": 54,
+    "cuts": [
+      86,
+      120,
+      161,
+      201,
+      247
+    ],
+    "ramp": [
+      [
+        24,
+        28,
+        92
+      ],
+      [
+        58,
+        45,
+        158
+      ],
+      [
+        52,
+        80,
+        232
+      ],
+      [
+        19,
+        156,
+        246
+      ],
+      [
+        63,
+        229,
+        255
+      ],
+      [
+        230,
+        251,
+        255
+      ]
+    ]
+  },
+  "effects": [
+    {
+      "name": "storm",
+      "recipe": "lightning/storm-cloud",
+      "frames": 48,
+      "options": {
+        "palette": [
+          "#161c43",
+          "#4239bb",
+          "#245cfa",
+          "#00baff",
+          "#50efff",
+          "#b6f5ff",
+          "#e8ffff"
+        ],
+        "sparks": [
+          "#e8ffff",
+          "#50efff",
+          "#00baff",
+          "#4239bb"
+        ],
+        "seed": 8,
+        "light": 0.8
+      },
+      "peak_window": [
+        20,
+        47
+      ],
+      "preserve_dark": true
+    },
+    {
+      "name": "strike",
+      "recipe": "lightning/lightning-strike",
+      "frames": 90,
+      "options": {
+        "palette": [
+          "#161c43",
+          "#4239bb",
+          "#245cfa",
+          "#00baff",
+          "#50efff",
+          "#b6f5ff",
+          "#e8ffff"
+        ],
+        "sparks": [
+          "#e8ffff",
+          "#50efff",
+          "#00baff",
+          "#4239bb"
+        ],
+        "seed": 5,
+        "light": 0.9
+      },
+      "peak_window": [
+        23,
+        31
+      ]
+    },
+    {
+      "name": "shock",
+      "recipe": "lightning/thunderclap",
+      "frames": 57,
+      "options": {
+        "palette": [
+          "#161c43",
+          "#4239bb",
+          "#245cfa",
+          "#00baff",
+          "#50efff",
+          "#b6f5ff",
+          "#e8ffff"
+        ],
+        "sparks": [
+          "#e8ffff",
+          "#50efff",
+          "#00baff",
+          "#4239bb"
+        ],
+        "seed": 6,
+        "reach": 88,
+        "actor": {
+          "mask": {
+            "w": 1,
+            "h": 1,
+            "data": [
+              0
+            ]
+          },
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "pixels": [
+            0
+          ]
+        },
+        "light": 0.75
+      },
+      "peak_window": [
+        4,
+        12
+      ],
+      "preserve_dark": true
+    },
+    {
+      "name": "hit",
+      "recipe": "impacts/hit-spark",
+      "frames": 16,
+      "options": {
+        "palette": [
+          "#161c43",
+          "#4239bb",
+          "#245cfa",
+          "#00baff",
+          "#50efff",
+          "#b6f5ff",
+          "#e8ffff"
+        ],
+        "sparks": [
+          "#e8ffff",
+          "#50efff",
+          "#00baff",
+          "#4239bb"
+        ],
+        "seed": 4,
+        "height": 20,
+        "y": 20,
+        "aim": 0.1,
+        "light": 0.85
+      },
+      "peak_window": [
+        0,
+        4
+      ]
+    }
+  ],
+  "weapons": [],
+  "runtime": {
+    "scene": "tests/lightning_vfx_lab.tscn",
+    "script": "game/source_pixel_vfx.gd",
+    "skills": [
+      "NIN-042-S5"
+    ],
+    "gameplay_authority": false
+  }
+}

@@ -4,8 +4,7 @@ name: Naru product UI Web and native smoke
     branches: ['product/total-game-completion']
     paths:
       - 'game/**'
-      - 'tools/prepare_naru_pixel_vfx.py'
-      - 'tools/author_lightning_r4.py'
+      - 'tools/game-production/vfx-studio/**'
       - 'tests/lightning_vfx_lab.*'
       - 'tests/web-smoke.cjs'
       - 'tools/build_power_wiki.py'
@@ -34,12 +33,27 @@ jobs:
           curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
           unzip -q /tmp/godot.zip -d /tmp/godot
           chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
-      - name: Prepare authored pixel VFX before import
+      - name: Bake Naru lightning batch with imported TND Studio V2
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-pil
-          /usr/bin/python3 tools/prepare_naru_pixel_vfx.py
+          P=tools/game-production/vfx-studio
+          /usr/bin/python3 "$P/studio.py" check-presets
+          /usr/bin/python3 "$P/batch.py" plan --batch "$P/batches/lightning-production.json"
+          git clone --quiet https://github.com/patch-gg/pixelfx.git "$RUNNER_TEMP/naru-pixelfx"
+          git -C "$RUNNER_TEMP/naru-pixelfx" checkout --detach 5294518ce7c72e48b6100a744596e0acf57f2826
+          /usr/bin/python3 "$P/build_naru_pack.py" --source "$RUNNER_TEMP/naru-pixelfx" --cache "$RUNNER_TEMP/naru-studio-cache"
+      - name: Upload Studio batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NARU-Studio-V2-Batch
+          path: |
+            art/vfx/pixel_source_evidence/
+            assets/production/pixel_vfx/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Assemble approved public art and import project
         run: |
           set -euo pipefail

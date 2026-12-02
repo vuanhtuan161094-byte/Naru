@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "upstream": {
+    "repository": "vuanhtuan161094-byte/tutiennhandoi",
+    "sha": "a360a775c34cee6c90fbb73d7187bd0b66767b3e",
+    "run": 46778225555,
+    "artifact": 15556141838
+  },
+  "approvals": [
+    {
+      "id": "tnd-blue-wow",
+      "scope": "external-project-lab-style-reference",
+      "status": "owner-approved-in-source-project",
+      "sha": "3dbf10421bed04e5c0f3119b901433ab1f1fe432",
+      "run": 46618452017,
+      "artifact": 15470538830
+    },
+    {
+      "id": "naru-vfx01",
+      "scope": "retained-by-owner",
+      "sha": "c9deebc57b123761dedbfa2dcab4366b0f09b507"
+    },
+    {
+      "id": "lightning-production",
+      "status": "candidate",
+      "scope": "Naru runtime and focused review",
+      "art_approval": false
+    }
+  ],
+  "rejected_methods": [
+    "poster crop",
+    "invented gameplay contact",
+    "code-rasterized R4 hero silhouettes as approved art",
+    "CI-only art approval"
+  ]
+}

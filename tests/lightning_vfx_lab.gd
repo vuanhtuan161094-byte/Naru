@@ -79,4 +79,4 @@ func _draw()->void:
 	fx.present(fixture,identity,position_of,clampf(maxf(0.0,age)*20.0-tick,0.0,0.999),true,false,{1:{"height":h}})
 	var font:Font=ThemeDB.fallback_font
 	draw_string(font,Vector2(28,38),mode.to_upper()+" | "+ninja_id+" | CONTROLLED VFX REVIEW",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color.WHITE)
-	draw_string(font,Vector2(28,65),"R4 hero cels + authored source layers / fixture contact (not live PvE)",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))
+	draw_string(font,Vector2(28,65),"TND Studio V2 source recipes / fixture contact (not live PvE)",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#e1eced"))

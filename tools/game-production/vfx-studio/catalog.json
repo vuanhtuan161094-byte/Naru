@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "palettes": {
+    "lightning_blue": {
+      "ramp": [
+        [
+          24,
+          28,
+          92
+        ],
+        [
+          58,
+          45,
+          158
+        ],
+        [
+          52,
+          80,
+          232
+        ],
+        [
+          19,
+          156,
+          246
+        ],
+        [
+          63,
+          229,
+          255
+        ],
+        [
+          230,
+          251,
+          255
+        ]
+      ],
+      "status": "TND-owner-approved-style-reference-only"
+    }
+  },
+  "families": [
+    {
+      "id": "chidori",
+      "shape": "contact",
+      "recipes": [
+        "lightning/charge-up",
+        "lightning/zap-hit",
+        "impacts/hit-spark"
+      ]
+    },
+    {
+      "id": "raikiri",
+      "shape": "directional",
+      "recipes": [
+        "lightning/charge-up",
+        "melee/thrust",
+        "lightning/zap-hit"
+      ]
+    },
+    {
+      "id": "kirin",
+      "shape": "ground-target",
+      "recipes": [
+        "lightning/storm-cloud",
+        "lightning/lightning-strike",
+        "lightning/thunderclap"
+      ]
+    }
+  ],
+  "note": "Naru skill IDs, cast, targets and mechanics are owned by the existing registry. No invented hits or skill timings."
+}
