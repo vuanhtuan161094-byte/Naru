@@ -1,0 +1,30 @@
+name: Nikki R3 Native Bundle Decode Audit
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/audit_native_bundles.py'
+      - '.github/workflows/nikki-r3-bundles.yml'
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install decoder
+        run: python3 -m pip install UnityPy
+      - name: Restore original
+        run: python3 research/nikki-native-r2/restore_original_r3.py --repo "$RUNNER_TEMP/nikki-r3-source" --report "$RUNNER_TEMP/nikki-r3-source-receipt.json"
+      - name: Decode all native bundles in memory
+        run: python3 research/nikki-native-r2/audit_native_bundles.py --repo "$RUNNER_TEMP/nikki-r3-source" --report "$RUNNER_TEMP/nikki-r3-bundle-receipt.json"
+      - name: Report aggregate metadata only and remove source
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/nikki-r3-bundle-receipt.json"; then
+            cat "$RUNNER_TEMP/nikki-r3-bundle-receipt.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -rf "$RUNNER_TEMP/nikki-r3-source"

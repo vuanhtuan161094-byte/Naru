@@ -1,0 +1,28 @@
+{
+  "ci_run": 52264279505,
+  "job_id": 161625413719,
+  "source_commit": "247db1578231331165f0f665706197790efb86e3",
+  "source_integrity_pass": true,
+  "files": 6717,
+  "bytes": 305623702,
+  "unique_git_blobs": 6679,
+  "missing": 0,
+  "hash_mismatches": 0,
+  "png": 1492,
+  "bundles": 1741,
+  "signatures": {
+    "UnityRaw": 1741
+  },
+  "editor_versions": {
+    "4.3.0f4": 142,
+    "4.5.0f6": 1599
+  },
+  "metadata_items": 93,
+  "metadata_without_bundle": [],
+  "map_count": 2,
+  "level_count": 10,
+  "desktop_patch_sha256": "dcba54ffb0e659370b89be59303054ccffbb14b6455ded8108a4b32ab849f959",
+  "runtime_test": "NOT_RUN",
+  "source_retained": false,
+  "web_migration": "HOLD"
+}
