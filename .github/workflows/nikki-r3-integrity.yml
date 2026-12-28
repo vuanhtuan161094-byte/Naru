@@ -1,0 +1,35 @@
+name: Nikki R3 Source Integrity (no asset publication)
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/restore_original_r3.py'
+      - '.github/workflows/nikki-r3-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recover pinned original and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile research/nikki-native-r2/restore_original_r3.py
+          python3 research/nikki-native-r2/restore_original_r3.py --repo "$RUNNER_TEMP/nikki-r3-source" --report "$RUNNER_TEMP/nikki-r3-receipt.json" --patch-desktop
+      - name: Report only non-asset metadata
+        if: always()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/nikki-r3-receipt.json"; then
+            echo '## Source integrity receipt (not runtime acceptance)' >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/nikki-r3-receipt.json" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -rf "$RUNNER_TEMP/nikki-r3-source"
