@@ -25,10 +25,22 @@ jobs:
         run: python3 research/nikki-native-r2/build_r6c.py --repo "$RUNNER_TEMP/nikki-original" --out "$RUNNER_TEMP/nikki-web"
       - name: Test real offline browser gameplay
         run: python3 research/nikki-native-r2/test_r6c.py --out "$RUNNER_TEMP/nikki-web"
+      - name: Encrypt approved private delivery files
+        run: |
+          python3 -m pip install cryptography
+          python3 research/nikki-native-r2/encrypt_r6c.py --out "$RUNNER_TEMP/nikki-web" --encrypted "$RUNNER_TEMP/nikki-encrypted/Nikki_R6C_PRIVATE.nk6" --public research/nikki-native-r2/r6c-recipient-public.pem
+      - name: Upload ciphertext only
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nikki-R6C-PRIVATE-ENCRYPTED
+          path: ${{ runner.temp }}/nikki-encrypted/Nikki_R6C_PRIVATE.nk6
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
       - name: Record only receipts; erase private research output
         if: always()
         run: |
           for f in build-receipt.json runtime-receipt.json; do
             if test -f "$RUNNER_TEMP/nikki-web/$f"; then cat "$RUNNER_TEMP/nikki-web/$f" >> "$GITHUB_STEP_SUMMARY"; fi
           done
-          rm -rf "$RUNNER_TEMP/nikki-original" "$RUNNER_TEMP/nikki-web"
+          rm -rf "$RUNNER_TEMP/nikki-original" "$RUNNER_TEMP/nikki-web" "$RUNNER_TEMP/nikki-encrypted"
