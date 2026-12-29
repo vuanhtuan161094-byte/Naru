@@ -1,0 +1,28 @@
+name: Nikki R4 Original CSharp Logic Smoke
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/R4_HeadlessHarness.cs'
+      - 'research/nikki-native-r2/test_original_logic_r4.py'
+      - '.github/workflows/nikki-r4-logic.yml'
+permissions:
+  contents: read
+jobs:
+  original-logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore original and audit hashes
+        run: python3 research/nikki-native-r2/restore_original_r3.py --repo "$RUNNER_TEMP/nikki-r4-source" --report "$RUNNER_TEMP/r4-integrity.json" --patch-desktop
+      - name: Compile and run original CSharp logic
+        run: python3 research/nikki-native-r2/test_original_logic_r4.py --repo "$RUNNER_TEMP/nikki-r4-source" --work "$RUNNER_TEMP/nikki-r4-dotnet"
+      - name: Remove original source and executable
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/nikki-r4-source" "$RUNNER_TEMP/nikki-r4-dotnet"

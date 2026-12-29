@@ -1,0 +1,12 @@
+{
+  "run_id": 52264537306,
+  "job_id": 161626254814,
+  "decoder": "UnityPy 1.25.4",
+  "bundles_opened": 1741,
+  "textures_decoded": 2545,
+  "bundle_errors": 0,
+  "texture_errors": 0,
+  "format": 13,
+  "source_retained": false,
+  "unity_play_mode": "NOT_RUN"
+}
