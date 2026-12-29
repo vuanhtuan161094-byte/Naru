@@ -1,0 +1,46 @@
+name: Nikki R5 Unity environment gate
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - '.github/workflows/nikki-r5-engine-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine-preflight:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check installed editor and configured GameCI activation inputs
+        shell: pwsh
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          $found = @()
+          foreach ($root in @("C:\Program Files\Unity\Hub\Editor", "C:\Program Files\Unity", "C:\Program Files (x86)\Unity")) {
+            if (Test-Path $root) {
+              $found += @(Get-ChildItem $root -Filter Unity.exe -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+            }
+          }
+          $personal = -not [string]::IsNullOrWhiteSpace($env:UNITY_LICENSE)
+          $professional = (-not [string]::IsNullOrWhiteSpace($env:UNITY_SERIAL)) -and (-not [string]::IsNullOrWhiteSpace($env:UNITY_EMAIL)) -and (-not [string]::IsNullOrWhiteSpace($env:UNITY_PASSWORD))
+          $receipt = [ordered]@{
+            installed_editor_count = @($found | Select-Object -Unique).Count
+            license_file_input_configured = $personal
+            serial_credentials_configured = $professional
+            valid_activation_verified = $false
+            native_play_mode = "NOT_RUN"
+            asset_audit_repeated = $false
+          }
+          $json = $receipt | ConvertTo-Json
+          Write-Output $json
+          $json | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          if (-not $personal -and -not $professional) {
+            Write-Output "::error::BLOCKED: No standard GameCI activation inputs configured in this repository. Existing activated private workstation is an alternative."
+            exit 1
+          }
+          Write-Output "Activation inputs present; their validity and legacy editor compatibility remain unverified. This is preflight only."
