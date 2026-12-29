@@ -49,6 +49,7 @@ for x in xml("gameItemData.xml").findall("GameItemDataBaseBean"):
         mapping.append({"id":id,"suffix":suffix,"name":name,"source":origin})
         if suffix==0: row["icon"]=key
         elif suffix in (1,2): row["layers"].append(key)
+        elif suffix==9 and not any(k in named for k in (1,2)): row["layers"].append(key)
     if not row["layers"] or "icon" not in row: unresolved.append({"id":id,"names":list(named)})
     items.append(row)
 if unresolved: raise SystemExit("Unresolved native asset roles: "+json.dumps(unresolved))
