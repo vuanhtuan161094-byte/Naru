@@ -1,0 +1,58 @@
+{
+  "baseline_sha256": "a571a7a1f4e37df7c31f81bc11626f502fef8d7fa14e62130428191c67a80de4",
+  "source": "247db1578231331165f0f665706197790efb86e3",
+  "remaining_reviewed": 510,
+  "classified": 407,
+  "proposed": 403,
+  "added": 290,
+  "total": 455,
+  "hold": 220,
+  "unchanged_165": true,
+  "original_source_metadata_invented": false,
+  "html_sha256": "a4e380c33418dcd22c8b5b0aca3ab5cdcba191427c0963b51bbd22eca75627a6",
+  "html_bytes": 73166323,
+  "baseline_commit": "5fa7665c3b86c3c8fd8748e9ceb5c9e2339f5bd8",
+  "static_old_165_unchanged": true,
+  "static_old_assets_660_unchanged": true,
+  "legacy_data_unchanged": true,
+  "game_script_except_display_label_unchanged": true,
+  "visual_previews": 318,
+  "visual_rejected": 28,
+  "new_layers": 386,
+  "category_counts": {
+    "1": 36,
+    "5": 23,
+    "6": 83,
+    "2": 16,
+    "3": 54,
+    "4": 20,
+    "0": 58
+  },
+  "runtime": {
+    "mode": "Chromium DOM fixture with full registry and actual assets for tested outfits; memory storage",
+    "persistent_file_reload": false,
+    "full_registry_runtime_alignment": false,
+    "runtime_preview_accepted": 290,
+    "legacy_score_parity": 10,
+    "old_atelier_benchmark_parity": 18,
+    "stage1_test": {
+      "score": 7218,
+      "passed": true,
+      "new_item": "W10893"
+    },
+    "old_save_import": true,
+    "new_save_export_import": true,
+    "new_item_motion_settle": true,
+    "network": [],
+    "js_errors": [],
+    "html_sha256": "a4e380c33418dcd22c8b5b0aca3ab5cdcba191427c0963b51bbd22eca75627a6"
+  },
+  "hold_reasons": {
+    "accessory pivot ambiguous; separate detailed placement needed": 81,
+    "unsupported or ambiguous anatomy/category after contact-sheet review": 103,
+    "visual fit not accepted after preview": 28,
+    "suspender top origin needs separate anchor": 3,
+    "default hairstyle already present, avoid duplicate": 1,
+    "secondary layer lacks a supported depth in preserved composer": 4
+  }
+}
