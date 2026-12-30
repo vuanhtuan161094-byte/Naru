@@ -1,0 +1,59 @@
+{
+  "baseline_sha256": "bd8fa1e758c55d48f7ecde5c6abc10ec273c2d0fdbef1954a4fa1cc3ac26872a",
+  "html_sha256": "397b9b2f70e8e415a2d72e9807092442c1035f65ae021f07e24951a1409c3d3a",
+  "bytes": 73546591,
+  "items": 455,
+  "inverse_patch_exact_baseline": true,
+  "data_byte_identical": true,
+  "scope": "studio panel dispatch, read-only renderer, scoped style; all original transaction handlers unchanged",
+  "native_art": [
+    {
+      "source": "atlas_DressPanelAtlas_hz_wbbj",
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "size": [
+        505,
+        455
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f2",
+      "sha256": "80d0095adcc786adcbff1cfed2f4da93c78e6eaa0eba16f7e15d1dde17fb6ac2",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_SideBarIconAtlas_M_huanzhuang-hd",
+      "sha256": "2d187a9abdaf83b7986e181592e7eebd8e6add7058624b5991b1d705c69f4fd2",
+      "size": [
+        131,
+        135
+      ]
+    },
+    {
+      "source": "dialog_4_4_1_i5",
+      "sha256": "a937a5a8c9704095ce5d6f7d3d07c760ae1e55d5bba30e68769927da9de74e60",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "ui_coins_icon",
+      "sha256": "d8faff82ae27f2714a574c353e34a40a442beab2ad6fe6ec9369862ca6cdf68b",
+      "size": [
+        53,
+        46
+      ]
+    },
+    {
+      "source": "ui_dress",
+      "sha256": "31763f419872dcddcd7e65ad7173c788d860cc4f471745ef45a80722d1e60437",
+      "size": [
+        189,
+        189
+      ]
+    }
+  ]
+}

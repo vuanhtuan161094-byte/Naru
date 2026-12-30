@@ -1,0 +1,175 @@
+{
+  "mode": "Chromium offline DOM fixture, full 455-item registry, all icons, first 128 garment layers, native atlas and venue, in-memory storage",
+  "html_sha256": "397b9b2f70e8e415a2d72e9807092442c1035f65ae021f07e24951a1409c3d3a",
+  "tests": {
+    "fresh_craft": {
+      "id": "W10622",
+      "base": "N10083",
+      "gold": 120,
+      "cloth": 2,
+      "dye": 0
+    },
+    "fresh_dye": {
+      "id": "V10017",
+      "base": "N10017",
+      "gold": 90,
+      "cloth": 0,
+      "dye": 1
+    },
+    "fresh_evolve": true,
+    "advanced_craft": {
+      "id": "W10459",
+      "base": "N10081",
+      "gold": 360,
+      "cloth": 5,
+      "dye": 0
+    },
+    "advanced_dye": {
+      "id": "V10021",
+      "base": "N10021",
+      "gold": 90,
+      "cloth": 0,
+      "dye": 1
+    },
+    "advanced_evolve_cap": true,
+    "pagination": true,
+    "complete_owned_no_duplicates": true,
+    "insufficient_resources": true,
+    "json_roundtrip": true
+  },
+  "screenshots": {
+    "craft_fresh": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 8,
+      "cardCount": 12,
+      "visibleUpgrade": false
+    },
+    "dye_fresh": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 8,
+      "cardCount": 12,
+      "visibleUpgrade": false
+    },
+    "evolution_fresh": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 0,
+      "cardCount": 0,
+      "visibleUpgrade": true
+    },
+    "craft_advanced": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 8,
+      "cardCount": 12,
+      "visibleUpgrade": false
+    },
+    "dye_advanced": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 8,
+      "cardCount": 12,
+      "visibleUpgrade": false
+    },
+    "evolution_advanced": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 0,
+      "cardCount": 0,
+      "visibleUpgrade": true
+    },
+    "evolution_max": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 0,
+      "cardCount": 0,
+      "visibleUpgrade": true
+    },
+    "craft_complete": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleCards": 8,
+      "cardCount": 12,
+      "visibleUpgrade": false
+    }
+  },
+  "js_errors": [],
+  "external_requests": [],
+  "fresh_owned": 14,
+  "advanced_owned": 447,
+  "complete_owned": 455
+}
