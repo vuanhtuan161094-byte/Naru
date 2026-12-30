@@ -1,0 +1,16 @@
+{
+  "baseline_sha256": "a2a8649ce039c55dccb6c29009609dcce2d8a1928f030143ce0a335d4bd9ad5d",
+  "html_sha256": "9b45da4cb651a00df1e3a17c005a2fb6e742bb05607b86cc0ddcaa767ea88b4c",
+  "html_bytes": 73307209,
+  "items": 455,
+  "embedded_data_byte_identical": true,
+  "scoring_engine_untouched": true,
+  "legacy_untouched": true,
+  "calendar": "local date with monotonic saved high-watermark",
+  "daily_contracts": 2,
+  "weekly_tasks": 2,
+  "event_days": 28,
+  "event_milestones": 5,
+  "daily_supply_choices": 3,
+  "ticket_exchange": true
+}

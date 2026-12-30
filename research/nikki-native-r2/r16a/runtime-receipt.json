@@ -1,0 +1,97 @@
+{
+  "mode": "Chromium offline DOM fixture, full registry/all icons, selected actual outfit layers, localStorage memory substitute; calendar advanced by QA clock",
+  "story_score_parity": 18,
+  "story_actual_first_clear": 1,
+  "legacy_score_parity": 10,
+  "starter_template_scores": [
+    8422,
+    7649,
+    7657,
+    7966,
+    7410,
+    7174
+  ],
+  "contracts_passed": [
+    {
+      "score": 7657,
+      "goal": 5000,
+      "template": 3,
+      "loot": {
+        "gold": 500,
+        "cloth": 3,
+        "dye": 0,
+        "id": null
+      }
+    },
+    {
+      "score": 7966,
+      "goal": 5000,
+      "template": 4,
+      "loot": {
+        "gold": 400,
+        "cloth": 2,
+        "dye": 1,
+        "id": null
+      }
+    },
+    {
+      "score": 7649,
+      "goal": 5000,
+      "template": 2,
+      "loot": {
+        "gold": 500,
+        "cloth": 3,
+        "dye": 0,
+        "id": null
+      }
+    },
+    {
+      "score": 8422,
+      "goal": 5000,
+      "template": 1,
+      "loot": {
+        "gold": 500,
+        "cloth": 3,
+        "dye": 0,
+        "id": null
+      }
+    },
+    {
+      "score": 7198,
+      "goal": 5000,
+      "template": 6,
+      "loot": {
+        "gold": 500,
+        "cloth": 3,
+        "dye": 0,
+        "id": null
+      }
+    },
+    {
+      "score": 7410,
+      "goal": 5000,
+      "template": 5,
+      "loot": {
+        "gold": 500,
+        "cloth": 3,
+        "dye": 0,
+        "id": null
+      }
+    }
+  ],
+  "failed_contract_no_reward": true,
+  "replay_no_double_reward": true,
+  "supply_single_claim": true,
+  "weekly_5_distinct_days": true,
+  "weekly_collection_claim_with_imported_qualifying_ownership": true,
+  "event_milestone_claim": true,
+  "ticket_exchange": true,
+  "clock_rollback_no_reopen": true,
+  "week_and_season_rollover": true,
+  "old_save_migrated": true,
+  "json_roundtrip": true,
+  "file_origin_persistence": false,
+  "js_errors": [],
+  "external_requests": [],
+  "html_sha256": "9b45da4cb651a00df1e3a17c005a2fb6e742bb05607b86cc0ddcaa767ea88b4c"
+}

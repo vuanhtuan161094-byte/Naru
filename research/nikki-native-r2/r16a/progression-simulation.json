@@ -1,0 +1,89 @@
+{
+  "mode": "deterministic model, not actual long-term UI play",
+  "baseline": "R15 verified first-clear state; 455 items; 86 milestones",
+  "assumptions": [
+    "Starts after all 18 story stages, on first day of 28-day season.",
+    "Completes two daily contracts every day, chooses gold supply, claims weekly and seasonal milestones.",
+    "Does not count rotating weekly collection quest bonuses; all R15 collection milestones are claimed.",
+    "Uses tickets for missing stage loot before spending gold; existing R15 costs and repeat rewards unchanged.",
+    "Does not include evolution costs or failure/retry time.",
+    "Calendar waiting and daily contracts are distinct from story replays; not a claim of zero grind."
+  ],
+  "scenarios": [
+    {
+      "days": 0,
+      "contracts": 0,
+      "activity_gold": 0,
+      "tickets_redeemed": 0,
+      "stage_reward_replays": 48,
+      "funding_replays": 423,
+      "total_story_replays": 471,
+      "all_items": 455,
+      "all_milestones": 86,
+      "remaining_gold": 2485,
+      "remaining_cloth": 472,
+      "remaining_dye": 208,
+      "income": {
+        "replay": 127440,
+        "collection": 15890
+      }
+    },
+    {
+      "days": 28,
+      "contracts": 56,
+      "activity_gold": 51700,
+      "tickets_redeemed": 8,
+      "stage_reward_replays": 40,
+      "funding_replays": 242,
+      "total_story_replays": 282,
+      "all_items": 455,
+      "all_milestones": 86,
+      "remaining_gold": 2555,
+      "remaining_cloth": 485,
+      "remaining_dye": 192,
+      "income": {
+        "activity": 51700,
+        "replay": 75810,
+        "collection": 15890
+      }
+    },
+    {
+      "days": 56,
+      "contracts": 112,
+      "activity_gold": 103400,
+      "tickets_redeemed": 16,
+      "stage_reward_replays": 32,
+      "funding_replays": 61,
+      "total_story_replays": 93,
+      "all_items": 455,
+      "all_milestones": 86,
+      "remaining_gold": 2415,
+      "remaining_cloth": 498,
+      "remaining_dye": 176,
+      "income": {
+        "activity": 103400,
+        "replay": 23970,
+        "collection": 15890
+      }
+    },
+    {
+      "days": 84,
+      "contracts": 168,
+      "activity_gold": 155100,
+      "tickets_redeemed": 24,
+      "stage_reward_replays": 24,
+      "funding_replays": 0,
+      "total_story_replays": 24,
+      "all_items": 455,
+      "all_milestones": 86,
+      "remaining_gold": 35665,
+      "remaining_cloth": 631,
+      "remaining_dye": 200,
+      "income": {
+        "activity": 155100,
+        "collection": 15890,
+        "replay": 5520
+      }
+    }
+  ]
+}
