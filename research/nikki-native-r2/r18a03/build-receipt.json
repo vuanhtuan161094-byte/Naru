@@ -1,0 +1,77 @@
+{
+  "baseline_sha256": "ea14af99519a09f44e0967c7790009e5b6f173b5758ec17b9c1097641c1639ae",
+  "html_sha256": "3b7f2c2a24d301d6b6c9ad38b2d08eddfa744631f3bc49b98e08422b5afe789a",
+  "bytes": 73472681,
+  "items": 455,
+  "shop_items": 303,
+  "inverse_patch_exact_baseline": true,
+  "data_byte_identical": true,
+  "scope": "Boutique panel markup and scoped CSS only; approved home and wardrobe unchanged",
+  "native_art": [
+    {
+      "source": "atlas_DressPanelAtlas_pai_f1",
+      "sha256": "1ce92b67aebeb84abb39ad824e3e03c3cf468b052161d9baa738b95ab88140bb",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f2",
+      "sha256": "80d0095adcc786adcbff1cfed2f4da93c78e6eaa0eba16f7e15d1dde17fb6ac2",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f3",
+      "sha256": "d113eb821f731ddd928b5b453a828ab252290f960b343fc3e2b58a4e8b8f53e1",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f4",
+      "sha256": "66d7c8e5b5b425b8bda9f5a3bbc05ad5f32c7ebda2b32011a9ad914ed596d5db",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_hz_wbbj",
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "size": [
+        505,
+        455
+      ]
+    },
+    {
+      "source": "atlas_AreaMapIconAtlas_shops",
+      "sha256": "c87083773f82e88b4deba2fbd96f085ad71a806d8f6ea3a7b95a941cc7e26ec5",
+      "size": [
+        189,
+        189
+      ]
+    },
+    {
+      "source": "atlas_AreaMapIconAtlas_zjm_dress",
+      "sha256": "4733593453d5bddd0e87bc428fe4eb55c35aa4b329eab7ba321d720248a7d1a7",
+      "size": [
+        101,
+        101
+      ]
+    },
+    {
+      "source": "ui_coins_icon",
+      "sha256": "d8faff82ae27f2714a574c353e34a40a442beab2ad6fe6ec9369862ca6cdf68b",
+      "size": [
+        53,
+        46
+      ]
+    }
+  ],
+  "category_art": "reuse W18A2_ART crops without modifying approved assets"
+}

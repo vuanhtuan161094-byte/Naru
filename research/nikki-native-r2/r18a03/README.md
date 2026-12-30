@@ -1,0 +1,5 @@
+# Nikki R18A.03 — Boutique master art kit
+Inherits the approved R18A.02 HTML (SHA256 ea14af99519a09f44e0967c7790009e5b6f173b5758ec17b9c1097641c1639ae), commit 7a2678d04125326a46299edbda2091b9737ce62d.
+Boutique-only renderer and scoped stylesheet; inverse patch is byte-exact. All 455 items, 303 shop listings, native artwork, R15 price and eligibility rules, both saves, home and wardrobe retained. Reuses approved atlas crops and product frames. Six-column product gallery, all 16 garment categories, five rarity tiers, search/sort/ownership/pagination, distinct available/owned/locked/insufficient-funds purchase states. 
+Build: python build_r18a03.py --base PATH_TO_APPROVED_PRIVATE_HTML --out OUTPUT_DIR
+Test: python test_r18a03.py OUTPUT_DIR (Chromium with full item registry, all icons and selected model artwork, in-memory storage; not file-origin persistence). Screenshots from actual runtime. QA save fixtures intentionally have large balances and endgame progression, not bundled as default saves. Source only; no proprietary sprites or HTML in this archive. No main merge.

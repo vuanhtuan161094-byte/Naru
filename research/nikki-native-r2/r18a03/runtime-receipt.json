@@ -1,0 +1,137 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, all icons and selected actual model art; in-memory storage",
+  "html_sha256": "3b7f2c2a24d301d6b6c9ad38b2d08eddfa744631f3bc49b98e08422b5afe789a",
+  "screenshots": {
+    "home_unchanged.png": {
+      "view": "home",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        662,
+        662,
+        626,
+        626
+      ],
+      "scroll": null,
+      "categoryCount": 0,
+      "cards": 0,
+      "actionBottom": 690
+    },
+    "wardrobe_unchanged.png": {
+      "view": "wardrobe",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        726,
+        726,
+        626,
+        626
+      ],
+      "scroll": null,
+      "categoryCount": 0,
+      "cards": 0,
+      "actionBottom": 690
+    },
+    "boutique.png": {
+      "view": "shop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        356,
+        524
+      ],
+      "categoryCount": 17,
+      "cards": 18,
+      "actionBottom": 680
+    },
+    "boutique_locked.png": {
+      "view": "shop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        356,
+        356
+      ],
+      "categoryCount": 17,
+      "cards": 3,
+      "actionBottom": 680
+    },
+    "boutique_full.png": {
+      "view": "shop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        356,
+        524
+      ],
+      "categoryCount": 17,
+      "cards": 18,
+      "actionBottom": 680
+    },
+    "boutique_premium.png": {
+      "view": "shop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        356,
+        524
+      ],
+      "categoryCount": 17,
+      "cards": 13,
+      "actionBottom": 680
+    }
+  },
+  "tests": {
+    "buy_exact_price": true,
+    "locked_tier_and_category": true,
+    "search_filter_sort_page": true,
+    "full_save_owned_and_long_balance": true,
+    "late_game_purchase": true,
+    "insufficient_funds_disabled": true
+  },
+  "fixture_owned": 455,
+  "js_errors": [],
+  "external_requests": []
+}
