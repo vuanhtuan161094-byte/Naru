@@ -1,0 +1,11 @@
+{
+  "baseline_sha256": "b40652f7291e505a42497b8cba29b664a77371245f4ce0dd6fd75001d6ea5945",
+  "html_sha256": "1cce1b5e1532a34d56cb62d966348069accc6f7b9f37a3392e7671d5b912fbd4",
+  "bytes": 59203836,
+  "items": 128,
+  "npc_outfits": 18,
+  "r10_data_exact": true,
+  "r10_engine_exact": true,
+  "save_schema_unchanged": true,
+  "npc_is_not_clear_gate": true
+}

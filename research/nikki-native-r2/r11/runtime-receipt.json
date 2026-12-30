@@ -1,0 +1,197 @@
+{
+  "mode": "Chromium set_content, reduced image payload preserving all Atelier assets",
+  "persistent_file_reload": false,
+  "stages": [
+    {
+      "stage": 1,
+      "score": 8422,
+      "npc_score": 7503,
+      "rank": "SSS",
+      "npc_rank": "SS",
+      "duel_win": true
+    },
+    {
+      "stage": 2,
+      "score": 7649,
+      "npc_score": 7025,
+      "rank": "SS",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 3,
+      "score": 7657,
+      "npc_score": 6829,
+      "rank": "SS",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 4,
+      "score": 7966,
+      "npc_score": 6996,
+      "rank": "SS",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 5,
+      "score": 7410,
+      "npc_score": 7054,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 6,
+      "score": 7174,
+      "npc_score": 6896,
+      "rank": "S",
+      "npc_rank": "A",
+      "duel_win": true
+    },
+    {
+      "stage": 7,
+      "score": 7131,
+      "npc_score": 7189,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": false
+    },
+    {
+      "stage": 8,
+      "score": 7294,
+      "npc_score": 7325,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": false
+    },
+    {
+      "stage": 9,
+      "score": 7234,
+      "npc_score": 7155,
+      "rank": "S",
+      "npc_rank": "A",
+      "duel_win": true
+    },
+    {
+      "stage": 10,
+      "score": 7459,
+      "npc_score": 7416,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 11,
+      "score": 7481,
+      "npc_score": 7396,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 12,
+      "score": 7923,
+      "npc_score": 7521,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 13,
+      "score": 7854,
+      "npc_score": 7532,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 14,
+      "score": 7598,
+      "npc_score": 7584,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 15,
+      "score": 7578,
+      "npc_score": 7542,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    },
+    {
+      "stage": 16,
+      "score": 7545,
+      "npc_score": 7561,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": false
+    },
+    {
+      "stage": 17,
+      "score": 7632,
+      "npc_score": 7665,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": false
+    },
+    {
+      "stage": 18,
+      "score": 7922,
+      "npc_score": 7715,
+      "rank": "S",
+      "npc_rank": "S",
+      "duel_win": true
+    }
+  ],
+  "legacy_score_parity": 10,
+  "r9_migration": true,
+  "json_export_import": true,
+  "js_errors": [],
+  "external_requests": [],
+  "screenshots": [
+    {
+      "name": "wardrobe_1",
+      "sha256": "e870a314e0b95f0acc05bdeea652ab183c781885ce6dd43eadc9fb9673dee17b"
+    },
+    {
+      "name": "result_1",
+      "sha256": "d2fe49d3b3e08e7d477694560dba6cef14da6aaf8e5d9087cfb93fcefa93589a"
+    },
+    {
+      "name": "wardrobe_13",
+      "sha256": "41f6d7b6010b5b79a120447a3d3656f0e9f0143d4aa1d579bb58c3894cb180c3"
+    },
+    {
+      "name": "battle_13_mid",
+      "sha256": "434fb5bd5058c5a332c0e3436fd1467b9ee1f6beeb7eaeaa4f580c1e0d26c97f"
+    },
+    {
+      "name": "result_13",
+      "sha256": "24556ca6e5886aa82665520f0bd7f8d4de9e4edd973d32ba970ae13df968da02"
+    },
+    {
+      "name": "battle_13_replay",
+      "sha256": "8b8e675076b38c795938bda942b6c978e2d1b7cf74a18a39cbf420d357144364"
+    },
+    {
+      "name": "battle_failed",
+      "sha256": "2832f90c480c2aff728aa570e0a7dd31318b8ff32a0411ef0089a478f4fb77d1"
+    },
+    {
+      "name": "story_complete",
+      "sha256": "3272a080b6dc0cd431974adcaac09c9d818797634ffd23bb57501453f46bd2ba"
+    }
+  ],
+  "html_sha256": "1cce1b5e1532a34d56cb62d966348069accc6f7b9f37a3392e7671d5b912fbd4",
+  "events": "real DOM button click events, scripted sequence",
+  "replay_no_duplicate_rewards": true,
+  "failed_stage_no_rewards": true,
+  "npc_score_parity": 18,
+  "two_figures": true,
+  "native_audio_playback_observed": true,
+  "visual_bounds_verified": 18
+}
