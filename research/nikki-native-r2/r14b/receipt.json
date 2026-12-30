@@ -1,0 +1,30 @@
+{
+  "source": "247db1578231331165f0f665706197790efb86e3",
+  "baseline_sha256": "727709930834542e361b1d879791d382bebcde862c184a05ef489d6d5b0d7042",
+  "native_candidates": 547,
+  "native_layers": 689,
+  "icons": 531,
+  "added": 37,
+  "hold": 510,
+  "total_atelier": 165,
+  "legacy_items": 93,
+  "unchanged_128": true,
+  "native_scoring_unchanged": true,
+  "html_sha256": "a571a7a1f4e37df7c31f81bc11626f502fef8d7fa14e62130428191c67a80de4",
+  "html_bytes": 60447990,
+  "proposed_reference_count": 303,
+  "visual_reviewed": 37,
+  "legacy_score_parity": 10,
+  "old_benchmark_score_parity": 18,
+  "alignment_cases": 165,
+  "stage1_test": {
+    "score": 7869,
+    "passed": true,
+    "new_item": "W10019"
+  },
+  "persistent_file_reload": false,
+  "old_save_import": true,
+  "new_save_export_import": true,
+  "new_item_motion_settle": true,
+  "source_recovery_ci": 52696320395
+}

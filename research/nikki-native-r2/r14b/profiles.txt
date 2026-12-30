@@ -1,0 +1,38 @@
+# id|ref|name|axes|tags|color|anchor mode
+10019|N10018|Váy dây lụa lục nhạt|-1,2,-1,-1,-3|summer,garden,tea|green|top
+10050|N10399|Tất dài đen cổ điển|0,1,1,1,2|retro,office,formal|black|bottom
+10052|N10410|Tất trắng viền gấp|-1,0,-2,-2,-1|school,cute,casual|white|bottom
+10054|N10406|Tất trắng gân nổi|-1,1,-1,-2,1|school,tea,casual|white|bottom
+10215|N10305|Quần tất tím than|-1,1,1,0,3|winter,office,casual|purple|bottom
+10322|N10079|Giày quai tím ánh lam|1,2,1,1,0|party,formal,retro|purple|bottom
+10354|N10018|Váy dây xanh non thắt eo|0,2,-1,-2,-3|summer,garden,tea|green|top
+10430|N10067|Quần hoa nhí sáng|0,0,-2,-1,0|garden,cute,casual|white|top
+10436|N10141|Quần dài xanh dầu|-1,0,1,0,1|street,office,casual|blue|top
+10438|N10081|Dép mặt cún đào|0,-2,-3,-2,-2|cute,casual,summer|pink|bottom
+10473|N10172|Váy tầng xanh biển|2,1,-2,-1,-2|party,cute,summer|blue|top
+10521|N10068|Quần short đen khuy vàng|0,-1,1,1,-3|street,summer,casual|black|top
+10688|N10141|Quần dài bạc ánh lam|1,2,1,0,1|formal,office,retro|blue|top
+10882|N10402|Tất cao trắng nơ đỏ|1,1,-2,-1,0|school,cute,party|white|bottom
+10906|N10402|Tất cao nâu khuy trang trí|1,2,1,0,2|retro,office,formal|brown|bottom
+10972|N10305|Quần tất caro nâu|1,1,1,1,2|retro,street,winter|brown|bottom
+11206|N10399|Tất đùi ren nâu|2,2,2,2,0|party,retro,formal|brown|bottom
+11208|N10398|Quần tất trắng đan nơ|2,2,-1,0,1|party,retro,formal|white|bottom
+11213|N10402|Tất cao tím nơ ngọc|1,1,-1,1,1|party,cute,retro|purple|bottom
+11219|N10399|Tất hoa đen ánh kim|2,2,2,2,1|party,formal,retro|black|bottom
+11335|N10402|Tất cao quả trám bạc hà|1,1,-2,-2,1|school,tea,cute|green|bottom
+11394|N10371|Áo khoác xanh viền trắng|-1,-3,-1,-2,2|sport,street,winter|blue|top
+11412|N10399|Tất trắng dây hoa|1,2,-1,0,-1|garden,party,summer|white|bottom
+11417|N10232|Quần ô liu ôm chân|-2,-1,1,-1,1|street,casual,office|green|top
+11421|N10234|Quần dài lam ôm dáng|-2,-1,0,-1,1|casual,street,office|blue|top
+11468|N10399|Tất cao than xám|-1,1,1,0,2|office,retro,winter|gray|bottom
+11469|N10399|Tất cao caro bạc hà|1,1,-2,-2,1|school,cute,tea|green|bottom
+11470|N10406|Tất thể thao trắng sọc đen|-2,-3,-1,-2,0|sport,school,street|white|bottom
+11595|N10366|Áo nỉ trắng nơ đen|0,0,-1,-2,2|cute,tea,casual|white|top
+11602|N10366|Áo len ren trắng|2,2,-2,-2,2|tea,retro,garden|white|top
+11660|N10406|Tất trắng viền xanh|-1,-2,-1,-2,0|school,sport,casual|white|bottom
+11754|N10075|Chân váy ôm trắng ánh tím|-1,2,1,0,-2|office,tea,summer|white|top
+11755|N10075|Chân váy jeans xanh đậm|-2,-1,0,0,-2|street,casual,summer|blue|top
+11903|N10498|Găng tay da nâu|-1,-1,1,0,1|street,retro,sport|brown|center
+11914|N10027|Áo cổ cao nâu trầm|-1,2,2,0,3|office,retro,winter|brown|top
+11919|N10305|Quần tất nâu ánh đồng|0,2,2,1,2|retro,formal,winter|brown|bottom
+11922|N10075|Chân váy ô liu khuy vàng|0,2,1,-1,-1|office,retro,tea|green|top
