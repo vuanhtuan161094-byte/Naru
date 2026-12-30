@@ -1,0 +1,27 @@
+name: Nikki R14B full-resolution wardrobe recovery
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/r14b/recover_wardrobe.py'
+      - '.github/workflows/nikki-r14b-wardrobe.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install UnityPy==1.25.4 cryptography
+      - run: python3 research/nikki-native-r2/r14b/recover_wardrobe.py --repo "$RUNNER_TEMP/nikki-source" --packet "$RUNNER_TEMP/wardrobe-encrypted/Nikki_R14B_WARDROBE.nk6" --public research/nikki-native-r2/r6c-recipient-public.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nikki-R14B-WARDROBE-ENCRYPTED
+          path: ${{ runner.temp }}/wardrobe-encrypted/Nikki_R14B_WARDROBE.nk6
+          retention-days: 1
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/nikki-source" "$RUNNER_TEMP/wardrobe-encrypted"
