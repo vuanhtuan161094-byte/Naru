@@ -1,0 +1,47 @@
+name: Nikki R8C Native Web Offline Runtime
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/build_r8c.py'
+      - 'research/nikki-native-r2/r8_skin.css'
+      - 'research/nikki-native-r2/encrypt_r8c.py'
+      - 'research/nikki-native-r2/test_r8c.py'
+      - '.github/workflows/nikki-r8c-web.yml'
+permissions:
+  contents: read
+jobs:
+  offline-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned decoder and browser test
+        run: |
+          python3 -m pip install UnityPy==1.25.4 playwright xlrd
+          python3 -m playwright install --with-deps chromium
+      - name: Build private offline HTML from original source
+        run: python3 research/nikki-native-r2/build_r8c.py --repo "$RUNNER_TEMP/nikki-original" --out "$RUNNER_TEMP/nikki-web"
+      - name: Test real offline browser gameplay
+        run: python3 research/nikki-native-r2/test_r8c.py --out "$RUNNER_TEMP/nikki-web"
+      - name: Encrypt approved private delivery files
+        run: |
+          python3 -m pip install cryptography
+          python3 research/nikki-native-r2/encrypt_r8c.py --out "$RUNNER_TEMP/nikki-web" --encrypted "$RUNNER_TEMP/nikki-encrypted/Nikki_R8C_PRIVATE.nk6" --public research/nikki-native-r2/r6c-recipient-public.pem
+      - name: Upload ciphertext only
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nikki-R8C-PRIVATE-ENCRYPTED
+          path: ${{ runner.temp }}/nikki-encrypted/Nikki_R8C_PRIVATE.nk6
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Record only receipts; erase private research output
+        if: always()
+        run: |
+          for f in r8-build-receipt.json runtime-receipt.json; do
+            if test -f "$RUNNER_TEMP/nikki-web/$f"; then cat "$RUNNER_TEMP/nikki-web/$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+          rm -rf "$RUNNER_TEMP/nikki-original" "$RUNNER_TEMP/nikki-web" "$RUNNER_TEMP/nikki-encrypted"
