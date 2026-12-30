@@ -1,0 +1,9 @@
+import pathlib as P,hashlib,json,base64,io,argparse,re
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('--base',type=P.Path,required=True);p.add_argument('--out',type=P.Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+h=lambda b:hashlib.sha256(b).hexdigest();raw=a.base.read_bytes();assert h(raw)=='1f6b6248c6157509cd21599eecbee7c3f9271cc3b5a6067a823a8e9dde1a06bb';s=raw.decode();x=s.index('const D=')+8;y=s.index(';if(!D)',x);d=json.loads(s[x:y]);assert len(d['r9']['items'])==455
+here=P.Path(__file__).parent;js=(here/'journey.js').read_text();css=(here/'journey.css').read_text();old='function panel9(){';new=js+old+"if(view==='story')return j18Story();";assert s.count(old)==1;z=s.replace(old,new,1);bind='r17Bind();if(view===';bindnew='r17Bind();if(view===\'story\')j18Bind();if(view===';assert z.count(bind)==1;z=z.replace(bind,bindnew,1);pos=z.rfind('</style>');z=z[:pos]+css+z[pos:];assert z.replace(css,'',1).replace(new,old,1).replace(bindnew,bind,1)==s;assert z[z.index('const D=')+8:z.index(';if(!D)')]==s[x:y];out=a.out/'Nikki_R18A07_PRIVATE.html';out.write_text(z)
+keys=set(re.findall(r"'(map_[^']+|dialog_4_[^']+|atlas_[^']+|ui_coins_icon)'",js));art=[]
+for k in sorted(keys):
+ b=base64.b64decode(d['assets'][k].split(',')[1]);art.append({'source':k,'sha256':h(b),'size':list(Image.open(io.BytesIO(b)).size)})
+r={'baseline_sha256':h(raw),'html_sha256':h(out.read_bytes()),'bytes':out.stat().st_size,'items':455,'inverse_patch_exact_baseline':True,'data_byte_identical':True,'scope':'story panel dispatch, story chapter UI binding, scoped CSS; original stage navigation action, scoring, economy, saves and all other panels unchanged','native_art':art};(a.out/'build-receipt.json').write_text(json.dumps(r,indent=2));print(r['html_sha256'],r['bytes'])

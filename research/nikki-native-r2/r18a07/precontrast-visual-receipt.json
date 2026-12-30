@@ -1,0 +1,481 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, all item icons and first 128 garment layers, native maps and venue images, in-memory storage, fixed QA date",
+  "html_sha256": "4a1b2a360a4217b2e02756f265b993c09f5ff1fd1ac24624d9148f8d6c4103f0",
+  "tests": {
+    "fresh_locked_all_18_and_no_mutation": true,
+    "mid_game_navigation_no_mutation": true,
+    "complete_all_18_unlocked": true,
+    "json_roundtrip": true
+  },
+  "screenshots": {
+    "journey_fresh": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "0"
+    },
+    "journey_locked": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "1"
+    },
+    "journey_mid": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "1"
+    },
+    "journey_completed": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "2"
+    },
+    "journey_completed_ch1": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "0"
+    },
+    "journey_completed_ch2": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 6,
+      "stageClipping": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "chapter": "1"
+    }
+  },
+  "navigation_checks": [
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      false
+    ],
+    [
+      3,
+      false
+    ],
+    [
+      4,
+      false
+    ],
+    [
+      5,
+      false
+    ],
+    [
+      6,
+      false
+    ],
+    [
+      7,
+      false
+    ],
+    [
+      8,
+      false
+    ],
+    [
+      9,
+      false
+    ],
+    [
+      10,
+      false
+    ],
+    [
+      11,
+      false
+    ],
+    [
+      12,
+      false
+    ],
+    [
+      13,
+      false
+    ],
+    [
+      14,
+      false
+    ],
+    [
+      15,
+      false
+    ],
+    [
+      16,
+      false
+    ],
+    [
+      17,
+      false
+    ],
+    [
+      18,
+      false
+    ],
+    [
+      7,
+      true
+    ],
+    [
+      8,
+      true
+    ],
+    [
+      9,
+      true
+    ],
+    [
+      10,
+      false
+    ],
+    [
+      11,
+      false
+    ],
+    [
+      12,
+      false
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      true
+    ],
+    [
+      3,
+      true
+    ],
+    [
+      4,
+      true
+    ],
+    [
+      5,
+      true
+    ],
+    [
+      6,
+      true
+    ],
+    [
+      13,
+      false
+    ],
+    [
+      14,
+      false
+    ],
+    [
+      15,
+      false
+    ],
+    [
+      16,
+      false
+    ],
+    [
+      17,
+      false
+    ],
+    [
+      18,
+      false
+    ],
+    [
+      13,
+      true
+    ],
+    [
+      14,
+      true
+    ],
+    [
+      15,
+      true
+    ],
+    [
+      16,
+      true
+    ],
+    [
+      17,
+      true
+    ],
+    [
+      18,
+      true
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      true
+    ],
+    [
+      3,
+      true
+    ],
+    [
+      4,
+      true
+    ],
+    [
+      5,
+      true
+    ],
+    [
+      6,
+      true
+    ],
+    [
+      7,
+      true
+    ],
+    [
+      8,
+      true
+    ],
+    [
+      9,
+      true
+    ],
+    [
+      10,
+      true
+    ],
+    [
+      11,
+      true
+    ],
+    [
+      12,
+      true
+    ]
+  ],
+  "js_errors": [],
+  "external_requests": [],
+  "fresh_owned": 14,
+  "mid_owned": 150,
+  "completed_owned": 455
+}

@@ -1,0 +1,179 @@
+{
+  "baseline_sha256": "1f6b6248c6157509cd21599eecbee7c3f9271cc3b5a6067a823a8e9dde1a06bb",
+  "html_sha256": "bd8fa1e758c55d48f7ecde5c6abc10ec273c2d0fdbef1954a4fa1cc3ac26872a",
+  "bytes": 73532892,
+  "items": 455,
+  "inverse_patch_exact_baseline": true,
+  "data_byte_identical": true,
+  "scope": "story panel dispatch, story chapter UI binding, scoped CSS; original stage navigation action, scoring, economy, saves and all other panels unchanged",
+  "native_art": [
+    {
+      "source": "atlas_AreaMapIconAtlas_mission_normal",
+      "sha256": "2502dbf1a0e89714ce7a60f4ced7c01c857d62e9d65c5d0c0c181a28a49e7f04",
+      "size": [
+        179,
+        185
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_hz_wbbj",
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "size": [
+        505,
+        455
+      ]
+    },
+    {
+      "source": "atlas_SideBarIconAtlas_X_lihe_xiao-hd",
+      "sha256": "9f2813885d906136a6fa87c14db741a7f0691c9518769b5e24e5df5985d01f09",
+      "size": [
+        130,
+        106
+      ]
+    },
+    {
+      "source": "dialog_4_12_1_i5",
+      "sha256": "fc846ffa080cc6fa54f7a7fe8234ad565ab39147e40fd0a7f2326f9184168b6a",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_16_1_i5",
+      "sha256": "d65b869315c70ea99f5d9736f0060f21d1461e9e770de358f61588b73591edd3",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_18_1_i5",
+      "sha256": "e330842a2400098044f26232d46e189b5c0b447e416103e9af14fb9625a895c5",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_19_1_i5",
+      "sha256": "85b26a0d0c9f43625de53d3ced37f972a376dce4acefb467eb91aad73d871471",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_1_1_i5",
+      "sha256": "ddc3a7cf5bdd8715437eea3f2c0419a02bbd4b9428f2e92362b915a91e597a1d",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_21_1_i5",
+      "sha256": "ad7d3d24d4f390486bdd9cac10ea415a612cd19cd06274b0b23c41959a32d5be",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_22_1_i5",
+      "sha256": "0ce7c7e1b08314c16126b51af1cc567cefd87d199d37ed97903a2fc5674f01e2",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_3_1_i5",
+      "sha256": "47646e17743a40fe178daf3e48f7e3eb710baa76644749dc681b0f272e00f8e8",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_4_1_i5",
+      "sha256": "a937a5a8c9704095ce5d6f7d3d07c760ae1e55d5bba30e68769927da9de74e60",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_5_1_i5",
+      "sha256": "81e7eaff9e983bc132149652c20bdf364ce4bc65ce09248d251d55ffc1d913e2",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_9_1_i5",
+      "sha256": "68347576226ba1b78f406a466b33db14eaf9562eddaa8b003c73f88445776e57",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "map_3_101_1",
+      "sha256": "bb1fee3d632fc7150023f525945985a37e1c88ba929f8227e2ee1c2cd5220937",
+      "size": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "source": "map_3_13_1",
+      "sha256": "ee3cf5b4a1392f2b3d904a884413b659e6f9c42679a386a9367b19bf23230269",
+      "size": [
+        1400,
+        1750
+      ]
+    },
+    {
+      "source": "map_3_7_1",
+      "sha256": "45be3de84dd3ed1b6e38165c723670ab4d5a7f53f2f857ae491bb5e798a36760",
+      "size": [
+        1875,
+        1613
+      ]
+    },
+    {
+      "source": "map_air_Finland",
+      "sha256": "67699da2d964b255723a7922a15832a89996fd74ba5ffadfaf28dfa69c4c8f52",
+      "size": [
+        139,
+        87
+      ]
+    },
+    {
+      "source": "map_air_France",
+      "sha256": "f2504269406abc7a3ea74f49eb0f05a502472f7bdba5c02b8687290351afc10f",
+      "size": [
+        139,
+        87
+      ]
+    },
+    {
+      "source": "map_air_Introduction",
+      "sha256": "65442317d68f2e2091f81364132520deac7c54fc27fb559f9125bbab9cf25cef",
+      "size": [
+        139,
+        87
+      ]
+    },
+    {
+      "source": "ui_coins_icon",
+      "sha256": "d8faff82ae27f2714a574c353e34a40a442beab2ad6fe6ec9369862ca6cdf68b",
+      "size": [
+        53,
+        46
+      ]
+    }
+  ]
+}
