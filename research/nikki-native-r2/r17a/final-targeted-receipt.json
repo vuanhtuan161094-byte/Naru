@@ -1,0 +1,41 @@
+{
+  "mode": "Chromium offline DOM fixture with selected actual art layers and memory localStorage",
+  "html_sha256": "5ea5380dbf3897936f62805bb66037ea829361babbb5c761d72a409d3aa7f118",
+  "views": {
+    "wardrobe_mission": {
+      "width": 1280,
+      "height": 720,
+      "broken": [],
+      "view": "wardrobe",
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    "battle": {
+      "width": 1280,
+      "height": 720,
+      "broken": [],
+      "view": "result",
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    "battle_replay": {
+      "width": 1280,
+      "height": 720,
+      "broken": [],
+      "view": "result",
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    }
+  },
+  "story_score_parity": 18,
+  "actual_first_story_clear": true,
+  "battle_replay_no_double_reward": true,
+  "reward_geometry": {
+    "judgeHeight": 460,
+    "judgeScroll": 460,
+    "rewardBottom": 620.28125,
+    "judgeBottom": 635.28125
+  },
+  "js_errors": [],
+  "external_requests": []
+}

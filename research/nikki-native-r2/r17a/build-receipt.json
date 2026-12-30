@@ -1,0 +1,28 @@
+{
+  "baseline_sha256": "9b45da4cb651a00df1e3a17c005a2fb6e742bb05607b86cc0ddcaa767ea88b4c",
+  "html_sha256": "5ea5380dbf3897936f62805bb66037ea829361babbb5c761d72a409d3aa7f118",
+  "html_bytes": 73333732,
+  "items": 455,
+  "data_byte_identical": true,
+  "function_identity": {
+    "function fresh(){": true,
+    "function grant16(": true,
+    "function breakdown(": true,
+    "function composeAvatar11(": true,
+    "function claim15(": true,
+    "function buildOpponent11(": true,
+    "function revealResult(": true
+  },
+  "views": [
+    "home",
+    "wardrobe",
+    "story",
+    "shop",
+    "studio",
+    "collection",
+    "activities",
+    "save",
+    "result"
+  ],
+  "scope": "Atelier presentation only; Legacy unchanged; UI-only sorting/filtering"
+}

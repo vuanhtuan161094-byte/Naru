@@ -1,0 +1,214 @@
+{
+  "html_sha256": "5ea5380dbf3897936f62805bb66037ea829361babbb5c761d72a409d3aa7f118",
+  "mode": "Chromium offline DOM fixture, full 455 registry/all icons, selected native artwork layers; localStorage memory substitute",
+  "complete_test_before_visual_fix": {
+    "mode": "Chromium offline DOM fixture, full 455 registry/all icons, selected native artwork layers; localStorage memory substitute",
+    "html_sha256": "09c43198d3e97d4cb464b0188bd14e0313c79484a18214f0227adfe5ac5a1d81",
+    "views": {
+      "home": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "home",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "wardrobe": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "wardrobe",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "shop": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "shop",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "collections": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "collection",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "collection_detail": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "collection",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "studio": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "studio",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "evolve": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "studio",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "story": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "story",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "activities": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "activities",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "weekly": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "activities",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "event": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "activities",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "save": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "save",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "wardrobe_mission": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "wardrobe",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "battle": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "result",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "shop_compact": {
+        "width": 900,
+        "height": 600,
+        "broken": [],
+        "view": "shop",
+        "scrollWidth": 900,
+        "scrollHeight": 600
+      },
+      "home_compact": {
+        "width": 900,
+        "height": 600,
+        "broken": [],
+        "view": "home",
+        "scrollWidth": 900,
+        "scrollHeight": 600
+      }
+    },
+    "story_score_parity": 18,
+    "legacy_score_parity": 10,
+    "actual_first_story_clear": true,
+    "actual_daily_contract": true,
+    "supply_claim": true,
+    "sorting_filtering": true,
+    "navigation_no_save_mutation": true,
+    "battle_replay_no_double_reward": true,
+    "save_json_roundtrip": true,
+    "legacy_return_state_unchanged": true,
+    "file_origin_persistence": false,
+    "js_errors": [],
+    "external_requests": []
+  },
+  "final_targeted_test": {
+    "mode": "Chromium offline DOM fixture with selected actual art layers and memory localStorage",
+    "html_sha256": "5ea5380dbf3897936f62805bb66037ea829361babbb5c761d72a409d3aa7f118",
+    "views": {
+      "wardrobe_mission": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "wardrobe",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "battle": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "result",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      },
+      "battle_replay": {
+        "width": 1280,
+        "height": 720,
+        "broken": [],
+        "view": "result",
+        "scrollWidth": 1280,
+        "scrollHeight": 720
+      }
+    },
+    "story_score_parity": 18,
+    "actual_first_story_clear": true,
+    "battle_replay_no_double_reward": true,
+    "reward_geometry": {
+      "judgeHeight": 460,
+      "judgeScroll": 460,
+      "rewardBottom": 620.28125,
+      "judgeBottom": 635.28125
+    },
+    "js_errors": [],
+    "external_requests": []
+  },
+  "final_rechecked_screens": [
+    "home",
+    "wardrobe",
+    "shop",
+    "collections",
+    "collection_detail",
+    "studio",
+    "evolve",
+    "story",
+    "activities",
+    "weekly",
+    "event",
+    "save",
+    "wardrobe_mission",
+    "battle",
+    "battle_replay"
+  ],
+  "final_full_test_completed": false,
+  "final_full_test_blocker": "second full rerun reached execution limit after 12 screen checks; targeted rerun completed mission and battle; unchanged source functions verified by build receipt",
+  "visual_review": "reviewed each principal view using actual Chromium screenshots; corrected title overlap and reward clipping; final manual review of wardrobe mission and battle",
+  "file_origin_persistence": false,
+  "ci_runtime": false
+}
