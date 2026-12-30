@@ -1,0 +1,3 @@
+# R9C local private build receipt
+
+R9C separates Atelier gameplay from the R8C Legacy mode. Original item data/scoring preserved. 19 candidate anchor positions and stats are newly authored, not recovered native metadata; 16 new color variants derive from original sprites. 547 remaining candidates stay in the catalogue. The private HTML and source ZIP are delivered directly in the conversation. This commit records only the delivery receipt; it does NOT contain the R9C implementation or a public artifact. No R9C CI has run. File-origin storage and stages 3–18 remain untested. Existing R8C remains the verified GitHub implementation checkpoint.
