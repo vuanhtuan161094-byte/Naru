@@ -1,0 +1,118 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, all icons and selected actual model art; in-memory storage",
+  "html_sha256": "ea14af99519a09f44e0967c7790009e5b6f173b5758ec17b9c1097641c1639ae",
+  "screenshots": {
+    "home_unchanged.png": {
+      "view": "home",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        662,
+        662,
+        626,
+        626
+      ],
+      "scroll": null,
+      "categoryCount": 0,
+      "cards": 0,
+      "actionBottom": 690
+    },
+    "wardrobe.png": {
+      "view": "wardrobe",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        726,
+        726,
+        626,
+        626
+      ],
+      "scroll": [
+        351,
+        678
+      ],
+      "categoryCount": 17,
+      "cards": 14,
+      "actionBottom": 680
+    },
+    "wardrobe_full.png": {
+      "view": "wardrobe",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        726,
+        726,
+        626,
+        626
+      ],
+      "scroll": [
+        351,
+        850
+      ],
+      "categoryCount": 17,
+      "cards": 18,
+      "actionBottom": 680
+    },
+    "wardrobe_accessories.png": {
+      "view": "wardrobe",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        726,
+        726,
+        626,
+        626
+      ],
+      "scroll": [
+        351,
+        351
+      ],
+      "categoryCount": 17,
+      "cards": 5,
+      "actionBottom": 680
+    },
+    "wardrobe_mission.png": {
+      "view": "wardrobe",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        726,
+        726,
+        626,
+        626
+      ],
+      "scroll": [
+        303,
+        878
+      ],
+      "categoryCount": 17,
+      "cards": 18,
+      "actionBottom": 680
+    }
+  },
+  "tests": {
+    "equip_toggle": true,
+    "search_sort": true,
+    "pagination_accessory_filter": true,
+    "mission_match_sort": true,
+    "save_import_and_state_preserved": true
+  },
+  "fixture_owned": 455,
+  "js_errors": [],
+  "external_requests": []
+}

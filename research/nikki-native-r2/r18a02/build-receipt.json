@@ -1,0 +1,147 @@
+{
+  "baseline_sha256": "215faebbb31aeeb0c7df9f48ba004286e073d6e8a7d88128fd3fbd43ca26978e",
+  "html_sha256": "ea14af99519a09f44e0967c7790009e5b6f173b5758ec17b9c1097641c1639ae",
+  "bytes": 73459797,
+  "items": 455,
+  "inverse_patch_exact_baseline": true,
+  "data_byte_identical": true,
+  "scope": "wardrobe-only stage and panel markup plus scoped CSS; home unchanged",
+  "native_art": [
+    {
+      "source": "atlas_DressTypeBarAtlas_D_faxing-hd",
+      "source_sha256": "3c9a2efe0b88cad8b2e03dab2094799e96e2cdee94ed76de9d72cd11ad64c5d8",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "dc0b4941b50440fcf204561253d2fc8be4a4d46f84a0392da704e0efb8dc880d"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_shangyi-hd",
+      "source_sha256": "3499fde9526ec52fcee29126234eafe3e2321a298ed4c8ad658f4297d317fda2",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "31fd8824490badb1a14e6aa1a91319b10f16bbae69db2d010d0284c38e35cb07"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_waitao-hd",
+      "source_sha256": "b7b9051711e56beb7c0f23a2a4862090d65d4ff8e66d1bc036c982d95168556f",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "7d41f93a300b3a23be8ce943acaa55cfe24b13ac80d1098a09c9806556f05551"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_lianyiqun-hd",
+      "source_sha256": "186e36096cbb699f0e3147c54678ec01b0457c44584113b61cbc1d6d19f2ee87",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "c48ff6bf760c0405a2a38a87bc02d9b6e17b152bb73a3b70c53f9924b9302c6c"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_xiazhuang-hd",
+      "source_sha256": "9c44fee8c975138548aa5bf8dfd38c2efa2e33425d5e9893c14967a8972a6484",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "f05b8bf189d4bdf1fbfcbacbdfe136989a6adbe99dcba0337683a12e2ab3b1b8"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_wazi-hd",
+      "source_sha256": "b6161ed150322903e7ead3566fe23dcf7dab8e5609fa9602c759abfde47c27b5",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "ef9091bd044cb9cc73a13d0018a0e416bb55da45b3407799b8766970d9ec9ef8"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_xiezi-hd",
+      "source_sha256": "d42e409b827e33cd734fba80216f10764afc9f3a5ce434702fd6dbe28b0661dd",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "ee7663734e1486954ba4726be5bc334fc7f74e664414b769963d748bb0175699"
+    },
+    {
+      "source": "atlas_DressTypeBarAtlas_D_shipin-hd",
+      "source_sha256": "1910db6406f58356e457c8b2e3b71dd8c0b3d849a4dc8fd15e92001118ff1e95",
+      "crop": [
+        0,
+        0,
+        86,
+        110
+      ],
+      "output_sha256": "6cd8de3c0907dc521e5f600dac775227977bca05eb50ed05dcbbae517c508ad0"
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f1",
+      "sha256": "1ce92b67aebeb84abb39ad824e3e03c3cf468b052161d9baa738b95ab88140bb",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f2",
+      "sha256": "80d0095adcc786adcbff1cfed2f4da93c78e6eaa0eba16f7e15d1dde17fb6ac2",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f3",
+      "sha256": "d113eb821f731ddd928b5b453a828ab252290f960b343fc3e2b58a4e8b8f53e1",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f4",
+      "sha256": "66d7c8e5b5b425b8bda9f5a3bbc05ad5f32c7ebda2b32011a9ad914ed596d5db",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_hz_wbbj",
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "size": [
+        505,
+        455
+      ]
+    },
+    {
+      "source": "atlas_AreaMapIconAtlas_zjm_dress",
+      "sha256": "4733593453d5bddd0e87bc428fe4eb55c35aa4b329eab7ba321d720248a7d1a7",
+      "size": [
+        101,
+        101
+      ]
+    }
+  ]
+}
