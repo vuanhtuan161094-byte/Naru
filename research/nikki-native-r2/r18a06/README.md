@@ -1,0 +1,7 @@
+# R18A.06 — Fashion Battle Master Art Kit
+
+Parent commit: `13ac0a66fdb7dfeb032f6bd360a75f48c6270797`. Approved parent HTML SHA256 `2b850f4413c884d7a2e1d8160a0fcde5141ed5b8eebdf4825e55f1c8aadbc575`. Final private HTML SHA256 `1f6b6248c6157509cd21599eecbee7c3f9271cc3b5a6067a823a8e9dde1a06bb`.
+
+Presentation only: native atlas borders, editorial contestant panels, native scenic locations, typography, score hierarchy, result ribbon and reward layout. Change is reversible to identical parent HTML bytes. Existing R10/R13A/R15/R16A logic and data remain unchanged. Formal venue choices are authored art direction, not original fashion show artwork. No proprietary assets in source archive.
+
+Build: `python build_r18a06.py --base /private/Nikki_R18A05_PRIVATE.html --out /private/R18A06`. Requires PIL. Runtime scripts require Chromium, Playwright and ffmpeg. Full test includes fresh and advanced victory, failure, contracts and exact reward checks, replay, Save export/import. Targeted rerun after changing five formal venue mappings covers advanced stage 18 and contract with native motion. The two fresh captures predate final venue mapping (unchanged in these cases). See receipts for exact SHA256s and scope. Browser policy blocks direct file/synthetic origin; test uses production DOM/JS, full item registry and actual garment layers with scoped asset fixture and in-memory storage, fixed QA date. 281 compositor frames, silent video. No claim of native articulated fashion-model walking or persistent file-origin verification.

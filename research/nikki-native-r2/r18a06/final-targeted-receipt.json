@@ -1,0 +1,157 @@
+{
+  "mode": "Chromium offline DOM fixture, full 455-item registry and garment layers, actual native artwork, in-memory storage",
+  "html_sha256": "1f6b6248c6157509cd21599eecbee7c3f9271cc3b5a6067a823a8e9dde1a06bb",
+  "tests": {
+    "advanced_story_repeat_reward": true,
+    "defeat_no_reward": true,
+    "advanced_contract_native_motion_no_save_change": true,
+    "save_export_import": true
+  },
+  "screenshots": {
+    "entrance_advanced": {
+      "phase": "intro",
+      "winner": null,
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        347,
+        347
+      ],
+      "rewardVisible": false,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "0",
+        "0"
+      ]
+    },
+    "judging_advanced": {
+      "phase": "judge",
+      "winner": null,
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        347,
+        347
+      ],
+      "rewardVisible": false,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "6.977",
+        "6.221"
+      ]
+    },
+    "victory_advanced": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.572",
+        "7.715"
+      ]
+    },
+    "defeat_advanced": {
+      "phase": "final",
+      "winner": "npc",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "39",
+        "7.715"
+      ]
+    },
+    "contract_advanced": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.685",
+        "7.503"
+      ]
+    }
+  },
+  "fresh_fixture_items": 14,
+  "advanced_items": 455,
+  "js_errors": [],
+  "external_requests": [],
+  "recorded_frames": 281
+}

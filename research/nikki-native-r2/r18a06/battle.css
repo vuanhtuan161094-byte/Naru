@@ -1,0 +1,57 @@
+/* R18A.06: presentation-only, all rules scoped to the fashion battle. */
+#r9app.r11mode{background:#34242e;color:#fdf0dc}
+#r9app.r11mode .r11battlehead{position:relative;background:linear-gradient(90deg,#3a2637,#694153 50%,#3a2637);border-bottom:1px solid #c7a676;padding:6px 18px 8px;box-shadow:0 3px 12px #23132155}
+#r9app.r11mode .r11battlehead h2{font:400 28px/1.12 Georgia,serif;margin:2px 0;color:#fff2de}
+#r9app.r11mode .r11roundtag{font-size:10px;letter-spacing:2px;color:#e5c18f}
+#r9app.r11mode .r11battlehead>div{font-size:11px;color:#f5dfcd}
+#r9app.r11mode .r18runway{grid-template-columns:minmax(0,1fr) 372px minmax(0,1fr);padding:10px 17px;gap:15px;align-items:stretch;background:#3c2938;isolation:isolate}
+#r9app.r11mode .r18runway .r12backdrop{background-position:center 50%;background-size:cover;filter:blur(16px) saturate(.68);opacity:.36;transform:scale(1.08)}
+#r9app.r11mode .r18runway .r12atmosphere{background:linear-gradient(90deg,#33233066,#50334588,#33233066),linear-gradient(0deg,#2a1c2de6,transparent 45%)}
+#r9app.r11mode .r18runway .r12proscenium{border:0;box-shadow:none}
+#r9app.r11mode .r18runway .r11portrait{position:relative;overflow:hidden;isolation:isolate;border-radius:7px;border:1px solid #dfc090;box-shadow:0 8px 22px #1c12225c;background:linear-gradient(0deg,#2d2134 0%,#674953 45%,#e5cdbd 100%)}
+#r9app.r11mode .r18runway .r11portrait::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#302032db 0%,#5338480d 39%,#2b203747 100%),var(--showbg) center 53%/cover no-repeat;opacity:.88;pointer-events:none}
+#r9app.r11mode .r18runway .r11portrait::after{content:'';position:absolute;inset:2px;z-index:3;border:15px solid transparent;border-image:var(--frame18) 36 stretch;pointer-events:none;opacity:.94}
+#r9app.r11mode .r18runway .r11figure{top:39px;bottom:79px;left:0;right:0;z-index:2;filter:drop-shadow(0 7px 6px #2b192f56)}
+#r9app.r11mode .r18runway .r12pool{bottom:81px;width:72%;height:38px;opacity:.65}
+#r9app.r11mode .r18runway .r12halo{top:47%;width:90%;opacity:0}
+#r9app.r11mode .r18runway .r11playerlabel{top:12px;left:50%;background:#402a3cdd;border:1px solid #e5c28b;padding:4px 14px;box-shadow:0 3px 9px #25182d55;z-index:4;gap:10px;border-radius:2px}
+#r9app.r11mode .r18runway .r11playerlabel b{font:400 21px Georgia,serif;color:#fff5e3}
+#r9app.r11mode .r18runway .r11playerlabel small{font-size:9px;color:#f0d09e}
+#r9app.r11mode .r18runway .r11nameplate{bottom:10px;left:12px;right:12px;min-height:64px;justify-content:center;border:1px solid #e7c68c;background:linear-gradient(115deg,#362536,#5d3c50,#362536);gap:14px;padding:3px 10px;border-radius:3px;box-shadow:0 4px 12px #26172788}
+#r9app.r11mode .r18runway .r11nameplate strong{font:700 35px/1 Georgia,serif;color:#fff3d9;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#r9app.r11mode .r18runway .r11nameplate small{color:#efd1a4;letter-spacing:1px;font-size:10px}
+#r9app.r11mode .r18runway .r11rankart{width:66px;height:60px;object-fit:contain}
+#r9app.r11mode .r18runway .r11judges{position:relative;align-self:center;width:100%;max-height:100%;margin:0;padding:10px 13px;gap:5px;border-radius:5px;border:1px solid #e6c391;background:linear-gradient(150deg,#fff9ec,#f4e7dc);box-shadow:0 10px 28px #21142088;color:#50374a;overflow:auto;scrollbar-width:thin}
+#r9app.r11mode .r18runway .r11judgehead{display:grid;grid-template-columns:1fr 45px 1fr;align-items:center;gap:4px;padding:1px 0 5px;border-bottom:1px solid #d8bb94}
+#r9app.r11mode .r18runway .r11judgehead b{font:italic 30px Georgia,serif;text-align:center;color:#a77a42}
+#r9app.r11mode .r18runway .r11judgehead span{font-size:10px;line-height:1.2;color:#76533f;letter-spacing:.65px}#r9app.r11mode .r18runway #r11phase{text-align:right;color:#884a67;letter-spacing:0;font-weight:700}
+#r9app.r11mode .r18runway .r11target{padding:5px 9px;background:#e8d5be;border:1px solid #d1b28c;color:#694b39;border-radius:3px}
+#r9app.r11mode .r18runway .r11target strong{font:700 21px Georgia,serif;color:#745132}
+#r9app.r11mode .r18runway .r11target small{font-size:10px;color:#795f55}
+#r9app.r11mode .r18runway .r11columns{font-size:10px;letter-spacing:1.2px;font-weight:700;padding:0 4px}
+#r9app.r11mode .r18runway .r11criteria{gap:4px}
+#r9app.r11mode .r18runway .r11criterion{padding:4px 8px;border-radius:3px;background:#fffaf3;border:1px solid #e4d3c0;transition:background .18s,border-color .18s,box-shadow .18s}
+#r9app.r11mode .r18runway .r11criterion.active{background:#fff0d5;border-color:#b88946;box-shadow:0 0 0 2px #e1b96a65;transform:none}
+#r9app.r11mode .r18runway .r11critlabel{font-size:11px;line-height:1.05;color:#624553}
+#r9app.r11mode .r18runway .r11critpoints{font:700 16px/1.12 Georgia,serif;margin:1px 0 2px;font-variant-numeric:tabular-nums}
+#r9app.r11mode .r18runway .r11critpoints span:first-child,#r9app.r11mode .r18runway .r11columns span:first-child{color:#9b3e67}#r9app.r11mode .r18runway .r11critpoints span:last-child,#r9app.r11mode .r18runway .r11columns span:last-child{color:#6452a0}
+#r9app.r11mode .r18runway .r11duelbars>div{height:5px;background:#e8dcd6}
+#r9app.r11mode .r18runway .r11verdict{background:#fff2d9;border:1px solid #d4ad77;border-radius:4px;padding:6px 8px;box-shadow:inset 0 0 0 2px #fffaf0}
+#r9app.r11mode .r18runway .r11verdicthead b{font:700 15px Georgia,serif;color:#825736}
+#r9app.r11mode .r18runway #r11margin{font-size:11px;color:#694d44;margin-top:3px}
+#r9app.r11mode .r18runway .r11verdict p{font-size:10px;line-height:1.3;margin:3px 0;color:#70545d}
+#r9app.r11mode .r18runway .r11reward{padding-top:4px;border-top:1px solid #dcc097;color:#825736;font-size:11px}
+#r9app.r11mode .r18runway .r11reward .e15loot{gap:6px;align-items:center}
+#r9app.r11mode .r18runway .e15lootitem{background:#fffbef;border:1px solid #e6cda9;border-radius:3px;margin-top:3px;padding:3px 5px!important;max-width:100%}
+#r9app.r11mode .r18runway .e15lootitem img{width:31px!important;height:31px!important;object-fit:contain}
+#r9app.r11mode .r18runway[data-phase=final][data-winner=you] .r11-you .r11playerlabel::before,#r9app.r11mode .r18runway[data-phase=final][data-winner=npc] .r11-npc .r11playerlabel::before{content:'THẮNG';position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#d9b775;border:1px solid #fae0a9;color:#553629;font:700 9px/1.4 Arial,sans-serif;letter-spacing:1px;padding:1px 9px;white-space:nowrap;animation:r18win .6s ease-out both}
+#r9app.r11mode .r18runway[data-phase=final][data-winner=you] .r11-you .r11nameplate,#r9app.r11mode .r18runway[data-phase=final][data-winner=npc] .r11-npc .r11nameplate{background:linear-gradient(115deg,#58364a,#896044,#58364a);box-shadow:0 0 18px #e9c47b6b;border-color:#ffe0a1}
+#r9app.r11mode .r18runway[data-phase=final] .r11verdict{animation:r18verdict .45s ease-out both}
+#r9app.r11mode .r11footer{padding:8px 18px;border-top:1px solid #c3a073;background:#392737}
+#r9app.r11mode .r11buttons button{background:#51384b;border-color:#a98a7a;border-radius:4px;color:#fff0dd;font-size:12px}
+#r9app.r11mode .r11buttons .primary{background:linear-gradient(#efd8a8,#d9ae73);border-color:#f8deb2;color:#4b302f;font-weight:700}
+@keyframes r18win{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}@keyframes r18verdict{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){#r9app.r11mode .r18runway{grid-template-columns:1fr 1fr;grid-template-rows:minmax(240px,42vh) auto;gap:5px;padding:5px}#r9app.r11mode .r18runway .r11figure{top:30px;bottom:49px}#r9app.r11mode .r18runway .r11nameplate{min-height:39px;bottom:4px;left:6px;right:6px}#r9app.r11mode .r18runway .r11nameplate strong{font-size:22px}#r9app.r11mode .r18runway .r11rankart{width:36px;height:34px}#r9app.r11mode .r18runway .r12pool{bottom:47px;height:28px}#r9app.r11mode .r18runway .r11playerlabel{top:5px}#r9app.r11mode .r18runway .r11playerlabel b{font-size:15px}#r9app.r11mode .r18runway .r11judges{max-height:none;grid-column:1/3;grid-row:2;overflow:visible}#r9app.r11mode .r11battlehead h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#r9app.r11mode .r18runway *,#r9app.r11mode .r18runway *::before,#r9app.r11mode .r18runway *::after{animation:none!important;transition:none!important}}
+/* Final density closure: complete first-clear rewards visible at 1280x720. */
+@media(min-width:801px){#r9app.r11mode .r18runway .r11judges{padding:8px 12px;gap:4px}#r9app.r11mode .r18runway .r11judgehead{padding:0 0 3px;grid-template-columns:1fr 42px 1fr;min-height:30px}#r9app.r11mode .r18runway .r11judgehead span{max-width:none;width:auto;font-size:9px;line-height:1.15;white-space:normal}#r9app.r11mode .r18runway .r11target{padding:3px 8px}#r9app.r11mode .r18runway .r11criteria{gap:3px}#r9app.r11mode .r18runway .r11criterion{padding:3px 7px}#r9app.r11mode .r18runway .r11critpoints{font-size:15px;line-height:1.08;margin:0 0 1px}#r9app.r11mode .r18runway .r11verdict{padding:5px 7px}#r9app.r11mode .r18runway .e15lootitem img{height:26px!important;width:26px!important}#r9app.r11mode .r18runway .e15lootitem{padding:2px 5px!important;margin-top:2px}}

@@ -1,0 +1,230 @@
+{
+  "html_sha256": "1f6b6248c6157509cd21599eecbee7c3f9271cc3b5a6067a823a8e9dde1a06bb",
+  "mode": "Chromium offline DOM fixture, full 455-item registry and garment layers, actual native artwork, in-memory storage",
+  "tests": {
+    "fresh_story_victory_exact_reward_and_replay": true,
+    "fresh_contract_exact_reward": true,
+    "advanced_story_repeat_reward": true,
+    "defeat_no_reward": true,
+    "advanced_contract_native_motion_no_save_change": true,
+    "save_export_import": true
+  },
+  "screenshots": {
+    "victory_fresh": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        481,
+        481
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.422",
+        "7.503"
+      ]
+    },
+    "contract_fresh": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.422",
+        "7.503"
+      ]
+    },
+    "entrance_advanced": {
+      "phase": "intro",
+      "winner": null,
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        347,
+        347
+      ],
+      "rewardVisible": false,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "0",
+        "0"
+      ]
+    },
+    "judging_advanced": {
+      "phase": "judge",
+      "winner": null,
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        347,
+        347
+      ],
+      "rewardVisible": false,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "6.977",
+        "6.221"
+      ]
+    },
+    "victory_advanced": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.572",
+        "7.715"
+      ]
+    },
+    "defeat_advanced": {
+      "phase": "final",
+      "winner": "npc",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "39",
+        "7.715"
+      ]
+    },
+    "contract_advanced": {
+      "phase": "final",
+      "winner": "you",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "judges": [
+        441,
+        441
+      ],
+      "rewardVisible": true,
+      "figures": [
+        [
+          420,
+          395
+        ],
+        [
+          420,
+          395
+        ]
+      ],
+      "total": [
+        "8.685",
+        "7.503"
+      ]
+    }
+  },
+  "evidence_scope": {
+    "fresh": "pre-venue build; venue mapping not applicable to stage 1 / fresh contract. Scoped inverse patch verifies exact unchanged code/data for these cases.",
+    "advanced": "final build"
+  },
+  "fresh_items": 14,
+  "advanced_items": 455,
+  "js_errors": [],
+  "external_requests": [],
+  "motion": {
+    "frames": 281,
+    "source": "actual Chromium compositor screencast",
+    "timestamp_span": 7.907168865203857,
+    "audio_track": false,
+    "sha256": "cd9d84a3c4f28f0a9663cae4c0e0738a0492725c7eab1ff6acb93b3bae9614c6"
+  },
+  "blockers": [
+    "file:// and synthetic origin blocked by administrator browser policy; in-memory storage; fixed QA date; no new CI",
+    "native locations not actual runway art; R13A whole-composite motion unchanged; video silent",
+    "five formal venues mapped by artistic choice; stage 18 runtime directly verified, other remapped venues assets verified but not individually played"
+  ]
+}
