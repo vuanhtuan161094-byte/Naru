@@ -1,0 +1,14 @@
+{
+  "html_sha256": "b40652f7291e505a42497b8cba29b664a77371245f4ce0dd6fd75001d6ea5945",
+  "baseline_sha256": "a746fc0e5530c98c5d69d924a2cee39676508555a84b2f058e0fe0c1aefb4d14",
+  "local_browser_stages": 18,
+  "legacy_score_parity": 10,
+  "unique_optimized_outfits": 18,
+  "profiles": 128,
+  "file_origin_reload": false,
+  "storage": "in-memory substitute in Chromium DOM harness",
+  "json_import_export": true,
+  "source_blobs_verified": true,
+  "proprietary_assets_committed": false,
+  "ci_run": null
+}
