@@ -1,0 +1,28 @@
+name: Nikki R13A Targeted native motion recovery
+on:
+  push:
+    branches: [research/nikki-native-r2]
+    paths:
+      - 'research/nikki-native-r2/r13a/recover_motion.py'
+      - '.github/workflows/nikki-r13a-motion.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install cryptography
+      - name: Recover only motion prefab dependencies and encrypt
+        run: python3 research/nikki-native-r2/r13a/recover_motion.py --repo "$RUNNER_TEMP/nikki-source" --packet "$RUNNER_TEMP/motion-encrypted/Nikki_R13A_MOTION.nk6" --public research/nikki-native-r2/r6c-recipient-public.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nikki-R13A-MOTION-ENCRYPTED
+          path: ${{ runner.temp }}/motion-encrypted/Nikki_R13A_MOTION.nk6
+          retention-days: 1
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/nikki-source" "$RUNNER_TEMP/motion-encrypted"
