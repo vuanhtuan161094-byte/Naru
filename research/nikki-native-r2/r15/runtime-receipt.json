@@ -1,0 +1,154 @@
+{
+  "mode": "Chromium offline DOM fixture, full registry/all icons, selected actual outfit layers; memory storage",
+  "persistent_file_reload": false,
+  "stages": [
+    {
+      "id": 1,
+      "score": 8422,
+      "gold": 1500,
+      "loot": "W10467"
+    },
+    {
+      "id": 2,
+      "score": 7649,
+      "gold": 1785,
+      "loot": "W11357"
+    },
+    {
+      "id": 3,
+      "score": 7657,
+      "gold": 2105,
+      "loot": "W10059"
+    },
+    {
+      "id": 4,
+      "score": 7966,
+      "gold": 2460,
+      "loot": "W11602"
+    },
+    {
+      "id": 5,
+      "score": 7410,
+      "gold": 2850,
+      "loot": "W11728"
+    },
+    {
+      "id": 6,
+      "score": 7174,
+      "gold": 3275,
+      "loot": "W10892"
+    },
+    {
+      "id": 7,
+      "score": 7131,
+      "gold": 3735,
+      "loot": "W11560"
+    },
+    {
+      "id": 8,
+      "score": 7294,
+      "gold": 3910,
+      "loot": "W11327"
+    },
+    {
+      "id": 9,
+      "score": 7234,
+      "gold": 4120,
+      "loot": "W11923"
+    },
+    {
+      "id": 10,
+      "score": 7459,
+      "gold": 4685,
+      "loot": "W10887"
+    },
+    {
+      "id": 11,
+      "score": 7481,
+      "gold": 4965,
+      "loot": "W11919"
+    },
+    {
+      "id": 12,
+      "score": 7923,
+      "gold": 5600,
+      "loot": "W10533"
+    },
+    {
+      "id": 13,
+      "score": 7854,
+      "gold": 5770,
+      "loot": "W11430"
+    },
+    {
+      "id": 14,
+      "score": 7598,
+      "gold": 6475,
+      "loot": "W11677"
+    },
+    {
+      "id": 15,
+      "score": 7578,
+      "gold": 7035,
+      "loot": "W10463"
+    },
+    {
+      "id": 16,
+      "score": 7545,
+      "gold": 7310,
+      "loot": "W11023"
+    },
+    {
+      "id": 17,
+      "score": 7632,
+      "gold": 8120,
+      "loot": "W11355"
+    },
+    {
+      "id": 18,
+      "score": 7922,
+      "gold": 8965,
+      "loot": "W11699"
+    }
+  ],
+  "atelier_pass": 18,
+  "legacy_score_parity": 10,
+  "first_clear_count": 18,
+  "repeat_test": [
+    {
+      "gold": 280,
+      "cloth": 1,
+      "dye": 0,
+      "id": "W11363"
+    },
+    {
+      "gold": 280,
+      "cloth": 1,
+      "dye": 0,
+      "id": "W11526"
+    },
+    {
+      "gold": 280,
+      "cloth": 1,
+      "dye": 1,
+      "id": null
+    },
+    {
+      "gold": 280,
+      "cloth": 1,
+      "dye": 0,
+      "id": null
+    }
+  ],
+  "craft": "W10622",
+  "dye": "V10017",
+  "evolve": "N10001 +1",
+  "claimed_collection": "office-01",
+  "old_save_migrated": true,
+  "new_save_roundtrip": true,
+  "owned_at_end": 44,
+  "gold_at_end": 9795,
+  "network": [],
+  "js_errors": [],
+  "html_sha256": "a2a8649ce039c55dccb6c29009609dcce2d8a1928f030143ce0a335d4bd9ad5d"
+}

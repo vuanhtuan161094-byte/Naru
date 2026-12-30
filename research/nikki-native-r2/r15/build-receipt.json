@@ -1,0 +1,29 @@
+{
+  "baseline_sha256": "a4e380c33418dcd22c8b5b0aca3ab5cdcba191427c0963b51bbd22eca75627a6",
+  "items": 455,
+  "collections": 29,
+  "families": 11,
+  "tiers": {
+    "3": 117,
+    "2": 130,
+    "1": 106,
+    "4": 77,
+    "5": 25
+  },
+  "sources": {
+    "craft": 70,
+    "shop": 303,
+    "dye": 16,
+    "stage": 66
+  },
+  "new_craft": 66,
+  "stage_drops": 66,
+  "shop_price_range": [
+    180,
+    1250
+  ],
+  "assets_unchanged": true,
+  "scoring_fields_unchanged": true,
+  "html_sha256": "a2a8649ce039c55dccb6c29009609dcce2d8a1928f030143ce0a335d4bd9ad5d",
+  "html_bytes": 73293575
+}

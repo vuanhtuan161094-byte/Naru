@@ -1,0 +1,23 @@
+{
+  "mode": "deterministic modeled acquisition after verified 18-stage run; not full UI playthrough",
+  "owned_after_first_clears": 40,
+  "all_items": 455,
+  "all_sets": 29,
+  "all_milestones": 86,
+  "replays_for_remaining_stage_rewards": 48,
+  "extra_replays_for_funding": 423,
+  "total_replays": 471,
+  "spending_after_stage18": {
+    "shop": 131750,
+    "craft": 16620,
+    "dye": 1440
+  },
+  "income_after_stage18": {
+    "replay_gold": 127440,
+    "collection_gold": 15890
+  },
+  "remaining_gold": 2485,
+  "remaining_cloth": 472,
+  "remaining_dye": 208,
+  "assumptions": "Every replay succeeds with verified R10 benchmark outfit; always claim eligible milestones; shop before craft and dye; no evolution spending. No external assets."
+}
