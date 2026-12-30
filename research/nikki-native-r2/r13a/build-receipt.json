@@ -1,0 +1,75 @@
+{
+  "baseline_sha256": "efeba0263b6e1fb7271f406efecc4db8abe3e7d215ad451d5ff394ad746205c6",
+  "html_sha256": "727709930834542e361b1d879791d382bebcde862c184a05ef489d6d5b0d7042",
+  "bytes": 59417376,
+  "data_exact": true,
+  "engine_exact": true,
+  "npc_exact": true,
+  "reward_exact": true,
+  "items": 128,
+  "source_recovery": {
+    "source": "247db1578231331165f0f665706197790efb86e3",
+    "files": {
+      "renwu.png": {
+        "bytes": 105198,
+        "git_blob": "c534819be40855936db25fde24b00389886beebe",
+        "sha256": "8088442aa87f2b7ea936647d1f56bea589c4542f036d745323fd418bd7b82741"
+      },
+      "renwu.prefab": {
+        "bytes": 4566,
+        "git_blob": "8eb7425fe490bae0386b35adec2091c22838bce2",
+        "sha256": "8df1b2f5c2efda416833d8f3aa9dc819441522fbf8eeb458c7f190757c084cd3"
+      },
+      "eff_renwu_idle.prefab": {
+        "bytes": 31187,
+        "git_blob": "b1825065b68bdf39cb477a8f80ac1044e3c78679",
+        "sha256": "bd24a0454acf3e1df0661222c885288c97c20a18beb684036915db9b4bcdf926"
+      },
+      "eff_renwu_idle.anim": {
+        "bytes": 144950,
+        "git_blob": "f281e9ab4c23bde0dd109ebebb35822638db8365",
+        "sha256": "0260660cbb68f098ef6aa8b509340f5845ca13f63abf457890473387a1497448"
+      },
+      "eff_renwu_idle.controller": {
+        "bytes": 1405,
+        "git_blob": "a76528b6ad3af3ee333d4e39dec6e3868efa8771",
+        "sha256": "4a8abd5abc3efffe6658f576f1792ed32dfd87bf32e007dd3e512869059bbf4f"
+      },
+      "eff_renwu_walk.prefab": {
+        "bytes": 29403,
+        "git_blob": "624db711052e1b6072868b896b22667d616a5944",
+        "sha256": "e3b58e61d586728b87a68d37252b258ba33cf3824ad561ed595ac12849e7e161"
+      },
+      "eff_renwu_walk.anim": {
+        "bytes": 135040,
+        "git_blob": "c6abb6b4fb806198d606df5377c0f2e3641cf59b",
+        "sha256": "98e6e53d707d1ad0cf2e4b09261e8c10c852317fa3fbd6bb81b403fc0dc73d94"
+      },
+      "eff_renwu_walk.controller": {
+        "bytes": 3449,
+        "git_blob": "23b95979dfe136a8640b49f7ed1f51b7bac640a9",
+        "sha256": "f958f36b317f6303082ac7d6eba85516147b06ff90981e1c7479e48c90eb147c"
+      }
+    }
+  },
+  "rigs": {
+    "idle": {
+      "nodes": 21,
+      "sprites": 14,
+      "tracks": 6,
+      "keys": 194,
+      "duration": 1.0,
+      "sampleRate": 60
+    },
+    "walk": {
+      "nodes": 20,
+      "sprites": 13,
+      "tracks": 10,
+      "keys": 166,
+      "duration": 0.466666669,
+      "sampleRate": 60
+    }
+  },
+  "dress_motion": "walk root track retargeted as rigid composite; presentation sway newly authored, no limb retarget; native chibi is separate",
+  "unity_play_mode": false
+}

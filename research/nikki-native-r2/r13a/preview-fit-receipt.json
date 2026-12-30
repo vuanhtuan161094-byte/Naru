@@ -1,0 +1,27 @@
+{
+  "stage": {
+    "stage": 1,
+    "score": 8422,
+    "npc_score": 7503,
+    "rank": "SSS",
+    "npc_rank": "SS",
+    "duel_win": true
+  },
+  "128_anchor_cases": 128,
+  "native_motion_preview": {
+    "idleDrawn": 13,
+    "blinkDrawn": 13,
+    "walkDrawn": [
+      13,
+      13
+    ],
+    "idleChanged": true,
+    "walkChanged": true,
+    "eyeOpen": true,
+    "eyeClosed": true,
+    "atlasReady": true
+  },
+  "js_errors": [],
+  "external_requests": [],
+  "html_sha256": "727709930834542e361b1d879791d382bebcde862c184a05ef489d6d5b0d7042"
+}
