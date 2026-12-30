@@ -1,0 +1,149 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, all icons and actual lookbook layers; in-memory storage",
+  "html_sha256": "5cac090c792e41053b0288d76a810df0911db58ce1cfbfe4da3ae4d7ffd8e879",
+  "screenshots": {
+    "collection.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        492,
+        1753
+      ],
+      "albums": 29,
+      "items": 0,
+      "layers": 0,
+      "visibleButtons": 16
+    },
+    "collection_detail.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        330,
+        620
+      ],
+      "albums": 0,
+      "items": 16,
+      "layers": 5,
+      "visibleButtons": 10
+    },
+    "collection_flatlay.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        330,
+        620
+      ],
+      "albums": 0,
+      "items": 16,
+      "layers": 0,
+      "visibleButtons": 10
+    },
+    "collection_full.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        492,
+        1753
+      ],
+      "albums": 29,
+      "items": 0,
+      "layers": 0,
+      "visibleButtons": 16
+    },
+    "collection_detail_full.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        330,
+        620
+      ],
+      "albums": 0,
+      "items": 16,
+      "layers": 5,
+      "visibleButtons": 10
+    },
+    "collection_claimed.png": {
+      "view": "collection",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "scroll": [
+        330,
+        620
+      ],
+      "albums": 0,
+      "items": 16,
+      "layers": 5,
+      "visibleButtons": 10
+    }
+  },
+  "tests": {
+    "fresh_album_preview_no_save_mutation": true,
+    "source_navigation": true,
+    "incomplete_collection_flatlay": true,
+    "complete_save_455": true,
+    "exact_reward_sequential_no_duplicate": true,
+    "claim_persists_on_reopen": true
+  },
+  "fixture_owned": 455,
+  "js_errors": [],
+  "external_requests": []
+}

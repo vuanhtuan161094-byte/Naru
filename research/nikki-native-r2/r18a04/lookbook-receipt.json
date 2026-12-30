@@ -1,0 +1,211 @@
+{
+  "html_sha256": "5cac090c792e41053b0288d76a810df0911db58ce1cfbfe4da3ae4d7ffd8e879",
+  "checks": [
+    {
+      "id": "heritage-01",
+      "layers": 3,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "heritage-02",
+      "layers": 4,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "night-01",
+      "layers": 5,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "night-02",
+      "layers": 5,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "night-03",
+      "layers": 5,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "night-04",
+      "layers": 5,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "night-05",
+      "layers": 5,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "night-06",
+      "layers": 4,
+      "broken": 0,
+      "items": 16,
+      "model": true
+    },
+    {
+      "id": "office-01",
+      "layers": 4,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "office-02",
+      "layers": 8,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "office-03",
+      "layers": 5,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "school-01",
+      "layers": 8,
+      "broken": 0,
+      "items": 18,
+      "model": true
+    },
+    {
+      "id": "school-02",
+      "layers": 10,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "school-03",
+      "layers": 7,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "sport-01",
+      "layers": 8,
+      "broken": 0,
+      "items": 14,
+      "model": true
+    },
+    {
+      "id": "sport-02",
+      "layers": 7,
+      "broken": 0,
+      "items": 13,
+      "model": true
+    },
+    {
+      "id": "winter-01",
+      "layers": 0,
+      "broken": 0,
+      "items": 14,
+      "model": false
+    },
+    {
+      "id": "summer-01",
+      "layers": 5,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "retro-01",
+      "layers": 0,
+      "broken": 0,
+      "items": 16,
+      "model": false
+    },
+    {
+      "id": "retro-02",
+      "layers": 0,
+      "broken": 0,
+      "items": 16,
+      "model": false
+    },
+    {
+      "id": "garden-01",
+      "layers": 6,
+      "broken": 0,
+      "items": 18,
+      "model": true
+    },
+    {
+      "id": "garden-02",
+      "layers": 6,
+      "broken": 0,
+      "items": 18,
+      "model": true
+    },
+    {
+      "id": "garden-03",
+      "layers": 5,
+      "broken": 0,
+      "items": 18,
+      "model": true
+    },
+    {
+      "id": "garden-04",
+      "layers": 5,
+      "broken": 0,
+      "items": 18,
+      "model": true
+    },
+    {
+      "id": "garden-05",
+      "layers": 5,
+      "broken": 0,
+      "items": 17,
+      "model": true
+    },
+    {
+      "id": "street-01",
+      "layers": 0,
+      "broken": 0,
+      "items": 2,
+      "model": false
+    },
+    {
+      "id": "daily-01",
+      "layers": 8,
+      "broken": 0,
+      "items": 14,
+      "model": true
+    },
+    {
+      "id": "daily-02",
+      "layers": 8,
+      "broken": 0,
+      "items": 14,
+      "model": true
+    },
+    {
+      "id": "daily-03",
+      "layers": 8,
+      "broken": 0,
+      "items": 13,
+      "model": true
+    }
+  ],
+  "save_unchanged": true,
+  "js_errors": [],
+  "external_requests": []
+}
