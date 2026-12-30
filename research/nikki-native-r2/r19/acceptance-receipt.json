@@ -1,0 +1,90 @@
+{
+  "release": "R19_RC",
+  "production_baseline": "d3ac25c258ad42e54d499030fb610f9500c297dc",
+  "html_sha256": "397b9b2f70e8e415a2d72e9807092442c1035f65ae021f07e24951a1409c3d3a",
+  "html_bytes": 73546591,
+  "production_html_changed": false,
+  "approved_master_art_components": 8,
+  "runtime_mode": "Chromium offline DOM fixture; full Atelier registry and garment layers/icons; in-memory storage",
+  "direct_runtime": {
+    "atelier_first_clears": 18,
+    "scores": [
+      8422,
+      7649,
+      7657,
+      7966,
+      7410,
+      7174,
+      7131,
+      7294,
+      7234,
+      7459,
+      7481,
+      7923,
+      7854,
+      7598,
+      7578,
+      7545,
+      7632,
+      7922
+    ],
+    "legacy_score_parity": 10,
+    "repeat_stage_18": [
+      {
+        "gold": 280,
+        "id": "W11363"
+      },
+      {
+        "gold": 280,
+        "id": "W11526"
+      },
+      {
+        "gold": 280,
+        "id": null
+      },
+      {
+        "gold": 280,
+        "id": null
+      }
+    ],
+    "craft": "W10622",
+    "dye": "V10017",
+    "evolve": "N10001 +1",
+    "claimed_collection": "office-01",
+    "old_save_migrated": true,
+    "new_save_roundtrip": true,
+    "js_errors": 0,
+    "external_requests": 0
+  },
+  "registry": {
+    "items": 455,
+    "collections": 29,
+    "collection_members": 455,
+    "unique_collection_members": 455,
+    "missing_asset_refs": 0,
+    "item_asset_refs": 1003,
+    "shop": 303,
+    "craft": 70,
+    "stage": 66,
+    "dye": 16,
+    "missing_craft_or_dye_base": 0
+  },
+  "inherited_evidence": [
+    "r18a04/runtime-receipt.json",
+    "r18a05/runtime-receipt.json",
+    "r18a08/runtime-receipt.json",
+    "r16a/runtime-receipt.json"
+  ],
+  "native_file_origin": {
+    "status": "HOLD",
+    "error": "ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "local_http_origin": {
+    "status": "HOLD",
+    "error": "ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "persistent_native_save_verified": false,
+  "ci_r19_run": false,
+  "verdict": "RC_SCOPED_RUNTIME_PASS_NATIVE_PERSISTENCE_HOLD",
+  "proprietary_assets_committed": false
+}
