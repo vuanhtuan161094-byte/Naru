@@ -1,0 +1,92 @@
+{
+  "baseline_sha256": "5ea5380dbf3897936f62805bb66037ea829361babbb5c761d72a409d3aa7f118",
+  "html_sha256": "215faebbb31aeeb0c7df9f48ba004286e073d6e8a7d88128fd3fbd43ca26978e",
+  "bytes": 73344253,
+  "items": 455,
+  "data_byte_identical": true,
+  "inverse_patch_exact_baseline": true,
+  "scope": "home markup, home-only stage decoration and scoped CSS",
+  "art_receipts": [
+    {
+      "key": "atlas_DressPanelAtlas_hz_wbbj",
+      "size": [
+        505,
+        455
+      ],
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_DressPanelAtlas_hz_dw",
+      "size": [
+        90,
+        92
+      ],
+      "sha256": "5994ab90ee98d02bc96c71c849ecfca501cf3fecb55424f0987afb8ef9c4278a",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_AreaMapIconAtlas_zjm_dress",
+      "size": [
+        101,
+        101
+      ],
+      "sha256": "4733593453d5bddd0e87bc428fe4eb55c35aa4b329eab7ba321d720248a7d1a7",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_SideBarIconAtlas_X_lihe_xiao-hd",
+      "size": [
+        130,
+        106
+      ],
+      "sha256": "9f2813885d906136a6fa87c14db741a7f0691c9518769b5e24e5df5985d01f09",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_AreaMapIconAtlas_shops",
+      "size": [
+        189,
+        189
+      ],
+      "sha256": "c87083773f82e88b4deba2fbd96f085ad71a806d8f6ea3a7b95a941cc7e26ec5",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_SideBarIconAtlas_D_huanzhuang-hd",
+      "size": [
+        131,
+        135
+      ],
+      "sha256": "2d187a9abdaf83b7986e181592e7eebd8e6add7058624b5991b1d705c69f4fd2",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "atlas_SideBarIconAtlas_M_shuoming-hd",
+      "size": [
+        112,
+        112
+      ],
+      "sha256": "c44ee02ee9bf97782322e02be7958e19c6f705ee1171c834fff2b63ba2cae4e6",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "map_3_1_1",
+      "size": [
+        1750,
+        2000
+      ],
+      "sha256": "84fcf8448a97c3891176657c134af9e127044a03d8b7c542349104df0cb9c4d1",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    },
+    {
+      "key": "wardrobe_bg",
+      "size": [
+        640,
+        1136
+      ],
+      "sha256": "e04944e4b26bb65f117e10f79a035d994dca6ea6b30fa733fd3c149a7a6ab4ae",
+      "source": "R17A embedded original art / recovered atlas sprite"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, selected actual art and in-memory storage; direct file and localhost navigation blocked",
+  "html_sha256": "215faebbb31aeeb0c7df9f48ba004286e073d6e8a7d88128fd3fbd43ca26978e",
+  "screenshot": {
+    "view": "home",
+    "viewport": [
+      1280,
+      720
+    ],
+    "broken": [],
+    "panel": [
+      626,
+      626
+    ],
+    "visible_tiles": [
+      {
+        "name": "Phòng thử đồ\nTạo bộ phối của bạn\n›",
+        "bottom": 540
+      },
+      {
+        "name": "Lịch hoạt động\n0/2 hợp đồng hôm nay\n›",
+        "bottom": 609
+      },
+      {
+        "name": "Boutique\nKhám phá thiết kế mới\n›",
+        "bottom": 609
+      },
+      {
+        "name": "Xưởng chế tác\nChế tạo · nhuộm · tiến hóa\n›",
+        "bottom": 678
+      },
+      {
+        "name": "Bộ sưu tập\nHoàn thiện và nhận thưởng\n›",
+        "bottom": 678
+      }
+    ]
+  },
+  "home_shortcut_routes": [
+    "wardrobe",
+    "activities",
+    "shop",
+    "studio",
+    "collection"
+  ],
+  "state_unchanged_during_navigation": true,
+  "gala_QA_fixture": {
+    "view": "home",
+    "viewport": [
+      1280,
+      720
+    ],
+    "broken": [],
+    "panel": [
+      626,
+      626
+    ],
+    "visible_tiles": [
+      {
+        "name": "Phòng thử đồ\nTạo bộ phối của bạn\n›",
+        "bottom": 540
+      },
+      {
+        "name": "Lịch hoạt động\n0/2 hợp đồng hôm nay\n›",
+        "bottom": 609
+      },
+      {
+        "name": "Boutique\nKhám phá thiết kế mới\n›",
+        "bottom": 609
+      },
+      {
+        "name": "Xưởng chế tác\nChế tạo · nhuộm · tiến hóa\n›",
+        "bottom": 678
+      },
+      {
+        "name": "Bộ sưu tập\nHoàn thiện và nhận thưởng\n›",
+        "bottom": 678
+      }
+    ]
+  },
+  "fixture_owned": 455,
+  "fixture_save_import": true,
+  "js_errors": [],
+  "external_requests": []
+}
