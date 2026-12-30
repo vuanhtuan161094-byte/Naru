@@ -1,0 +1,6 @@
+# Nikki R18A.05 — Activity and Event Master Art Kit
+Owner-approved R18A.04 baseline: 3098104c98aa1b561d79de46e319cb266401f809. HTML baseline SHA256 5cac090c792e41053b0288d76a810df0911db58ce1cfbfe4da3ae4d7ffd8e879.
+Only activities panel presentation is dispatched to a18Activities; R16A functions, save schema, item data, R15 economy, scoring and previous components remain byte-identical after inverse patch. Source-only delivery; native artwork stays embedded in private HTML and no asset files are published. Existing native scene artwork and atlas sprites are referenced, not recreated; the aurora is an editorial season illustration, not evidence of original event art.
+Build: python build_r18a05.py --base /path/to/Nikki_R18A04_PRIVATE.html --out /path/to/output
+Test: python test_r18a05.py /path/to/output
+Final local Chromium QA: nine actual 1280x720 screenshots, seven function groups passed, zero JS errors and external HTTP requests. Fresh 14-item save; advanced 437-item fixture with all stages cleared and one missing pool item per stage; complete 455-item fixture. Fixed QA calendar date, memory storage and selected real artwork with full registry; no file-origin persistence test or new CI. Test exercises actual first contract and sequential claims, not all daily contract templates or all calendar transitions. Existing R16A calendar logic unchanged.

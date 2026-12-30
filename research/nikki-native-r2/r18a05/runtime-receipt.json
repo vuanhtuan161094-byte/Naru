@@ -1,0 +1,163 @@
+{
+  "mode": "offline Chromium DOM fixture, full 455-item registry, all icons, selected actual garment layers, native activity artwork; in-memory storage; fixed QA date",
+  "html_sha256": "2b850f4413c884d7a2e1d8160a0fcde5141ed5b8eebdf4825e55f1c8aadbc575",
+  "screenshots": {
+    "daily_fresh.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 5,
+      "buttons": 5
+    },
+    "weekly_fresh.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 3,
+      "buttons": 3
+    },
+    "event_fresh.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 5,
+      "buttons": 5
+    },
+    "exchange_fresh.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 0,
+      "buttons": 0
+    },
+    "daily_advanced.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 5,
+      "buttons": 5
+    },
+    "weekly_advanced.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 3,
+      "buttons": 3
+    },
+    "event_advanced.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 5,
+      "buttons": 5
+    },
+    "exchange_advanced.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 12,
+      "buttons": 18
+    },
+    "exchange_complete.png": {
+      "view": "activities",
+      "viewport": [
+        1280,
+        720
+      ],
+      "broken": [],
+      "panel": [
+        1172,
+        1172,
+        626,
+        626
+      ],
+      "visibleButtons": 0,
+      "buttons": 0
+    }
+  },
+  "tests": {
+    "fresh_all_tabs_no_save_mutation": true,
+    "actual_contract_supply_exact_once": true,
+    "weekly_collection_exact_claim": true,
+    "event_sequential_exact_claim": true,
+    "exchange_exact_one_ticket_one_item": true,
+    "full_455_empty_exchange_preserved": true,
+    "json_roundtrip": true
+  },
+  "advanced_fixture_owned": 437,
+  "full_fixture_owned": 455,
+  "js_errors": [],
+  "external_requests": []
+}

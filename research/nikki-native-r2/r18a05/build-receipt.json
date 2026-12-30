@@ -1,0 +1,219 @@
+{
+  "baseline_sha256": "5cac090c792e41053b0288d76a810df0911db58ce1cfbfe4da3ae4d7ffd8e879",
+  "html_sha256": "2b850f4413c884d7a2e1d8160a0fcde5141ed5b8eebdf4825e55f1c8aadbc575",
+  "bytes": 73510786,
+  "items": 455,
+  "inverse_patch_exact_baseline": true,
+  "data_byte_identical": true,
+  "scope": "activities-only panel dispatch and component-specific styles; all previous approved components and R16A logic unchanged",
+  "native_art": [
+    {
+      "source": "atlas_DressPanelAtlas_hz_wbbj",
+      "sha256": "e9ff70aa76e662bc13c534670fd237bd76dd9d7f50725d705663f867271e07ed",
+      "size": [
+        505,
+        455
+      ]
+    },
+    {
+      "source": "atlas_SideBarIconAtlas_X_lihe_xiao-hd",
+      "sha256": "9f2813885d906136a6fa87c14db741a7f0691c9518769b5e24e5df5985d01f09",
+      "size": [
+        130,
+        106
+      ]
+    },
+    {
+      "source": "atlas_SideBarIconAtlas_X_lihe_da-hd",
+      "sha256": "4e1f132897f5d8a44dc102aea1ec31dd5cd3229328732d4d741c4dca9b92abba",
+      "size": [
+        130,
+        106
+      ]
+    },
+    {
+      "source": "ui_coins_icon",
+      "sha256": "d8faff82ae27f2714a574c353e34a40a442beab2ad6fe6ec9369862ca6cdf68b",
+      "size": [
+        53,
+        46
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f1",
+      "sha256": "1ce92b67aebeb84abb39ad824e3e03c3cf468b052161d9baa738b95ab88140bb",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f2",
+      "sha256": "80d0095adcc786adcbff1cfed2f4da93c78e6eaa0eba16f7e15d1dde17fb6ac2",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f3",
+      "sha256": "d113eb821f731ddd928b5b453a828ab252290f960b343fc3e2b58a4e8b8f53e1",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "atlas_DressPanelAtlas_pai_f4",
+      "sha256": "66d7c8e5b5b425b8bda9f5a3bbc05ad5f32c7ebda2b32011a9ad914ed596d5db",
+      "size": [
+        373,
+        546
+      ]
+    },
+    {
+      "source": "dialog_4_1_1_i5",
+      "sha256": "ddc3a7cf5bdd8715437eea3f2c0419a02bbd4b9428f2e92362b915a91e597a1d",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_2_1_i5",
+      "sha256": "2055651377359a262c479889c54a97ca031c422bd93c68c1aed9f19c37dd7012",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_3_1_i5",
+      "sha256": "47646e17743a40fe178daf3e48f7e3eb710baa76644749dc681b0f272e00f8e8",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_4_1_i5",
+      "sha256": "a937a5a8c9704095ce5d6f7d3d07c760ae1e55d5bba30e68769927da9de74e60",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_5_1_i5",
+      "sha256": "81e7eaff9e983bc132149652c20bdf364ce4bc65ce09248d251d55ffc1d913e2",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_6_1_i5",
+      "sha256": "e5d411836e973ba23217d6625317e02f5cff22a8830a3dcb19d3d864bba845c2",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_7_1_i5",
+      "sha256": "18912f62ca5f059449fb80cdcbefe9490512cefc43b8dfbde702dd4312aaef3d",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_8_1_i5",
+      "sha256": "41803d474ff97a44f577b28ab799cd09b33877088524410de40ce433c56dbcba",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_9_1_i5",
+      "sha256": "68347576226ba1b78f406a466b33db14eaf9562eddaa8b003c73f88445776e57",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_10_1_i5",
+      "sha256": "a0c286bc60b5288a7d83b4bbfffae9804e74141f8ba7908e0d60250f2bd3a2e3",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_11_1_i5",
+      "sha256": "a49dbc5c64234143765287023c3d33388f94103efa296d00f4bd29cfa43b2974",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_12_1_i5",
+      "sha256": "fc846ffa080cc6fa54f7a7fe8234ad565ab39147e40fd0a7f2326f9184168b6a",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_13_1_i5",
+      "sha256": "611976df10244d6bd222dd6cbb07d8cc55bdcba3f3173c3d159f2e4a2a7b8b28",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_14_1_i5",
+      "sha256": "dfd5775688ed7718005bc0da2223fe5c72172e9ee850c11cc6d21793da5f4bd2",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_15_1_i5",
+      "sha256": "383f7e1bd53969deecdf4a243b4307159bbf623e0a94318b5b30f4e2ce00bb9f",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_16_1_i5",
+      "sha256": "d65b869315c70ea99f5d9736f0060f21d1461e9e770de358f61588b73591edd3",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_17_1_i5",
+      "sha256": "715061669549d60b5ebc549d79f47375bccbb5773ca47cb9c38fb69b65026b75",
+      "size": [
+        640,
+        1136
+      ]
+    },
+    {
+      "source": "dialog_4_18_1_i5",
+      "sha256": "e330842a2400098044f26232d46e189b5c0b447e416103e9af14fb9625a895c5",
+      "size": [
+        640,
+        1136
+      ]
+    }
+  ]
+}
