@@ -15,7 +15,12 @@ for f in a.repo.rglob("*.zip"):
     with zipfile.ZipFile(f) as z:
         for n in z.namelist():
             if not n.endswith("gameItemData.xml"):continue
-            b=z.read(n);rows=ET.fromstring(b).findall(".//GameItemDataBaseBean")
+            b=z.read(n)
+            encoding=re.search(br'encoding\s*=\s*["\']([^"\']+)["\']',b[:200],re.I)
+            enc=encoding[1].decode("ascii") if encoding else "utf-8-sig"
+            decoded=b.decode(enc).lstrip("\ufeff")
+            decoded=re.sub(r"^\s*<\?xml[^?]*\?>","",decoded,count=1)
+            rows=ET.fromstring(decoded).findall(".//GameItemDataBaseBean")
             ids=set()
             for x in rows:
                 try:id=int(x.get("ItemId",""))
