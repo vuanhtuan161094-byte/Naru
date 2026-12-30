@@ -1,0 +1,16 @@
+{
+  "baseline_sha256": "1cce1b5e1532a34d56cb62d966348069accc6f7b9f37a3392e7671d5b912fbd4",
+  "html_sha256": "efeba0263b6e1fb7271f406efecc4db8abe3e7d215ad451d5ff394ad746205c6",
+  "bytes": 59213172,
+  "data_exact": true,
+  "engine_exact": true,
+  "fixed_npcs_exact": true,
+  "items": 128,
+  "native_effect_atlas": [
+    "favorability_leverup_light",
+    "pink button_shinelight"
+  ],
+  "intro_ms": 1200,
+  "judging_ms": 5250,
+  "save_schema_unchanged": true
+}

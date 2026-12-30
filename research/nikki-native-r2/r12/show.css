@@ -1,0 +1,41 @@
+/* R12 — unified shared stage. All character and scenic artwork is inherited; lighting uses native atlas sprites. */
+#r9app.r11mode{background:#171522;color:#f9e9d5}
+#r9app.r11mode .r9top{background:#1f1b2b;border-color:#806847;padding:5px 20px;min-height:50px}
+#r9app .r11battlehead{background:linear-gradient(100deg,#211b30,#392c3d 50%,#211b30);padding:7px 14px 9px;border-color:#9d8061}
+#r9app .r11battlehead h2{font-size:26px;margin:2px 0;color:#fff2d9;letter-spacing:.3px}
+#r9app .r11battlehead>div{font-size:12px;color:#ebd4cb}
+#r9app .r12show{position:relative;isolation:isolate;gap:0;padding:0 12px;grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr);background:#201a2b;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+#r9app .r12backdrop,#r9app .r12source,#r9app .r12atmosphere,#r9app .r12proscenium{position:absolute;inset:0;pointer-events:none;z-index:-1}
+#r9app .r12backdrop{background:var(--showbg) center 52%/cover no-repeat;filter:blur(14px) saturate(.82);transform:scale(1.07);opacity:.67}
+#r9app .r12source{background:var(--showbg) center 60%/auto 140% no-repeat;opacity:.8;mask-image:linear-gradient(90deg,transparent 18%,#000 39%,#000 61%,transparent 82%)}
+#r9app .r12atmosphere{background:linear-gradient(180deg,#20152e98 0%,#2d233321 30%,#261b3533 68%,#201727d6 100%),radial-gradient(ellipse at 20% 34%,#ffe9cd38,transparent 42%),radial-gradient(ellipse at 80% 34%,#f7e1ff38,transparent 42%)}
+#r9app .r12proscenium{border:1px solid #d4b28266;inset:7px;box-shadow:inset 0 0 65px #0e0b1970;border-radius:10px}
+#r9app .r12show .r11portrait{border:0;border-radius:0;background:transparent;isolation:isolate;overflow:visible;min-height:0}
+#r9app .r12show .r11figure{top:20px;bottom:62px;left:0;right:0;overflow:visible;z-index:2;filter:drop-shadow(0 9px 8px #18132259)}
+#r9app .r12show .r12pool{position:absolute;left:50%;bottom:65px;width:76%;height:67px;transform:translateX(-50%);background:var(--pool) center/100% 100% no-repeat;opacity:.43;mix-blend-mode:screen;pointer-events:none}
+#r9app .r12show .r12halo{position:absolute;left:50%;top:42%;width:87%;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--ring) center/contain no-repeat;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#r9app .r12show .r11playerlabel{top:8px;left:50%;right:auto;transform:translateX(-50%);padding:4px 13px;gap:9px;background:#231b2ac9;border:1px solid #bba18088;border-radius:30px;white-space:nowrap;z-index:3}
+#r9app .r12show .r11playerlabel small{color:#e0bf90;font-size:9px;letter-spacing:1px}#r9app .r12show .r11playerlabel b{font-size:18px}
+#r9app .r12show .r11nameplate{left:12%;right:12%;bottom:8px;min-height:57px;padding:3px 12px;background:linear-gradient(110deg,#21192ce8,#3f2d43ed);border-color:#d0b184;border-radius:10px;z-index:3;box-shadow:0 4px 12px #1c10264d;gap:8px}
+#r9app .r12show .r11nameplate strong{font:700 30px Georgia,serif;color:#fff4d9}#r9app .r12show .r11rank{width:60px;min-height:44px}#r9app .r12show .r11rankart{height:52px;width:60px}
+#r9app .r12show .r11judges{align-self:center;max-height:calc(100% - 20px);margin:10px 0;padding:10px 12px;gap:6px;border:1px solid #dfc196;border-radius:13px;background:linear-gradient(155deg,#fff7ebf7,#f0e1d8f7);box-shadow:0 12px 30px #140a2860;color:#5a4059;z-index:4;scrollbar-width:thin}
+#r9app .r12show .r11judgehead{padding-bottom:6px;gap:4px}#r9app .r12show .r11judgehead span{font-size:9px;letter-spacing:.55px}#r9app .r12show .r11judgehead b{font-size:26px;color:#a47943}#r9app .r12show .r11target{padding:5px 8px;background:#e7d5c0}#r9app .r12show .r11target small{font-size:9px}#r9app .r12show .r11criteria{gap:4px}#r9app .r12show .r11criterion{padding:5px 7px;border-color:#e5d4c8;background:#fffcf5}#r9app .r12show .r11criterion.active{background:#fff1ce;border-color:#bc9352;box-shadow:0 0 0 2px #d7af6250;transform:scale(1.025)}#r9app .r12show .r11critlabel{font-size:11px}#r9app .r12show .r11critpoints{font-size:14px;margin:1px 0}#r9app .r12show .r11duelbars>div{height:5px}#r9app .r12show .r11verdict{padding:7px;background:#fff0d8;border-color:#c5a471}#r9app .r12show .r11verdict p{font-size:11px;line-height:1.35}
+#r9app .r12scoreflash{position:absolute;top:44%;left:50%;margin-left:32px;z-index:4;font:bold 27px Georgia,serif;color:#fff0c8;text-shadow:0 2px 6px #301b2d,0 0 12px #d9a653;pointer-events:none;opacity:0}
+#r9app .r12show[data-phase=final][data-winner=you] .r11-you .r12halo,#r9app .r12show[data-phase=final][data-winner=npc] .r11-npc .r12halo{opacity:.42;animation:r12halo 1.3s ease-out both}
+#r9app .r12show[data-phase=final][data-winner=you] .r11-you .r11nameplate,#r9app .r12show[data-phase=final][data-winner=npc] .r11-npc .r11nameplate{border-color:#f5d28a;box-shadow:0 0 24px #e9c47463}
+#r9app .r12show[data-phase=final] .r11rank{animation:r12medal .7s cubic-bezier(.18,.84,.24,1) both}
+#r9app .r11footer{background:#211b2c;border-color:#957959;padding:8px 18px}#r9app .r11hint{letter-spacing:.4px;color:#d8beb2}#r9app .r11buttons button{background:#382b43;border-color:#8f7887;padding:8px 12px}#r9app .r11buttons .primary{background:#e7c38c;color:#392b3f;border-color:#e8cfab}
+@keyframes r12halo{0%{opacity:0;scale:.65}55%{opacity:.65}100%{opacity:.42;scale:1}}@keyframes r12medal{0%{opacity:0;scale:1.8;rotate:-12deg}65%{opacity:1;scale:.92;rotate:3deg}100%{opacity:1;scale:1;rotate:0}}
+@media(prefers-reduced-motion:reduce){#r9app .r12show *{animation:none!important;transition:none!important}}
+@media(max-width:800px){#r9app .r12show{grid-template-columns:1fr 1fr;grid-template-rows:minmax(235px,42vh) auto;overflow:auto;padding:4px;gap:4px}#r9app .r12show .r11judges{grid-column:1/3;grid-row:2;max-height:none;margin:0;overflow:visible}#r9app .r12show .r11figure{top:20px;bottom:47px}#r9app .r12show .r11playerlabel{top:3px;padding:3px 6px;gap:4px}#r9app .r12show .r11playerlabel b{font-size:13px}#r9app .r12show .r11playerlabel small{font-size:8px}#r9app .r12show .r11nameplate{left:5%;right:5%;bottom:3px;min-height:40px;padding:3px 6px}#r9app .r12show .r11nameplate strong{font-size:21px}#r9app .r12show .r11rank{width:36px;min-height:30px}#r9app .r12show .r11rankart{width:36px;height:30px}#r9app .r12show .r12pool{bottom:45px;height:40px}#r9app .r12scoreflash{margin-left:8px;font-size:17px}#r9app .r11battlehead h2{font-size:20px}#r9app .r11footer{padding:5px;justify-content:center}#r9app .r11buttons button{padding:6px;font-size:10px}}
+/* Final stage closure: one continuous scenic image and a subtle floor wash. */
+#r9app .r12backdrop{background-position:center 57%;filter:blur(3px) saturate(.86);opacity:.83;transform:scale(1.025)}
+#r9app .r12source{display:none}
+#r9app .r12atmosphere{background:linear-gradient(180deg,#1c122cab 0%,#271e343b 22%,#271b3233 66%,#181220d9 100%),radial-gradient(ellipse at 20% 38%,#fce8ca22,transparent 48%),radial-gradient(ellipse at 80% 38%,#f3ddff22,transparent 48%)}
+#r9app .r12proscenium{box-shadow:inset 0 0 80px #100b1966;border-color:#d4b28250}
+#r9app .r12show .r12pool{width:65%;height:54px;opacity:.36;bottom:63px}
+#r9app .r12show .r12halo{width:62%;top:48%}
+#r9app .r12show[data-phase=final][data-winner=you] .r11-you .r12halo,#r9app .r12show[data-phase=final][data-winner=npc] .r11-npc .r12halo{opacity:.2;animation:r12haloFinal 1.2s ease-out both}
+@keyframes r12haloFinal{0%{opacity:0;scale:.7}50%{opacity:.38}100%{opacity:.2;scale:1}}
+#r9app .r12show .r11figure{top:28px}
+@media(max-width:800px){#r9app .r12show .r11figure{top:20px}#r9app .r12show .r12pool{bottom:45px;height:35px}}
